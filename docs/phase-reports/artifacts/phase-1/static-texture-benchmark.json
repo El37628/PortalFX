@@ -1,0 +1,38 @@
+{
+  "scenario": "static synthetic CanvasTexture: source drawing + new WebGL2 renderer + first render submission",
+  "limitations": "Headless development observation. CPU wall time, not GPU completion or animation frame rate; no hardware tier certification.",
+  "browser": "159.0.8154.6",
+  "node": "v22.20.0",
+  "platform": "linux",
+  "arch": "x64",
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "samplesMs": [
+    36.299999952316284,
+    17.100000023841858,
+    16.699999928474426,
+    16.299999952316284,
+    17.399999976158142,
+    16.199999928474426,
+    14.799999952316284,
+    14.899999976158142,
+    15.5,
+    16.300000071525574,
+    15.5,
+    14.899999976158142,
+    14.100000023841858,
+    14.199999928474426,
+    15,
+    15.399999976158142,
+    20.200000047683716,
+    16.90000009536743,
+    17.399999976158142,
+    15.200000047683716
+  ],
+  "firstMountMs": 36.299999952316284,
+  "subsequentP50Ms": 15.5,
+  "subsequentP95Ms": 20.200000047683716
+}

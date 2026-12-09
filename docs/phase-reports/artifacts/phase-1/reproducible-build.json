@@ -1,0 +1,24 @@
+{
+  "node": "v22.20.0",
+  "frozenOfflineInstall": true,
+  "outputs": {
+    "apps/extension/.output/chrome-mv3": {
+      "assets/ui-state-CPU-hklD.css": "5f4b37c442dcd64b009d7ca07ce367d1364d40191f44112c6ef53167c50962c7",
+      "background.js": "62d47f17679e699a5dd2e620222fa4d4411a8870aa80ebf761ba51d62efa652e",
+      "chunks/options-DqNatOex.js": "a0b4ce6e32b8dc399ff8d65544b5ef654c0bddc4e15d1b4eab7ca29fb58f9d3e",
+      "chunks/popup-CFwqwdXB.js": "5d544add549b29e7a5bbef5320448c68ae7e7cf8c4ba4a7238b3a4ddf9c8aa60",
+      "chunks/ui-state-ByPnxWtQ.js": "8a2d4474608ccc77dc6acab35257ce6afe0dab013d6b83c5934b3ff4d25c30f3",
+      "content-scripts/arrival.js": "e14452049f75ea7532588ff506ea940eca82f435d4580884c88a628550c41d64",
+      "content-scripts/overlay.js": "6ddd38cf82077a6b3727f3fb1c3e881661ed93910e0c24c01b3388dce6710c4b",
+      "manifest.json": "a8717c90f96aded29831a73f1dbfc01222a8ab0ea2f7135f747d1a3917ec725d",
+      "options.html": "e85695c7eb799253db527850b4852140ce5dce87c032e1a3c8e40e9969353214",
+      "popup.html": "473a930d49205e5374cfe8c53f108e8a35cf2fd5ee531fba1aa73c267ef4854e",
+      "THIRD_PARTY_NOTICES.txt": "fc2ed3a637ef94dd21de25ace2eaaf945a3be2155a7d6295d290f26ff8cf53c5"
+    },
+    "apps/playground/dist": {
+      "assets/index-Bo9zmkmv.js": "e15c8512afa2f1e4ff8a006f22675cc0a8141228ad0ccd2280d47d3dad5b2bed",
+      "assets/index-CPU-hklD.css": "5f4b37c442dcd64b009d7ca07ce367d1364d40191f44112c6ef53167c50962c7",
+      "index.html": "03e117dbf14305a9add9bd6245c111a399929eaa5785e503d90656d46419fd35"
+    }
+  }
+}

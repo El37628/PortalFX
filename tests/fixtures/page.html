@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PortalFX synthetic fixture</title>
+    <style>
+      body {
+        margin: 0;
+        background: #eef1fb;
+        color: #15244a;
+        font: 18px/1.5 system-ui;
+      }
+      header {
+        padding: 24px 6vw;
+        background: #14224a;
+        color: white;
+        border-bottom: 10px solid #66dfc3;
+      }
+      main {
+        padding: 24px 6vw 100px;
+        max-width: 1000px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        min-height: 100px;
+        padding: 24px;
+        background: white;
+        border: 2px solid #5067ba;
+      }
+      .card:nth-child(2) {
+        background: #f6ce8c;
+      }
+      .card:nth-child(3) {
+        background: #a9dacf;
+      }
+      a {
+        display: inline-block;
+        margin: 8px 12px 8px 0;
+      }
+      input,
+      button {
+        font: inherit;
+      }
+      .alignment {
+        display: flex;
+        justify-content: space-between;
+        color: #9c1a36;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>PortalFX · Synthetic page only</strong>
+      <div>{{ORIGIN}} · {{PATH}}</div>
+    </header>
+    <main>
+      <div class="alignment">
+        <span>TOP LEFT ↖</span><span>↑ TEXT ORIENTATION ↑</span><span>↗ TOP RIGHT</span>
+      </div>
+      <h1>Viewport alignment & native browsing</h1>
+      <p>
+        No real personal data. Use the colored cards, sharp borders and text to check the captured
+        texture.
+      </p>
+      <div class="grid">
+        <div class="card">01 / CORAL<br />Correct UV segment</div>
+        <div class="card">02 / AMBER<br />Readable text</div>
+        <div class="card">03 / MINT<br />Straight borders</div>
+      </div>
+      <nav aria-label="Navigation fixtures">
+        <a id="ordinary" href="http://localhost:4174/destination">Cross-origin destination</a>
+        <a href="/redirect">Redirect across origins</a><a href="/slow">Slow destination</a
+        ><a href="/fail">Failing destination</a> <a href="/download" download>Download (skip)</a
+        ><a href="http://localhost:4174/new-window" target="_blank">New tab (skip)</a>
+        <a id="spa" href="/spa-route">SPA route</a><a href="/login">Sensitive route (skip)</a>
+        <a href="javascript:void(0)">JavaScript (skip)</a>
+      </nav>
+      <form action="/submit" method="post">
+        <label>Native form <input name="synthetic" value="keep this value" /></label
+        ><button>Submit POST</button>
+      </form>
+      <p contenteditable="true">Editable content must remain untouched.</p>
+      <div id="shadow"></div>
+      <button id="fullscreen">Fullscreen (skip)</button>
+      <p>
+        <a href="/framed">Frame fixture</a> <a href="/sensitive-form">Synthetic sensitive form</a>
+      </p>
+      {{EXTRA}}
+      <div class="alignment"><span>BOTTOM LEFT ↙</span><span>↘ BOTTOM RIGHT</span></div>
+    </main>
+    <script src="/fixture.js"></script>
+  </body>
+</html>

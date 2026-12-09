@@ -1,0 +1,21 @@
+
+> portalfx@0.1.0 test:e2e /home/findteam/portalfx
+> playwright test tests/e2e/release.spec.ts --reporter=list,json
+
+[WebServer] (node:71770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71782) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71794) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:71876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/release.spec.ts:24:1 › release ZIP installs in a fresh Chrome profile with offline privacy, icons and no origin grants (742ms)
+  ✓  2 tests/e2e/release.spec.ts:52:1 › actual 0.0.1 package upgrades in place to the candidate and preserves disabled preferences (787ms)
+
+  ✓  3 tests/e2e/release.spec.ts:116:1 › native Chrome extension disable/re-enable preserves preferences and uninstall leaves ordinary browsing (2.5s)
+
+  3 passed (5.7s)

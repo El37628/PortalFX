@@ -1,0 +1,31 @@
+{
+  "zipAudit": "passed",
+  "archive": "apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip",
+  "zipBytes": 551626,
+  "entryCount": 19,
+  "entries": {
+    "LICENSE.txt": 1078,
+    "THIRD_PARTY_NOTICES.txt": 29512,
+    "assets/ui-state-BuXrcaev.css": 27216,
+    "background.js": 119524,
+    "chunks/options-BCzhYmEJ.js": 49672,
+    "chunks/popup-CZfRCXSo.js": 5292,
+    "chunks/studio-preview-MCnT8xsa.js": 596831,
+    "chunks/ui-state-BPmKw3-t.js": 367526,
+    "content-scripts/arrival.js": 3977,
+    "content-scripts/controller.js": 109948,
+    "content-scripts/overlay.js": 703248,
+    "icons/128.png": 7414,
+    "icons/16.png": 543,
+    "icons/32.png": 1270,
+    "icons/48.png": 2093,
+    "manifest.json": 1027,
+    "options.html": 532,
+    "popup.html": 469,
+    "privacy.html": 7230
+  },
+  "productionDependencies": 16,
+  "version": "0.1.0-beta.1",
+  "sha256": "20baccd2f431bd3a8914fd40bb5fae0d141911fe14c4cef1beb1d21f4050c22e",
+  "exactBuiltOutput": true
+}

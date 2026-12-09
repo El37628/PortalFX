@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>PortalFX — an opening in a folded page</title>
+  <defs>
+    <linearGradient id="body" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183b43"/><stop offset="1" stop-color="#071319"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="38" y1="86" x2="90" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#51dfba"/><stop offset=".55" stop-color="#bdfff0"/><stop offset="1" stop-color="#8aa7ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="96" height="96" rx="25" fill="url(#body)"/>
+  <path d="M37 43h35l19 19v25H37Z" fill="#214c52"/>
+  <path d="M72 43v19h19" fill="#58887f"/>
+  <ellipse cx="63" cy="67" rx="21" ry="28" transform="rotate(31 63 67)" fill="#061116" stroke="url(#rim)" stroke-width="7"/>
+  <path d="m92 28 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#e3fff3"/>
+</svg>

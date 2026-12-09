@@ -1,0 +1,734 @@
+{
+  "config": {
+    "argv": [
+      "/home/findteam/.nvm/versions/node/v22.20.0/bin/node",
+      "/home/findteam/portalfx/node_modules/@playwright/test/cli.js",
+      "test",
+      "--grep",
+      "explicit fail destination|a Chrome-assigned action shortcut|declining Chrome arrival permission",
+      "--repeat-each=5",
+      "--max-failures=5",
+      "--reporter=list,json"
+    ],
+    "configFile": "/home/findteam/portalfx/playwright.config.ts",
+    "rootDir": "/home/findteam/portalfx/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 5,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/findteam/portalfx/test-results",
+        "repeatEach": 5,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/findteam/portalfx/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/findteam/portalfx/test-results",
+        "repeatEach": 5,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/findteam/portalfx/tests/e2e",
+        "snapshotDir": "/home/findteam/portalfx/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "trace": "off",
+          "screenshot": "off",
+          "video": "off",
+          "channel": "chromium",
+          "launchOptions": {
+            "headless": false,
+            "executablePath": "/home/findteam/.cache/portalfx/chrome-for-testing-159.0.8154.59/chrome-linux64/chrome",
+            "args": [
+              "--ozone-platform=x11"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "browser.spec.ts",
+      "file": "browser.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "native Chromium UI (Linux X11 + xdotool)",
+          "file": "browser.spec.ts",
+          "line": 73,
+          "column": 6,
+          "specs": [
+            {
+              "title": "explicit fail destination is requested once and does not strand an overlay",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2354,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:06.980Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2699,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:16.724Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2701,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:24.554Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:32.338Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2281,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:39.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fbeac1b2decfba2c3acd-c19e408584704891350d",
+              "file": "browser.spec.ts",
+              "line": 214,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "integration.spec.ts",
+      "file": "integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "production native browser integration",
+          "file": "integration.spec.ts",
+          "line": 146,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a Chrome-assigned action shortcut opens the actual popup and Play captures the source",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2689,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:11.652Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:19.492Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2628,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:27.324Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2517,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:34.657Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2661,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:44.159Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4c8f7e420cc033ba00ea-489c646f246deab90022",
+              "file": "integration.spec.ts",
+              "line": 157,
+              "column": 3
+            },
+            {
+              "title": "declining Chrome arrival permission leaves no origin grant or registration",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1978,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:14.349Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2059,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:22.093Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1981,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:29.959Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1979,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:37.183Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2128,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "text": ""
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:46.828Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4c8f7e420cc033ba00ea-b08e493e4d2a16c25d5c",
+              "file": "integration.spec.ts",
+              "line": 487,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T11:26:05.532Z",
+    "duration": 38964.678,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

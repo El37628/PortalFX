@@ -1,0 +1,237 @@
+import '@portalfx/ui/styles.css';
+import { StrictMode, useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { effects, type ActiveTabStatus, type EffectId, type Quality } from '@portalfx/contracts';
+import { Badge, Brand, Button, EffectThumbnail } from '@portalfx/ui';
+import { connectUiState, sendUiMessage, useExtensionState } from '../../browser/ui-state';
+
+function describeActiveTab(
+  enabled: boolean,
+  activeTab: ActiveTabStatus | undefined,
+): { badge: string; detail: string; playable: boolean } {
+  if (!enabled) {
+    return {
+      badge: 'Paused',
+      detail: 'Explicit effects are disabled globally.',
+      playable: false,
+    };
+  }
+  if (!activeTab) {
+    return {
+      badge: 'Ready',
+      detail: 'Click Play on this page to animate the current tab.',
+      playable: true,
+    };
+  }
+  switch (activeTab.status) {
+    case 'arrival-enabled':
+      return {
+        badge: 'Arrival + explicit',
+        detail: activeTab.origin ?? 'Approved origin',
+        playable: true,
+      };
+    case 'allowed':
+      return {
+        badge: 'Ready on tab',
+        detail: activeTab.origin ?? 'Current page supports explicit playback.',
+        playable: true,
+      };
+    case 'excluded':
+      return {
+        badge: 'Skipped site',
+        detail: `${activeTab.origin ?? 'This site'} is on your skip list.`,
+        playable: false,
+      };
+    case 'disabled':
+      return {
+        badge: 'Paused',
+        detail: 'Explicit effects are disabled globally.',
+        playable: false,
+      };
+    case 'unsupported':
+      return {
+        badge: 'Protected page',
+        detail: 'Internal browser, incognito, or restricted tabs are untouched.',
+        playable: false,
+      };
+  }
+}
+
+export function Popup() {
+  const { preferences, activeTab, pending, error, update, setCurrentSiteExcluded } =
+    useExtensionState();
+  const [notice, setNotice] = useState('');
+  const playButton = useRef<HTMLButtonElement>(null);
+  const focused = useRef(false);
+
+  useEffect(() => connectUiState(), []);
+  useEffect(() => {
+    if (pending || focused.current) return;
+    focused.current = true;
+    playButton.current?.focus();
+  }, [pending]);
+
+  const tabInfo = describeActiveTab(preferences.enabled, activeTab);
+  const activeEffectMeta =
+    effects.find((item) => item.id === preferences.defaultEffect) ?? effects[0]!;
+
+  const playCurrent = async () => {
+    try {
+      const response = await sendUiMessage({ v: 1, type: 'play-current' });
+      // Release native popup focus before the worker's queued source check.
+      if (response.ok) window.close();
+      setNotice(response.ok ? 'Playing on current tab.' : 'Unable to trigger on this tab.');
+    } catch {
+      setNotice('Unable to reach current tab.');
+    }
+  };
+
+  return (
+    <main className="w-[332px] space-y-3 bg-background p-4 text-sm text-foreground">
+      <div className="flex items-center justify-between gap-2">
+        <Brand />
+        <Badge variant={tabInfo.playable ? 'default' : 'outline'}>{tabInfo.badge}</Badge>
+      </div>
+
+      <div className="rounded-xl border border-border/80 bg-card/70 p-3 space-y-2.5">
+        <EffectThumbnail effectId={preferences.defaultEffect} className="h-16" />
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="text-xs font-semibold">{activeEffectMeta.name}</div>
+            <div className="truncate max-w-[240px] text-[11px] text-muted-foreground">
+              {tabInfo.detail}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Button
+        ref={playButton}
+        type="button"
+        className="w-full"
+        disabled={!preferences.enabled || pending || activeTab?.status === 'excluded'}
+        onClick={() => void playCurrent()}
+      >
+        Play on this page
+      </Button>
+      <p className="text-[11px] leading-relaxed text-muted-foreground">
+        When page pixels are enabled, Play processes one visible page frame locally in memory.
+        Frames are never saved or uploaded.{' '}
+        <a
+          href="privacy.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2"
+        >
+          Privacy policy
+        </a>
+      </p>
+
+      <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-1">
+          <label htmlFor="popup-effect" className="text-[11px] text-muted-foreground">
+            Effect
+          </label>
+          <select
+            id="popup-effect"
+            aria-label="Default effect"
+            value={preferences.defaultEffect}
+            disabled={pending}
+            onChange={(event) => void update({ defaultEffect: event.target.value as EffectId })}
+            className="h-8 w-full rounded-md border border-border bg-input px-2 text-xs"
+          >
+            {effects.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor="popup-quality" className="text-[11px] text-muted-foreground">
+            Quality
+          </label>
+          <select
+            id="popup-quality"
+            aria-label="Quality tier"
+            value={preferences.quality}
+            disabled={pending}
+            onChange={(event) => void update({ quality: event.target.value as Quality })}
+            className="h-8 w-full rounded-md border border-border bg-input px-2 text-xs"
+          >
+            <option value="auto">Auto</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="space-y-2 rounded-lg border border-border/70 bg-card/40 px-3 py-2">
+        <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-medium">
+          <span>Enable explicit effects</span>
+          <input
+            type="checkbox"
+            checked={preferences.enabled}
+            disabled={pending}
+            onChange={(event) => void update({ enabled: event.target.checked })}
+            className="size-4 accent-primary"
+          />
+        </label>
+
+        <label className="flex cursor-pointer items-center justify-between gap-2 text-xs">
+          <span className="text-muted-foreground">Studio audio cues</span>
+          <input
+            type="checkbox"
+            aria-label="Studio audio cues"
+            checked={preferences.sound.enabled}
+            disabled={pending}
+            onChange={(event) =>
+              void update({
+                sound: { ...preferences.sound, enabled: event.target.checked },
+              })
+            }
+            className="size-4 accent-primary"
+          />
+        </label>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        {activeTab?.origin && (
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="flex-1"
+            disabled={pending}
+            onClick={() => void setCurrentSiteExcluded(activeTab.status !== 'excluded')}
+          >
+            {activeTab.status === 'excluded' ? 'Resume on this site' : 'Skip this site'}
+          </Button>
+        )}
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className="flex-1"
+          onClick={() => chrome.runtime.openOptionsPage()}
+        >
+          Open Studio
+        </Button>
+      </div>
+
+      {(error ?? notice) && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {error ?? notice}
+        </p>
+      )}
+    </main>
+  );
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Popup />
+  </StrictMode>,
+);

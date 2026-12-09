@@ -1,0 +1,29 @@
+
+> portalfx@0.0.1 benchmark:optimization /home/findteam/portalfx
+> node scripts/compare-optimization.mjs
+
+baseline: black-hole low 1280x720 p95=166.6ms linksDuringPlayback=0
+candidate: black-hole low 1280x720 p95=133.3ms linksDuringPlayback=0
+candidate: black-hole low 1280x720 p95=133.4ms linksDuringPlayback=0
+baseline: black-hole low 1280x720 p95=149.9ms linksDuringPlayback=0
+baseline: black-hole medium 1920x1080 p95=249.9ms linksDuringPlayback=3
+candidate: black-hole medium 1920x1080 p95=266.6ms linksDuringPlayback=0
+candidate: black-hole medium 1920x1080 p95=249.9ms linksDuringPlayback=0
+baseline: black-hole medium 1920x1080 p95=250.0ms linksDuringPlayback=3
+baseline: dimensional-rift low 1280x720 p95=233.4ms linksDuringPlayback=0
+candidate: dimensional-rift low 1280x720 p95=200.0ms linksDuringPlayback=0
+candidate: dimensional-rift low 1280x720 p95=199.9ms linksDuringPlayback=0
+baseline: dimensional-rift low 1280x720 p95=250.0ms linksDuringPlayback=0
+baseline: dimensional-rift medium 1920x1080 p95=366.7ms linksDuringPlayback=3
+candidate: dimensional-rift medium 1920x1080 p95=383.3ms linksDuringPlayback=0
+candidate: dimensional-rift medium 1920x1080 p95=333.4ms linksDuringPlayback=0
+baseline: dimensional-rift medium 1920x1080 p95=400.0ms linksDuringPlayback=3
+baseline: reality-shatter medium 1920x1080 p95=133.3ms linksDuringPlayback=3
+candidate: reality-shatter medium 1920x1080 p95=133.4ms linksDuringPlayback=0
+candidate: reality-shatter medium 1920x1080 p95=149.9ms linksDuringPlayback=0
+baseline: reality-shatter medium 1920x1080 p95=133.4ms linksDuringPlayback=3
+baseline: reality-shatter high 2560x1440 p95=250.0ms linksDuringPlayback=3
+candidate: reality-shatter high 2560x1440 p95=216.6ms linksDuringPlayback=0
+candidate: reality-shatter high 2560x1440 p95=233.3ms linksDuringPlayback=0
+baseline: reality-shatter high 2560x1440 p95=233.4ms linksDuringPlayback=3
+Compared 6 scenarios, 18 frames and 100 cleanup cycles.

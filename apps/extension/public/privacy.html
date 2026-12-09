@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="policy-source-sha256" content="ecb7ba7d34dbd7c1decc0541751d55fa1f961e3c03660c244f310ea4605349a3"><title>PortalFX privacy policy</title><style>
+:root{color-scheme:light dark;font:16px/1.7 system-ui,sans-serif}body{margin:0;background:#0d191c;color:#e3eee8}main{max-width:760px;margin:auto;padding:48px 24px 80px}h1{font-size:2.25rem;line-height:1.15;letter-spacing:-.04em}h2{margin-top:2.1em;font-size:1.2rem;color:#a9e8cd}li{margin:.7em 0}code{font-size:.88em;overflow-wrap:anywhere}p{color:#c6d8d1}@media(prefers-color-scheme:light){body{background:#f6f8f3;color:#132d28}p{color:#304a42}h2{color:#165c46}}
+</style></head><body><main><h1>PortalFX Privacy Policy</h1>
+<p>Effective date: 10 December 2026. Local beta candidate; public release pending.</p>
+<p>PortalFX is a local-only Chrome Manifest V3 browser extension. All shader rendering, page visual effects, sound synthesis, and customization controls run entirely on your device.</p>
+<h2>1. Data We Do Not Collect</h2>
+<ul>
+<li>PortalFX has <strong>no user accounts</strong>, <strong>no backend servers</strong>, <strong>no analytics</strong>, and <strong>no crash or usage telemetry</strong>.</li>
+<li>PortalFX makes <strong>zero external network requests</strong> at runtime. All scripts, shaders, WebGL libraries, fonts/SVG assets, and audio synthesizers are bundled locally inside the extension package.</li>
+<li>PortalFX does <strong>not</strong> build a browsing history, sell or share browsing data, or transmit visited URLs. It processes the invoking tab's URL, exact origins and limited page structure locally to decide whether an effect is supported, to honor your site rules and to validate an explicitly requested link action.</li>
+</ul>
+<h2>2. How Viewport Images Are Handled</h2>
+<p>When you explicitly trigger an effect (via the toolbar popup, keyboard shortcut, or link context menu), PortalFX may capture a single frame of your active visible tab using Chrome's <code>chrome.tabs.captureVisibleTab</code> API if you enabled <strong>Use page pixels</strong> (<code>captureEnabled</code>):</p>
+<ul>
+<li>The image stays strictly in transient volatile memory inside that single effect session so WebGL can deform or fracture the visible viewport.</li>
+<li>Captured frames are released immediately when the effect finishes, cancels (e.g., on <code>Escape</code>, tab switch, resize, scroll, or focus loss), or encounters an error.</li>
+<li>Captured frames are <strong>never</strong> written to disk, <code>chrome.storage</code>, IndexedDB, DOM attributes, diagnostic logs, or any network endpoint.</li>
+<li>You can disable viewport pixel capture at any time in PortalFX Studio by unchecking <strong>Use page pixels</strong>; effects then fall back cleanly to procedural rendering.</li>
+</ul>
+<h2>3. Data Stored Locally on Your Device</h2>
+<p>PortalFX stores only the minimal settings and ephemeral coordination records needed inside Chrome's local extension storage APIs:</p>
+<ul>
+<li><strong><code>chrome.storage.local</code> (<code>preferences</code>):</strong> Stores your enabled/paused switch, selected effect and visual parameters, quality tier, reduced-motion setting, sound opt-in/volume, saved JSON presets (up to 32), excluded site origins, and any exact origins you explicitly authorized for arrival effects. No screenshots or browsing history are stored here.</li>
+<li><strong><code>chrome.storage.session</code> (short-lived coordination state):</strong> Stores non-pixel capture rate-limit timestamps (at least 600 ms between attempts), 10-second commit/handoff records and per-tab document receipts with a 10-minute lifetime. These records can include tab/document identifiers and a destination origin, but no screenshot or browsing-history list. Expiry is checked when records are used; stale records are pruned on worker startup and tab closure/replacement. No background expiry polling runs.</li>
+</ul>
+<h2>4. Browser Permissions Model</h2>
+<p>PortalFX requests only the minimum Chrome Manifest V3 permissions:</p>
+<ul>
+<li><code>activeTab</code> &amp; <code>scripting</code>: Temporarily access and render only on the active non-restricted tab you explicitly invoke.</li>
+<li><code>storage</code>: Save your local preferences and ephemeral coordination state.</li>
+<li><code>contextMenus</code>: Provide the explicit <strong>&quot;PortalFX: open link in this tab&quot;</strong> context-menu item.</li>
+<li><strong>Optional exact-origin host permissions:</strong> Zero website host permissions are requested at install. Arrival effects on a destination origin are requested <strong>only</strong> when you submit an exact <code>http(s)</code> origin in Studio, and you can revoke any granted origin at any time.</li>
+</ul>
+<h2>5. Protected Contexts</h2>
+<p>Incognito mode is disabled (<code>incognito: &quot;not_allowed&quot;</code>). PortalFX refuses browser-internal and extension pages. It skips known sensitive routes and skips or cancels for password/payment/file/one-time-code fields, focused editors, open modals and fullscreen views. Structural heuristics do not read form values and cannot identify every sensitive page. A visible frame can contain personal information, so turn off Use page pixels or exclude a site whenever you do not want its pixels processed. Reduced motion is respected by default and is configurable in Studio.</p>
+<h2>6. Control and Deletion</h2>
+<p>You can disable effects globally, exclude exact origins, turn off page-pixel capture and sound, or remove each arrival grant in Studio. Exported presets are files you choose to create and manage yourself. Removing the extension removes its Chrome-managed settings and permissions; exported files are not deleted. Browser profile backups or operating-system memory management are outside the extension's control.</p>
+<h2>7. Limited Use and Voluntary Feedback</h2>
+<p>PortalFX uses locally handled website content and browsing context only to provide its stated visual-effects features and their safety checks. It does not use them for advertising, profiling, sale, human review, or purposes unrelated to those features. Its use of that data follows the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+<p>There is no automatic feedback upload. If you voluntarily contact the publisher through a beta invitation or the Chrome Web Store support channel, send only information you choose to share. Do not include private page captures, credentials or personal browsing details. The selected support platform's own privacy practices apply to that voluntary message. The public publisher/support contact must be recorded before a public listing is submitted.</p>
+<h2>8. Policy Hosting and Changes</h2>
+<p>The extension includes this policy for offline reading. A separately hosted copy may be published for store review. Visiting that website is a separate action; its hosting provider may process ordinary web-request logs. PortalFX itself does not fetch that site or send extension data to it. Changes to this policy will be dated and included with the relevant release.</p></main></body></html>

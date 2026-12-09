@@ -1,0 +1,29 @@
+{
+  "node": "v22.20.0",
+  "frozenOfflineInstall": true,
+  "outputs": {
+    "apps/extension/.output/chrome-mv3": {
+      "assets/ui-state-BuXrcaev.css": "90fd2c06876ccb614b998fa6615da09720128b7a0334446b43291de2aab34c82",
+      "background.js": "69c06912d4a079787c39f4bd35d42653e1d11606c167605ed3bbe371a89da09b",
+      "chunks/options-Bzg8a6xX.js": "f514abc575ab7e2865023b1cc5b44edd4dd96da32e5f066ef946472eac18309a",
+      "chunks/popup-B6Kz3l0A.js": "3351db08da2cd0fbd2c4f5f8e8d4962c182abc807cce48a9339879e3cbe2f1d7",
+      "chunks/studio-preview-DVlVu8RG.js": "67275220f51f8cb3a03d4feff48c0962f210dd72cf26f20b84680693358bf1d2",
+      "chunks/ui-state-BPmKw3-t.js": "32673c8fa1831e1f93f120f7ef2436231e794989650fe9595f485b8b2c8f8f5c",
+      "content-scripts/arrival.js": "4295654e0836cbfdd6e514028c4c3f229121ac0f6c2e029e7ed5720709148542",
+      "content-scripts/controller.js": "1f2ffa3bef405e821717e71a2eeedb5a6c7a9038f546a80dbfad794178facd9b",
+      "content-scripts/overlay.js": "6e7ecc416154965364c57cfe61b6c4d32a540c305e4e459a59b502b598c7d42d",
+      "manifest.json": "ec34eeaa66027f23081640ddecc45a191e78d59f05bc63da01fb784d5fc78f0a",
+      "options.html": "fd2945d6bfda51e3ad4b4f6a950b205e8ad0a644b3aad96aadbedeb2434cbd46",
+      "popup.html": "b787deedf3f618e95ba0a955a38c5114d6e0a75cf1e27f4f91cfb7fe48abe17c",
+      "THIRD_PARTY_NOTICES.txt": "fc2ed3a637ef94dd21de25ace2eaaf945a3be2155a7d6295d290f26ff8cf53c5"
+    },
+    "apps/playground/dist": {
+      "assets/benchmark-uRVC26SW.js": "f551547081fdb175f5ed52127deaced8e141f510ccc8208ddb34ad47ede43141",
+      "assets/main-BuXrcaev.css": "90fd2c06876ccb614b998fa6615da09720128b7a0334446b43291de2aab34c82",
+      "assets/main-CtYc6m7C.js": "5d3dce211f53803f95ef5be9cdb2f999f76c09c556baf0757749e02ac4d10f61",
+      "assets/src-juO6GPQK.js": "1ff5d890be70ddf367b880d4035d8198792ca0a7a304c5da58fdbcf851318b8d",
+      "benchmark.html": "c8483a90769a377803f0cde555a859eb6d29ba43367b14622bb8001f36ed9264",
+      "index.html": "ba992bbe71c4fafe7dca9487f8d5f818ef45ae7b40ba3f1847dd83013e9454f3"
+    }
+  }
+}

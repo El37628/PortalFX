@@ -1,0 +1,11 @@
+node_modules
+**/.wxt
+**/.output
+**/dist
+test-results
+playwright-report
+docs/phase-reports/artifacts
+pnpm-lock.yaml
+# Generated from docs/PRIVACY_POLICY.md; exact copies and source hash audited.
+site/*.html
+apps/extension/public/privacy.html

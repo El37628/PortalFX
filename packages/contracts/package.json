@@ -1,0 +1,15 @@
+{
+  "name": "@portalfx/contracts",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./protocol": "./src/protocol.ts",
+    "./settings": "./src/settings.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "license": "MIT"
+}

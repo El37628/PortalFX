@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@source "../../../apps/extension";
+@source "../../../apps/playground";
+@source "./";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+:root {
+  color-scheme: dark;
+  --background: #0b1019;
+  --foreground: #edf1f5;
+  --card: #111925;
+  --muted: #1a2637;
+  --muted-foreground: #9cacc0;
+  --primary: #8bdac7;
+  --primary-foreground: #102b25;
+  --border: #283446;
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+select {
+  min-height: 40px;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  padding: 8px 12px;
+  color: var(--foreground);
+}
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+::selection {
+  background: #355e55;
+  color: white;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

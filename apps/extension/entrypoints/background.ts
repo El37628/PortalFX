@@ -1,0 +1,677 @@
+import { defineBackground } from 'wxt/utils/define-background';
+import { z } from 'zod';
+import {
+  readPreferences as decodePreferences,
+  isExcluded,
+  applyPreferencesPatch,
+} from '@portalfx/contracts/settings';
+import { Coordinator, type Invocation, type Source } from '../browser/coordinator';
+import { allowedUrl, exactOriginPattern, sameViewport } from '../browser/policy';
+import {
+  preferencesSchema,
+  probeSchema,
+  resultSchema,
+  workerMessageSchema,
+  type ActiveTabStatus,
+  type ContentMessage,
+  type Preferences,
+} from '../browser/protocol';
+import { CaptureGate, deadline, type Session } from '../browser/safety';
+import { arrivalTicketMatches, arrivalTtlMs, freshArrival } from '../browser/arrival-policy';
+
+const menuId = 'portalfx-open-here';
+const leaseSchema = z.strictObject({ lastAt: z.number().finite(), until: z.number().finite() });
+const ackSchema = z.strictObject({ ok: z.literal(true) });
+
+export default defineBackground(() => {
+  let generation = 0;
+  const epochs = new Map<number, number>();
+  const epochFor = (tabId: number) => {
+    if (!epochs.has(tabId)) epochs.set(tabId, ++generation);
+    return epochs.get(tabId)!;
+  };
+  let lastResult: unknown = { outcome: 'idle' };
+  const arrivalRuns = new Map<number, { documentId: string; sessionId: string }>();
+  let preferenceWrites: Promise<unknown> = Promise.resolve();
+  const loadPreferences = async (): Promise<Preferences> => {
+    const { preferences } = await chrome.storage.local.get('preferences');
+    return decodePreferences(preferences).value;
+  };
+  const readPreferences = async (): Promise<Preferences> => {
+    await preferenceWrites.catch(() => undefined);
+    return loadPreferences();
+  };
+  const updatePreferences = (update: (current: Preferences) => Preferences): Promise<unknown> => {
+    preferenceWrites = preferenceWrites
+      .catch(() => undefined)
+      .then(async () => {
+        const next = preferencesSchema.parse(update(await loadPreferences()));
+        await chrome.storage.local.set({ preferences: next });
+        return next;
+      });
+    return preferenceWrites;
+  };
+  // A restarted worker never replays an ambiguous handoff. Receipt/commit
+  // metadata is short-lived and contains no pixels, paths or browsing history.
+  const ready = chrome.storage.session
+    .setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' })
+    .then(async () => {
+      const items = await chrome.storage.session.get(null);
+      const stale = Object.entries(items)
+        .filter(([key, value]) => {
+          if (key.startsWith('arrivalTicket:')) return true;
+          if (!key.startsWith('commit:') && !key.startsWith('arrival:')) return false;
+          return (
+            !value ||
+            typeof value !== 'object' ||
+            !('expiresAt' in value) ||
+            !Number.isFinite(value.expiresAt) ||
+            Number(value.expiresAt) <= Date.now()
+          );
+        })
+        .map(([key]) => key);
+      if (stale.length) await chrome.storage.session.remove(stale);
+    });
+  void ready.catch(() => undefined);
+  const send = (
+    source: Pick<Source, 'tabId' | 'documentId'>,
+    message: ContentMessage,
+  ): Promise<unknown> =>
+    chrome.tabs.sendMessage(source.tabId, message, { documentId: source.documentId, frameId: 0 });
+  const focused = async (tabId: number, windowId: number): Promise<boolean> => {
+    const [tab, window] = await Promise.all([chrome.tabs.get(tabId), chrome.windows.get(windowId)]);
+    return (
+      tab.active &&
+      tab.windowId === windowId &&
+      window.focused === true &&
+      !tab.incognito &&
+      !tab.discarded &&
+      !tab.pendingUrl
+    );
+  };
+  const inject = async (tabId: number, file: 'controller' | 'overlay', documentId?: string) => {
+    const injected = await chrome.scripting.executeScript({
+      target: documentId ? { tabId, documentIds: [documentId] } : { tabId, frameIds: [0] },
+      world: 'ISOLATED',
+      files: [`content-scripts/${file}.js`],
+    });
+    const top = injected.find((frame) => frame.frameId === 0);
+    if (documentId && top?.documentId !== documentId) throw new Error('Stale document');
+    return top?.documentId;
+  };
+  const gate = new CaptureGate({
+    async read() {
+      await ready;
+      const { captureLease } = await chrome.storage.session.get('captureLease');
+      if (captureLease === undefined) return;
+      return leaseSchema.parse(captureLease); // Corrupt state skips capture, never opens the gate.
+    },
+    async write(lease) {
+      await chrome.storage.session.set({ captureLease: lease });
+    },
+  });
+  const cancel = async (source: Pick<Source, 'tabId' | 'documentId'>, sessionId: string) => {
+    await send(source, { v: 1, type: 'cancel', sessionId }).catch(() => undefined);
+  };
+  const valid = async (source: Source, sessionId: string) => {
+    const preferences = await readPreferences();
+    if (
+      source.epoch !== epochFor(source.tabId) ||
+      !preferences.enabled ||
+      isExcluded(source.href, preferences) ||
+      !allowedUrl(source.href) ||
+      !(await focused(source.tabId, source.windowId))
+    )
+      return false;
+    const tab = await chrome.tabs.get(source.tabId);
+    if (tab.url !== source.href || tab.status === 'loading') return false;
+    const checked = probeSchema.safeParse(
+      await send(source, {
+        v: 1,
+        type: 'probe',
+        sessionId,
+        respectReducedMotion: preferences.respectReducedMotion,
+      }),
+    );
+    return (
+      checked.success &&
+      checked.data.href === source.href &&
+      sameViewport(source.viewport, checked.data.viewport) &&
+      source.epoch === epochFor(source.tabId)
+    );
+  };
+  const coordinator = new Coordinator({
+    async prepare(invocation) {
+      await ready;
+      const preferences = await readPreferences();
+      if (
+        !preferences.enabled ||
+        isExcluded(invocation.href, preferences) ||
+        !allowedUrl(invocation.href) ||
+        invocation.epoch !== epochFor(invocation.tabId) ||
+        !(await focused(invocation.tabId, invocation.windowId))
+      )
+        return;
+      const documentId = await inject(invocation.tabId, 'controller');
+      if (!documentId || invocation.epoch !== epochFor(invocation.tabId)) return;
+      const parsed = probeSchema.safeParse(
+        await send(
+          { tabId: invocation.tabId, documentId },
+          {
+            v: 1,
+            type: 'probe',
+            respectReducedMotion: preferences.respectReducedMotion,
+            ...(invocation.target ? { target: invocation.target } : {}),
+          },
+        ),
+      );
+      if (
+        !parsed.success ||
+        parsed.data.href !== invocation.href ||
+        invocation.epoch !== epochFor(invocation.tabId)
+      )
+        return;
+      return { ...invocation, documentId, viewport: parsed.data.viewport };
+    },
+    async begin(source, sessionId, expiresAt) {
+      const target = source.target;
+      const preferences = await readPreferences();
+      return ackSchema.safeParse(
+        await send(source, {
+          v: 1,
+          type: 'begin',
+          sessionId,
+          expiresAt,
+          viewport: source.viewport,
+          respectReducedMotion: preferences.respectReducedMotion,
+          ...(target ? { target } : {}),
+        }),
+      ).success;
+    },
+    valid,
+    async capture(source, sessionId) {
+      if (!(await readPreferences()).captureEnabled) return;
+      return gate.capture(async () => {
+        if (
+          !(await valid(source, sessionId)) ||
+          !(await focused(source.tabId, source.windowId)) ||
+          source.epoch !== epochFor(source.tabId)
+        )
+          throw new Error('Stale capture');
+        return chrome.tabs.captureVisibleTab(source.windowId, { format: 'png' });
+      });
+    },
+    async play(source, sessionId, pixels, outgoing, expiresAt, prepareExpiresAt) {
+      try {
+        if (!(await valid(source, sessionId)) || Date.now() >= expiresAt)
+          throw new Error('Stale playback');
+        if (Date.now() >= prepareExpiresAt) throw new Error('Capture/prepare deadline');
+        await deadline(
+          inject(source.tabId, 'overlay', source.documentId),
+          Math.max(0, Math.min(prepareExpiresAt, expiresAt) - Date.now()),
+        );
+        if (!(await valid(source, sessionId)) || Date.now() >= expiresAt)
+          throw new Error('Stale playback');
+        if (Date.now() >= prepareExpiresAt) throw new Error('Capture/prepare deadline');
+        const preferences = await readPreferences(),
+          effectId = preferences.defaultEffect;
+        const params = preferences.effectParameters[effectId];
+        const operation = send(source, {
+          v: 1,
+          type: 'play',
+          sessionId,
+          expiresAt,
+          prepareExpiresAt,
+          stage: outgoing ? 'outgoing' : 'in-place',
+          effectId,
+          quality: preferences.quality === 'auto' ? 'low' : preferences.quality,
+          ...(outgoing
+            ? {}
+            : { durationMs: Math.min(600, Math.round(preferences.durationMs * 0.75)) }),
+          respectReducedMotion: preferences.respectReducedMotion,
+          ...(params ? { params } : {}),
+          viewport: source.viewport,
+          ...(pixels ? { pixels } : {}),
+        });
+        pixels = undefined;
+        return resultSchema.parse(await operation);
+      } finally {
+        // Release even a source rejected before the send operation was created.
+        // eslint-disable-next-line no-useless-assignment
+        pixels = undefined;
+      }
+    },
+    cancel,
+    async stopEffect(source, sessionId) {
+      await send(source, { v: 1, type: 'finish-render', sessionId });
+    },
+    async persistCommit(session: Session, source, target) {
+      const preferences = await readPreferences();
+      const origin = allowedUrl(target)?.origin;
+      if (!origin || !(await valid(source, session.id))) throw new Error('Stale commit');
+      const now = Date.now();
+      await chrome.storage.session.set({
+        [`commit:${session.tabId}`]: {
+          sessionId: session.id,
+          documentId: session.documentId,
+          expiresAt: now + arrivalTtlMs,
+        },
+        [`arrivalTicket:${session.tabId}`]: {
+          sessionId: session.id,
+          sourceDocumentId: session.documentId,
+          origin,
+          effectId: preferences.defaultEffect,
+          createdAt: now,
+          expiresAt: now + arrivalTtlMs,
+        },
+      });
+    },
+    async navigate(source, target) {
+      if (!allowedUrl(target)) throw new Error('Invalid target');
+      // Resolving this API means requested, never proof that a destination loaded.
+      await chrome.tabs.update(source.tabId, { url: target });
+    },
+  });
+  const invalidateTab = (tabId: number) => {
+    epochs.set(tabId, ++generation);
+    coordinator.cancel(tabId);
+    const run = arrivalRuns.get(tabId);
+    if (run) {
+      void cancel({ tabId, documentId: run.documentId }, run.sessionId);
+      arrivalRuns.delete(tabId);
+    }
+  };
+  const invalidate = () => {
+    for (const tabId of epochs.keys()) invalidateTab(tabId);
+  };
+  const invoke = async (
+    tab: chrome.tabs.Tab,
+    target?: string,
+    expectedEpoch = tab.id === undefined ? -1 : epochFor(tab.id),
+  ) => {
+    if (
+      tab.id === undefined ||
+      tab.incognito ||
+      !allowedUrl(tab.url) ||
+      (target !== undefined && !allowedUrl(target))
+    ) {
+      lastResult = { outcome: 'unsupported' };
+      return;
+    }
+    const invocation: Invocation = {
+      tabId: tab.id,
+      windowId: tab.windowId,
+      href: tab.url!,
+      epoch: expectedEpoch,
+      ...(target ? { target } : {}),
+    };
+    lastResult = await coordinator.run(invocation);
+  };
+  const ensureMenu = async () => {
+    const config = {
+      title: 'PortalFX: open link in this tab',
+      contexts: ['link' as const],
+      documentUrlPatterns: ['http://*/*', 'https://*/*'],
+      targetUrlPatterns: ['http://*/*', 'https://*/*'],
+    } satisfies Omit<chrome.contextMenus.CreateProperties, 'id'>;
+    try {
+      await chrome.contextMenus.update(menuId, config);
+    } catch {
+      await chrome.contextMenus.removeAll();
+      await new Promise<void>((resolve, reject) => {
+        chrome.contextMenus.create({ id: menuId, ...config }, () => {
+          if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
+          else resolve();
+        });
+      });
+    }
+  };
+  const reconcile = async () => {
+    await ready;
+    const preferences = await readPreferences();
+    const permitted: string[] = [];
+    for (const origin of preferences.arrivalOrigins) {
+      const pattern = exactOriginPattern(origin);
+      if (
+        preferences.enabled &&
+        !isExcluded(origin, preferences) &&
+        pattern &&
+        (await chrome.permissions.contains({ origins: [pattern] }))
+      )
+        permitted.push(pattern);
+    }
+    const patterns = [...new Set(permitted)].sort();
+    const old = (await chrome.scripting.getRegisteredContentScripts()).filter((script) =>
+      script.id.startsWith('portalfx-arrival-'),
+    );
+    if (
+      old.length === 1 &&
+      old[0]!.id === 'portalfx-arrival-v1' &&
+      JSON.stringify([...(old[0]!.matches ?? [])].sort()) === JSON.stringify(patterns)
+    )
+      return;
+    if (old.length)
+      await chrome.scripting.unregisterContentScripts({ ids: old.map((script) => script.id) });
+    if (patterns.length)
+      await chrome.scripting.registerContentScripts([
+        {
+          id: 'portalfx-arrival-v1',
+          js: ['content-scripts/arrival.js'],
+          matches: patterns,
+          allFrames: false,
+          runAt: 'document_start',
+          persistAcrossSessions: true,
+          world: 'ISOLATED',
+        },
+      ]);
+  };
+  let registrationWork: Promise<unknown> = Promise.resolve();
+  const queueReconcile = () => {
+    registrationWork = registrationWork.catch(() => undefined).then(reconcile);
+    return registrationWork;
+  };
+  const arrival = async (sender: chrome.runtime.MessageSender, createdAt: number) => {
+    const tab = sender.tab;
+    if (
+      !tab ||
+      tab.id === undefined ||
+      tab.incognito ||
+      sender.frameId !== 0 ||
+      !sender.documentId ||
+      (sender.documentLifecycle && sender.documentLifecycle !== 'active') ||
+      !allowedUrl(sender.url) ||
+      !freshArrival(createdAt)
+    )
+      return { ok: false };
+    await ready;
+    const tabId = tab.id,
+      documentId = sender.documentId,
+      href = sender.url!;
+    const identity = { tabId, documentId },
+      origin = new URL(href).origin;
+    const preferences = await readPreferences(),
+      pattern = exactOriginPattern(origin);
+    if (
+      !preferences.enabled ||
+      isExcluded(href, preferences) ||
+      !preferences.arrivalOrigins.includes(origin) ||
+      !pattern ||
+      !(await chrome.permissions.contains({ origins: [pattern] })) ||
+      !(await focused(tabId, tab.windowId)) ||
+      arrivalRuns.has(tabId)
+    )
+      return { ok: false };
+    const sessionId = crypto.randomUUID(),
+      arrivalEpoch = epochFor(tabId);
+    arrivalRuns.set(tabId, { documentId, sessionId }); // Lock before any further await.
+    const expiresAt = Date.now() + 500;
+    const prepareExpiresAt = Date.now() + 250;
+    try {
+      const receiptKey = `arrival:${tabId}`,
+        ticketKey = `arrivalTicket:${tabId}`;
+      const metadata = await chrome.storage.session.get([receiptKey, ticketKey]);
+      const receipt = metadata[receiptKey] as { documentId?: unknown } | undefined;
+      if (receipt?.documentId === documentId) return { ok: false };
+      const ticket = metadata[ticketKey];
+      await chrome.storage.session.set({
+        [receiptKey]: { documentId, expiresAt: Date.now() + 600_000 },
+      });
+      if (ticket !== undefined) {
+        await chrome.storage.session.remove(ticketKey);
+        if (!arrivalTicketMatches(ticket, origin)) return { ok: false };
+      }
+      const stillValid = async () => {
+        const current = await readPreferences(),
+          observed = await chrome.tabs.get(tabId);
+        return (
+          arrivalEpoch === epochFor(tabId) &&
+          Date.now() < expiresAt &&
+          freshArrival(createdAt) &&
+          current.enabled &&
+          !isExcluded(href, current) &&
+          current.arrivalOrigins.includes(origin) &&
+          observed.url === href &&
+          (await chrome.permissions.contains({ origins: [pattern] })) &&
+          (await focused(tabId, tab.windowId))
+        );
+      };
+      if (!(await stillValid())) return { ok: false };
+      await deadline(
+        inject(tabId, 'controller', documentId),
+        Math.max(0, prepareExpiresAt - Date.now()),
+      );
+      const probe = probeSchema.safeParse(
+        await send(identity, {
+          v: 1,
+          type: 'probe',
+          respectReducedMotion: preferences.respectReducedMotion,
+        }),
+      );
+      if (!probe.success || probe.data.href !== href || !(await stillValid())) return { ok: false };
+      if (
+        !ackSchema.safeParse(
+          await send(identity, {
+            v: 1,
+            type: 'begin',
+            sessionId,
+            expiresAt,
+            viewport: probe.data.viewport,
+            respectReducedMotion: preferences.respectReducedMotion,
+          }),
+        ).success
+      )
+        return { ok: false };
+      if (Date.now() >= prepareExpiresAt) return { ok: false };
+      await deadline(
+        inject(tabId, 'overlay', documentId),
+        Math.max(0, prepareExpiresAt - Date.now()),
+      );
+      if (!(await stillValid())) return { ok: false };
+      const effectId = arrivalTicketMatches(ticket, origin)
+        ? ticket.effectId
+        : preferences.defaultEffect;
+      const params = preferences.effectParameters[effectId];
+      const played = resultSchema.parse(
+        await deadline(
+          send(identity, {
+            v: 1,
+            type: 'play',
+            stage: 'arrival',
+            sessionId,
+            expiresAt,
+            prepareExpiresAt,
+            effectId,
+            quality: preferences.quality === 'auto' ? 'low' : preferences.quality,
+            respectReducedMotion: preferences.respectReducedMotion,
+            ...(params ? { params } : {}),
+            viewport: probe.data.viewport,
+          }),
+          Math.max(0, expiresAt - Date.now()),
+        ),
+      );
+      return { ok: played.outcome === 'completed' };
+    } finally {
+      await deadline(cancel(identity, sessionId), 50).catch(() => undefined);
+      if (arrivalRuns.get(tabId)?.sessionId === sessionId) arrivalRuns.delete(tabId);
+    }
+  };
+  const computeActiveTabStatus = async (preferences: Preferences): Promise<ActiveTabStatus> => {
+    const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+    if (!tab || tab.incognito || !allowedUrl(tab.url)) {
+      return { status: 'unsupported', arrivalAllowed: false };
+    }
+    const origin = new URL(tab.url!).origin;
+    const pattern = exactOriginPattern(origin);
+    const hasPermission = pattern
+      ? await chrome.permissions.contains({ origins: [pattern] })
+      : false;
+    const arrivalAllowed = hasPermission && preferences.arrivalOrigins.includes(origin);
+    if (!preferences.enabled) return { status: 'disabled', origin, arrivalAllowed };
+    if (isExcluded(tab.url!, preferences)) return { status: 'excluded', origin, arrivalAllowed };
+    if (arrivalAllowed) return { status: 'arrival-enabled', origin, arrivalAllowed: true };
+    return { status: 'allowed', origin, arrivalAllowed: false };
+  };
+  // Register every listener synchronously. Bootstrap is awaited inside operations.
+  chrome.action.onClicked.addListener((tab) => {
+    void invoke(tab).catch(() => {
+      lastResult = { outcome: 'failed' };
+    });
+  });
+  chrome.commands.onCommand.addListener((command) => {
+    if (command === 'play-current-page')
+      void chrome.tabs
+        .query({ active: true, currentWindow: true })
+        .then((tabs) => {
+          if (tabs[0]) return invoke(tabs[0]);
+        })
+        .catch(() => {
+          lastResult = { outcome: 'failed' };
+        });
+  });
+  chrome.contextMenus.onClicked.addListener((info, tab) => {
+    if (
+      info.menuItemId === menuId &&
+      tab &&
+      info.linkUrl &&
+      !info.editable &&
+      (info.frameId === undefined || info.frameId === 0)
+    )
+      void invoke(tab, info.linkUrl).catch(() => {
+        lastResult = { outcome: 'failed' };
+      });
+  });
+  const start = () => {
+    void ensureMenu().catch(() => undefined);
+    void queueReconcile().catch(() => undefined);
+  };
+  chrome.runtime.onInstalled.addListener(start);
+  chrome.runtime.onStartup.addListener(start);
+  chrome.tabs.onActivated.addListener(invalidate);
+  chrome.windows.onFocusChanged.addListener(invalidate);
+  chrome.tabs.onRemoved.addListener((tabId) => {
+    invalidateTab(tabId);
+    epochs.delete(tabId);
+    void chrome.storage.session.remove([
+      `commit:${tabId}`,
+      `arrival:${tabId}`,
+      `arrivalTicket:${tabId}`,
+    ]);
+  });
+  chrome.tabs.onUpdated.addListener((tabId, change) => {
+    if (change.status === 'loading' || change.url || change.discarded) invalidateTab(tabId);
+  });
+  chrome.tabs.onReplaced.addListener((added, removed) => {
+    invalidateTab(removed);
+    epochs.delete(removed);
+    invalidateTab(added);
+    void chrome.storage.session.remove([
+      `commit:${removed}`,
+      `arrival:${removed}`,
+      `arrivalTicket:${removed}`,
+    ]);
+  });
+  chrome.permissions.onRemoved.addListener(() => {
+    invalidate();
+    void queueReconcile().catch(() => undefined);
+  });
+  chrome.permissions.onAdded.addListener(() => {
+    void queueReconcile().catch(() => undefined);
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes['preferences']) {
+      invalidate();
+      void queueReconcile().catch(() => undefined);
+    }
+  });
+  chrome.runtime.onMessage.addListener((raw: unknown, sender, respond) => {
+    if (sender.id !== chrome.runtime.id) return;
+    const parsed = workerMessageSchema.safeParse(raw);
+    if (!parsed.success) return;
+    const message = parsed.data;
+    if (message.type === 'arrival') {
+      void arrival(sender, message.createdAt)
+        .then(respond)
+        .catch(() => respond({ ok: false }));
+      return true;
+    }
+    if (message.type === 'session-cancelled') {
+      if (sender.tab?.id !== undefined && sender.frameId === 0 && sender.documentId)
+        coordinator.cancelSession(sender.tab.id, sender.documentId, message.sessionId);
+      respond({ ok: true });
+      return;
+    }
+    const isOptions = sender.url === chrome.runtime.getURL('options.html'),
+      isPopup = sender.url === chrome.runtime.getURL('popup.html');
+    if ((!isOptions && !isPopup) || (sender.frameId !== undefined && sender.frameId !== 0)) return;
+    if (
+      !isOptions &&
+      (message.type === 'arrival-rule' ||
+        message.type === 'reconcile' ||
+        (message.type === 'settings' && message.patch.siteRules))
+    )
+      return;
+    void (async () => {
+      await ready;
+      if (message.type === 'configure' || message.type === 'settings') {
+        invalidate();
+        await updatePreferences((current) =>
+          message.type === 'configure'
+            ? { ...current, enabled: message.enabled }
+            : applyPreferencesPatch(current, message.patch),
+        );
+        await queueReconcile();
+      } else if (message.type === 'play-current') {
+        if (!isPopup) return { ok: false };
+        const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+        if (!tab || tab.id === undefined) return { ok: false };
+        const invocationEpoch = epochFor(tab.id);
+        setTimeout(() => {
+          void invoke(tab, undefined, invocationEpoch).catch(() => {
+            lastResult = { outcome: 'failed' };
+          });
+        }, 50);
+      } else if (message.type === 'arrival-rule') {
+        const pattern = exactOriginPattern(message.origin);
+        if (
+          !pattern ||
+          new URL(message.origin).origin !== message.origin ||
+          (message.enabled && !(await chrome.permissions.contains({ origins: [pattern] })))
+        )
+          return { ok: false };
+        invalidate();
+        await updatePreferences((current) => ({
+          ...current,
+          arrivalOrigins: message.enabled
+            ? [...new Set([...current.arrivalOrigins, message.origin])]
+            : current.arrivalOrigins.filter((origin) => origin !== message.origin),
+        }));
+        await queueReconcile();
+      } else if (message.type === 'set-current-site-excluded') {
+        const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+        const parsedUrl = tab && !tab.incognito ? allowedUrl(tab.url) : undefined;
+        if (!parsedUrl) return { ok: false };
+        invalidate();
+        const origin = parsedUrl.origin;
+        await updatePreferences((current) => {
+          const rest = current.siteRules.filter((rule) => rule.origin !== origin);
+          return {
+            ...current,
+            siteRules: message.excluded ? [...rest, { origin, excluded: true }] : rest,
+          };
+        });
+        await queueReconcile();
+      } else if (message.type === 'reconcile') await queueReconcile();
+      const preferences = await readPreferences();
+      return {
+        ok: true,
+        preferences,
+        lastResult,
+        ...(isPopup ? { activeTab: await computeActiveTabStatus(preferences) } : {}),
+      };
+    })()
+      .then(respond)
+      .catch(() => respond({ ok: false }));
+    return true;
+  });
+  start();
+});

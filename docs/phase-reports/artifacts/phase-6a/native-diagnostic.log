@@ -1,0 +1,55 @@
+
+> portalfx@0.0.1 test:e2e /home/findteam/portalfx
+> playwright test --grep 'explicit fail destination|a Chrome-assigned action shortcut|declining Chrome arrival permission' --repeat-each=5 --max-failures=5 --reporter=list,json
+
+[WebServer] (node:1609930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1609942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1609954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 1 worker
+
+(node:1610015) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓   1 tests/e2e/browser.spec.ts:214:5 › native Chromium UI (Linux X11 + xdotool) › explicit fail destination is requested once and does not strand an overlay (2.4s)
+
+  ✓   2 tests/e2e/integration.spec.ts:157:3 › production native browser integration › a Chrome-assigned action shortcut opens the actual popup and Play captures the source (2.7s)
+
+  ✓   3 tests/e2e/integration.spec.ts:487:3 › production native browser integration › declining Chrome arrival permission leaves no origin grant or registration (2.0s)
+(node:1610830) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓   4 tests/e2e/browser.spec.ts:214:5 › native Chromium UI (Linux X11 + xdotool) › explicit fail destination is requested once and does not strand an overlay (2.7s)
+
+  ✓   5 tests/e2e/integration.spec.ts:157:3 › production native browser integration › a Chrome-assigned action shortcut opens the actual popup and Play captures the source (2.6s)
+
+  ✓   6 tests/e2e/integration.spec.ts:487:3 › production native browser integration › declining Chrome arrival permission leaves no origin grant or registration (2.1s)
+(node:1611636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓   7 tests/e2e/browser.spec.ts:214:5 › native Chromium UI (Linux X11 + xdotool) › explicit fail destination is requested once and does not strand an overlay (2.7s)
+
+  ✓   8 tests/e2e/integration.spec.ts:157:3 › production native browser integration › a Chrome-assigned action shortcut opens the actual popup and Play captures the source (2.6s)
+
+  ✓   9 tests/e2e/integration.spec.ts:487:3 › production native browser integration › declining Chrome arrival permission leaves no origin grant or registration (2.0s)
+(node:1612444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  10 tests/e2e/browser.spec.ts:214:5 › native Chromium UI (Linux X11 + xdotool) › explicit fail destination is requested once and does not strand an overlay (2.2s)
+
+  ✓  11 tests/e2e/integration.spec.ts:157:3 › production native browser integration › a Chrome-assigned action shortcut opens the actual popup and Play captures the source (2.5s)
+
+  ✓  12 tests/e2e/integration.spec.ts:487:3 › production native browser integration › declining Chrome arrival permission leaves no origin grant or registration (2.0s)
+(node:1613238) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  13 tests/e2e/browser.spec.ts:214:5 › native Chromium UI (Linux X11 + xdotool) › explicit fail destination is requested once and does not strand an overlay (2.3s)
+
+  ✓  14 tests/e2e/integration.spec.ts:157:3 › production native browser integration › a Chrome-assigned action shortcut opens the actual popup and Play captures the source (2.7s)
+
+  ✓  15 tests/e2e/integration.spec.ts:487:3 › production native browser integration › declining Chrome arrival permission leaves no origin grant or registration (2.1s)
+
+  15 passed (39.0s)

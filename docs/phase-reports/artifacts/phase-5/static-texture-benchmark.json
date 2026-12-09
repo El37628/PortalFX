@@ -1,0 +1,38 @@
+{
+  "scenario": "paused shared texture-probe: source drawing, renderer, shader prepare and first render submission",
+  "limitations": "Headless development observation. CPU wall time, not GPU completion or animation frame rate; no hardware tier certification.",
+  "browser": "159.0.8154.6",
+  "node": "v22.20.0",
+  "platform": "linux",
+  "arch": "x64",
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "samplesMs": [
+    13.399999976158142,
+    18.90000009536743,
+    16.300000071525574,
+    16.399999976158142,
+    16,
+    15.599999904632568,
+    15.700000047683716,
+    19.100000023841858,
+    16.300000071525574,
+    15.900000095367432,
+    16.100000023841858,
+    15.100000023841858,
+    15.699999928474426,
+    18.5,
+    17.5,
+    17.5,
+    16.100000023841858,
+    15.100000023841858,
+    15.599999904632568,
+    16.5
+  ],
+  "firstMountMs": 13.399999976158142,
+  "subsequentP50Ms": 16.100000023841858,
+  "subsequentP95Ms": 19.100000023841858
+}

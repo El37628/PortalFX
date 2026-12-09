@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540">
+  <title>PortalFX original visual direction studies</title>
+  <desc>Conceptual vector studies for an amber black hole, violet rift, and jade glass fragments. These are art references rather than finished effect screenshots.</desc>
+  <defs><radialGradient id="amber"><stop stop-color="#070d16" offset=".32"/><stop stop-color="#efbc79" offset=".48"/><stop stop-color="#7b5946" offset=".52"/><stop stop-color="#111925" offset="1"/></radialGradient><linearGradient id="rift"><stop stop-color="#8bdac7"/><stop offset=".5" stop-color="#9eabff"/><stop offset="1" stop-color="#d9c8ff"/></linearGradient></defs>
+  <rect width="1200" height="540" fill="#0b1019"/>
+  <text x="40" y="48" fill="#edf1f5" font-family="system-ui,sans-serif" font-size="20">PORTALFX / ORIGINAL DIRECTION STUDIES</text>
+  <text x="40" y="78" fill="#9cacc0" font-family="system-ui,sans-serif" font-size="13">Light, depth and actual page imagery. Concept board — not production effect footage.</text>
+  <g stroke="#283446"><rect x="30" y="110" width="365" height="360" rx="12" fill="#111925"/><rect x="418" y="110" width="365" height="360" rx="12" fill="#111925"/><rect x="806" y="110" width="365" height="360" rx="12" fill="#111925"/></g>
+  <circle cx="212" cy="270" r="115" fill="url(#amber)"/><ellipse cx="212" cy="270" rx="135" ry="32" fill="none" stroke="#ffe0b4" stroke-width="3" transform="rotate(-18 212 270)"/><circle cx="212" cy="270" r="42" fill="#030609"/>
+  <path d="M592 155L625 205 610 245 643 290 605 350 622 390 576 349 589 300 565 260 591 210Z" fill="#080c1b" stroke="url(#rift)" stroke-width="7"/><path d="M575 170L551 188M650 230L673 218M558 324L533 333M638 360L660 379" stroke="#bac8ff" stroke-width="2"/>
+  <g stroke="#bfe9df" stroke-width="2" fill="#294a4a"><path d="M881 200L961 176 945 256 886 283Z"/><path d="M978 180L1083 223 1000 265Z"/><path d="M953 280L1002 279 1030 350 969 387 910 330Z"/><path d="M1044 274L1098 249 1123 349 1065 355Z"/></g>
+  <g fill="#edf1f5" font-family="system-ui,sans-serif" font-size="18"><text x="54" y="424">01 / BLACK HOLE</text><text x="442" y="424">02 / DIMENSIONAL RIFT</text><text x="830" y="424">03 / REALITY SHATTER</text></g>
+  <g fill="#9cacc0" font-family="system-ui,sans-serif" font-size="12"><text x="54" y="449">Restrained amber light. Curved image features.</text><text x="442" y="449">Irregular aperture. Coherent refraction and rim.</text><text x="830" y="449">Unique UV segments. Depth and ballistic motion.</text><text x="40" y="510">Original vector references / system fonts / no external art or franchise assets</text></g>
+</svg>

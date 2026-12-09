@@ -1,0 +1,21 @@
+Archive:  apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip
+    testing: LICENSE.txt              OK
+    testing: THIRD_PARTY_NOTICES.txt   OK
+    testing: assets/ui-state-BuXrcaev.css   OK
+    testing: background.js            OK
+    testing: chunks/options-BCzhYmEJ.js   OK
+    testing: chunks/popup-CZfRCXSo.js   OK
+    testing: chunks/studio-preview-MCnT8xsa.js   OK
+    testing: chunks/ui-state-BPmKw3-t.js   OK
+    testing: content-scripts/arrival.js   OK
+    testing: content-scripts/controller.js   OK
+    testing: content-scripts/overlay.js   OK
+    testing: icons/128.png            OK
+    testing: icons/16.png             OK
+    testing: icons/32.png             OK
+    testing: icons/48.png             OK
+    testing: manifest.json            OK
+    testing: options.html             OK
+    testing: popup.html               OK
+    testing: privacy.html             OK
+No errors detected in compressed data of apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip.

@@ -1,0 +1,55 @@
+name: Phase completion validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Completed implementation phase to validate
+        required: true
+        type: choice
+        options:
+          [
+            phase-0,
+            phase-1,
+            phase-2,
+            phase-3,
+            phase-4,
+            phase-5,
+            phase-6a,
+            phase-6b,
+            phase-6,
+            phase-7,
+          ]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    env:
+      PORTALFX_EVIDENCE_PHASE: ${{ inputs.phase }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+      - name: Install pinned package manager and dependencies
+        run: |
+          npm install --global pnpm@10.28.2
+          pnpm install --frozen-lockfile
+      - name: Prepare browser and native display tools
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth xdotool imagemagick
+      - name: Consolidated phase validation
+        run: pnpm validate:phase
+      - name: Native unpacked extension validation
+        env:
+          PORTALFX_NATIVE_UI: '1'
+          PORTALFX_VIRTUAL_DISPLAY: '1'
+          PORTALFX_PHASE0_GATE: '1'
+          PORTALFX_EVIDENCE_PHASE: ${{ inputs.phase }}
+        run: xvfb-run -a -s '-screen 0 1920x1080x24' pnpm test:e2e

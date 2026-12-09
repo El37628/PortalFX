@@ -1,0 +1,961 @@
+
+> portalfx@0.1.0 validate:phase /home/findteam/portalfx
+> pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm package:extension && pnpm verify:reproducible && pnpm benchmark && pnpm benchmark:runtime && pnpm benchmark:effects && pnpm test:e2e
+
+
+> portalfx@0.1.0 format:check /home/findteam/portalfx
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> portalfx@0.1.0 lint /home/findteam/portalfx
+> eslint .
+
+
+> portalfx@0.1.0 typecheck /home/findteam/portalfx
+> pnpm --filter @portalfx/extension prepare && tsc --noEmit
+
+
+> @portalfx/extension@0.1.0 prepare /home/findteam/portalfx/apps/extension
+> wxt prepare
+
+
+WXT 0.21.5
+ℹ Generating types...
+✔ Finished in 330 ms
+
+> portalfx@0.1.0 test /home/findteam/portalfx
+> vitest run
+
+
+ RUN  v5.1.2 /home/findteam/portalfx
+
+
+ Test Files  11 passed (11)
+      Tests  116 passed (116)
+   Start at  07:22:35
+   Duration  495ms (import 41%, tests 41%, transform 15%, worker 3%)
+
+
+> portalfx@0.1.0 package:extension /home/findteam/portalfx
+> pnpm build && node scripts/package-extension.mjs && node scripts/audit-zip.mjs
+
+
+> portalfx@0.1.0 build /home/findteam/portalfx
+> node scripts/build-notices.mjs && pnpm --filter @portalfx/extension build && node scripts/audit-build.mjs && pnpm --filter @portalfx/playground build && node scripts/audit-playground.mjs
+
+Built bundled and publishable static privacy pages from the canonical policy.
+Bundled license notices prepared for 16 production dependencies and WXT runtime helpers.
+
+> @portalfx/extension@0.1.0 build /home/findteam/portalfx/apps/extension
+> wxt build
+
+
+WXT 0.21.5
+ℹ Building chrome-mv3 for production with Vite 8.4.2
+[?25l⠋ Preparing...[K⠋ [1/5] arrival[K⠋ [2/5] background[K⠙ [2/5] background[K⠙ [3/5] controller[K⠹ [3/5] controller[K⠹ [4/5] options, popup[K⠸ [4/5] options, popup[K⠼ [4/5] options, popup[K⠴ [4/5] options, popup[K[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+⠴ [5/5] overlay[K⠦ [5/5] overlay[K⠧ [5/5] overlay[K[K[?25h[K[?25h✔ Built extension in 714 ms
+  ├─ .output/chrome-mv3/manifest.json                      1.03 kB  
+  ├─ .output/chrome-mv3/options.html                       532 B    
+  ├─ .output/chrome-mv3/popup.html                         469 B    
+  ├─ .output/chrome-mv3/privacy.html                       7.23 kB  
+  ├─ .output/chrome-mv3/background.js                      119.52 kB
+  ├─ .output/chrome-mv3/chunks/options-DT26lOBa.js         49.66 kB 
+  ├─ .output/chrome-mv3/chunks/popup-CZfRCXSo.js           5.29 kB  
+  ├─ .output/chrome-mv3/chunks/studio-preview-BdC_DaNg.js  596.83 kB
+  ├─ .output/chrome-mv3/chunks/ui-state-BPmKw3-t.js        367.53 kB
+  ├─ .output/chrome-mv3/content-scripts/arrival.js         3.98 kB  
+  ├─ .output/chrome-mv3/content-scripts/controller.js      109.95 kB
+  ├─ .output/chrome-mv3/content-scripts/overlay.js         703.25 kB
+  ├─ .output/chrome-mv3/assets/ui-state-BuXrcaev.css       27.22 kB 
+  ├─ .output/chrome-mv3/icons/128.png                      7.41 kB  
+  ├─ .output/chrome-mv3/icons/16.png                       543 B    
+  ├─ .output/chrome-mv3/icons/32.png                       1.27 kB  
+  ├─ .output/chrome-mv3/icons/48.png                       2.09 kB  
+  ├─ .output/chrome-mv3/LICENSE.txt                        1.08 kB  
+  └─ .output/chrome-mv3/THIRD_PARTY_NOTICES.txt            29.51 kB 
+Σ Total size: 2.03 MB                                    
+✔ Finished in 918 ms
+{
+  "manifestAudit": "passed",
+  "output": "/home/findteam/portalfx/apps/extension/.output/chrome-mv3",
+  "files": [
+    {
+      "file": "LICENSE.txt",
+      "bytes": 1078
+    },
+    {
+      "file": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 29512
+    },
+    {
+      "file": "assets/ui-state-BuXrcaev.css",
+      "bytes": 27216
+    },
+    {
+      "file": "background.js",
+      "bytes": 119524
+    },
+    {
+      "file": "chunks/options-DT26lOBa.js",
+      "bytes": 49663
+    },
+    {
+      "file": "chunks/popup-CZfRCXSo.js",
+      "bytes": 5292
+    },
+    {
+      "file": "chunks/studio-preview-BdC_DaNg.js",
+      "bytes": 596831
+    },
+    {
+      "file": "chunks/ui-state-BPmKw3-t.js",
+      "bytes": 367526
+    },
+    {
+      "file": "content-scripts/arrival.js",
+      "bytes": 3977
+    },
+    {
+      "file": "content-scripts/controller.js",
+      "bytes": 109948
+    },
+    {
+      "file": "content-scripts/overlay.js",
+      "bytes": 703248
+    },
+    {
+      "file": "icons/128.png",
+      "bytes": 7414
+    },
+    {
+      "file": "icons/16.png",
+      "bytes": 543
+    },
+    {
+      "file": "icons/32.png",
+      "bytes": 1270
+    },
+    {
+      "file": "icons/48.png",
+      "bytes": 2093
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 1027
+    },
+    {
+      "file": "options.html",
+      "bytes": 532
+    },
+    {
+      "file": "popup.html",
+      "bytes": 469
+    },
+    {
+      "file": "privacy.html",
+      "bytes": 7230
+    }
+  ],
+  "totalBytes": 2034393
+}
+
+> @portalfx/playground@0.0.1 build /home/findteam/portalfx/apps/playground
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 155 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/benchmark.html                  0.45 kB │ gzip:   0.31 kB
+dist/index.html                      0.47 kB │ gzip:   0.29 kB
+dist/assets/main-BuXrcaev.css       27.21 kB │ gzip:   5.55 kB
+dist/assets/benchmark-uRVC26SW.js    3.53 kB │ gzip:   1.57 kB
+dist/assets/main-CtYc6m7C.js       276.20 kB │ gzip:  86.20 kB
+dist/assets/src-juO6GPQK.js        700.90 kB │ gzip: 181.40 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 213ms
+Playground production audit passed: local runtime, no browser integration dependency.
+{
+  "version": "0.1.0-beta.1",
+  "archive": "/home/findteam/portalfx/apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip",
+  "bytes": 551650,
+  "sha256": "7fc96b0ce2f095cb6312ea7e4d480953113e99187f5ea302a3f2e267aeaf3ff3"
+}
+{
+  "zipAudit": "passed",
+  "archive": "apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip",
+  "zipBytes": 551650,
+  "entryCount": 19,
+  "entries": {
+    "LICENSE.txt": 1078,
+    "THIRD_PARTY_NOTICES.txt": 29512,
+    "assets/ui-state-BuXrcaev.css": 27216,
+    "background.js": 119524,
+    "chunks/options-DT26lOBa.js": 49663,
+    "chunks/popup-CZfRCXSo.js": 5292,
+    "chunks/studio-preview-BdC_DaNg.js": 596831,
+    "chunks/ui-state-BPmKw3-t.js": 367526,
+    "content-scripts/arrival.js": 3977,
+    "content-scripts/controller.js": 109948,
+    "content-scripts/overlay.js": 703248,
+    "icons/128.png": 7414,
+    "icons/16.png": 543,
+    "icons/32.png": 1270,
+    "icons/48.png": 2093,
+    "manifest.json": 1027,
+    "options.html": 532,
+    "popup.html": 469,
+    "privacy.html": 7230
+  },
+  "productionDependencies": 16,
+  "version": "0.1.0-beta.1",
+  "sha256": "7fc96b0ce2f095cb6312ea7e4d480953113e99187f5ea302a3f2e267aeaf3ff3",
+  "exactBuiltOutput": true
+}
+
+> portalfx@0.1.0 verify:reproducible /home/findteam/portalfx
+> node scripts/verify-reproducible.mjs
+
+Scope: all 10 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +273
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 273, reused 273, downloaded 0, added 273, done
+
+devDependencies:
++ @eslint/js 10.0.1
++ @playwright/test 1.65.2
++ @portalfx/audio 0.0.1 <- packages/audio
++ @portalfx/contracts 0.0.1 <- packages/contracts
++ @portalfx/core 0.0.1 <- packages/core
++ @portalfx/effects 0.0.1 <- packages/effects
++ @portalfx/fixtures 0.0.1 <- packages/fixtures
++ @portalfx/renderer 0.0.1 <- packages/renderer
++ @types/chrome 0.3.10
++ @types/node 22.20.7
++ @types/pngjs 6.0.5
++ @types/react 19.3.3
++ @types/react-dom 19.3.0
++ @types/three 0.187.0
++ eslint 10.16.0
++ pngjs 7.0.0
++ prettier 3.10.2
++ typescript 5.9.3
++ typescript-eslint 8.75.0
++ vitest 5.1.2
+
+apps/extension prepare$ wxt prepare
+apps/extension prepare: WXT 0.21.5
+apps/extension prepare: ℹ Generating types...
+apps/extension prepare: ✔ Finished in 413 ms
+apps/extension prepare: Done
+Done in 1.4s using pnpm v10.28.2
+
+> portalfx@0.1.0 typecheck /tmp/portalfx-repro-Gll0Un
+> pnpm --filter @portalfx/extension prepare && tsc --noEmit
+
+
+> @portalfx/extension@0.1.0 prepare /tmp/portalfx-repro-Gll0Un/apps/extension
+> wxt prepare
+
+
+WXT 0.21.5
+ℹ Generating types...
+✔ Finished in 314 ms
+
+> portalfx@0.1.0 build /tmp/portalfx-repro-Gll0Un
+> node scripts/build-notices.mjs && pnpm --filter @portalfx/extension build && node scripts/audit-build.mjs && pnpm --filter @portalfx/playground build && node scripts/audit-playground.mjs
+
+Built bundled and publishable static privacy pages from the canonical policy.
+Bundled license notices prepared for 16 production dependencies and WXT runtime helpers.
+
+> @portalfx/extension@0.1.0 build /tmp/portalfx-repro-Gll0Un/apps/extension
+> wxt build
+
+
+WXT 0.21.5
+ℹ Building chrome-mv3 for production with Vite 8.4.2
+[?25l⠋ Preparing...[K⠋ [1/5] arrival[K⠋ [2/5] background[K⠙ [2/5] background[K⠙ [3/5] controller[K⠹ [3/5] controller[K⠹ [4/5] options, popup[K⠸ [4/5] options, popup[K⠼ [4/5] options, popup[K[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+⠼ [5/5] overlay[K⠴ [5/5] overlay[K⠦ [5/5] overlay[K[K[?25h[K[?25h✔ Built extension in 693 ms
+  ├─ .output/chrome-mv3/manifest.json                      1.03 kB  
+  ├─ .output/chrome-mv3/options.html                       532 B    
+  ├─ .output/chrome-mv3/popup.html                         469 B    
+  ├─ .output/chrome-mv3/privacy.html                       7.23 kB  
+  ├─ .output/chrome-mv3/background.js                      119.52 kB
+  ├─ .output/chrome-mv3/chunks/options-DT26lOBa.js         49.66 kB 
+  ├─ .output/chrome-mv3/chunks/popup-CZfRCXSo.js           5.29 kB  
+  ├─ .output/chrome-mv3/chunks/studio-preview-BdC_DaNg.js  596.83 kB
+  ├─ .output/chrome-mv3/chunks/ui-state-BPmKw3-t.js        367.53 kB
+  ├─ .output/chrome-mv3/content-scripts/arrival.js         3.98 kB  
+  ├─ .output/chrome-mv3/content-scripts/controller.js      109.95 kB
+  ├─ .output/chrome-mv3/content-scripts/overlay.js         703.25 kB
+  ├─ .output/chrome-mv3/assets/ui-state-BuXrcaev.css       27.22 kB 
+  ├─ .output/chrome-mv3/icons/128.png                      7.41 kB  
+  ├─ .output/chrome-mv3/icons/16.png                       543 B    
+  ├─ .output/chrome-mv3/icons/32.png                       1.27 kB  
+  ├─ .output/chrome-mv3/icons/48.png                       2.09 kB  
+  ├─ .output/chrome-mv3/LICENSE.txt                        1.08 kB  
+  └─ .output/chrome-mv3/THIRD_PARTY_NOTICES.txt            29.51 kB 
+Σ Total size: 2.03 MB                                    
+✔ Finished in 879 ms
+{
+  "manifestAudit": "passed",
+  "output": "/tmp/portalfx-repro-Gll0Un/apps/extension/.output/chrome-mv3",
+  "files": [
+    {
+      "file": "LICENSE.txt",
+      "bytes": 1078
+    },
+    {
+      "file": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 29512
+    },
+    {
+      "file": "assets/ui-state-BuXrcaev.css",
+      "bytes": 27216
+    },
+    {
+      "file": "background.js",
+      "bytes": 119524
+    },
+    {
+      "file": "chunks/options-DT26lOBa.js",
+      "bytes": 49663
+    },
+    {
+      "file": "chunks/popup-CZfRCXSo.js",
+      "bytes": 5292
+    },
+    {
+      "file": "chunks/studio-preview-BdC_DaNg.js",
+      "bytes": 596831
+    },
+    {
+      "file": "chunks/ui-state-BPmKw3-t.js",
+      "bytes": 367526
+    },
+    {
+      "file": "content-scripts/arrival.js",
+      "bytes": 3977
+    },
+    {
+      "file": "content-scripts/controller.js",
+      "bytes": 109948
+    },
+    {
+      "file": "content-scripts/overlay.js",
+      "bytes": 703248
+    },
+    {
+      "file": "icons/128.png",
+      "bytes": 7414
+    },
+    {
+      "file": "icons/16.png",
+      "bytes": 543
+    },
+    {
+      "file": "icons/32.png",
+      "bytes": 1270
+    },
+    {
+      "file": "icons/48.png",
+      "bytes": 2093
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 1027
+    },
+    {
+      "file": "options.html",
+      "bytes": 532
+    },
+    {
+      "file": "popup.html",
+      "bytes": 469
+    },
+    {
+      "file": "privacy.html",
+      "bytes": 7230
+    }
+  ],
+  "totalBytes": 2034393
+}
+
+> @portalfx/playground@0.0.1 build /tmp/portalfx-repro-Gll0Un/apps/playground
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 155 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/benchmark.html                  0.45 kB │ gzip:   0.31 kB
+dist/index.html                      0.47 kB │ gzip:   0.29 kB
+dist/assets/main-BuXrcaev.css       27.21 kB │ gzip:   5.55 kB
+dist/assets/benchmark-uRVC26SW.js    3.53 kB │ gzip:   1.57 kB
+dist/assets/main-CtYc6m7C.js       276.20 kB │ gzip:  86.20 kB
+dist/assets/src-juO6GPQK.js        700.90 kB │ gzip: 181.40 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 214ms
+Playground production audit passed: local runtime, no browser integration dependency.
+Fresh offline frozen install, strict types and both production builds passed; all output SHA-256 hashes match.
+
+> portalfx@0.1.0 benchmark /home/findteam/portalfx
+> node scripts/benchmark.mjs
+
+{
+  "scenario": "paused shared texture-probe: source drawing, renderer, shader prepare and first render submission",
+  "limitations": "Headless development observation. CPU wall time, not GPU completion or animation frame rate; no hardware tier certification.",
+  "browser": "159.0.8154.6",
+  "node": "v22.20.0",
+  "platform": "linux",
+  "arch": "x64",
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "samplesMs": [
+    22.200000000186265,
+    26.699999999953434,
+    25.600000000093132,
+    26.0999999998603,
+    25.199999999953434,
+    25.0999999998603,
+    32.10000000009313,
+    26.899999999906868,
+    25.299999999813735,
+    25.100000000093132,
+    25.5,
+    24.300000000046566,
+    25.399999999906868,
+    25.5999999998603,
+    25.100000000093132,
+    26.600000000093132,
+    24.699999999953434,
+    24.200000000186265,
+    26.200000000186265,
+    24.5
+  ],
+  "firstMountMs": 22.200000000186265,
+  "subsequentP50Ms": 25.399999999906868,
+  "subsequentP95Ms": 32.10000000009313
+}
+
+> portalfx@0.1.0 benchmark:runtime /home/findteam/portalfx
+> node scripts/benchmark-runtime.mjs
+
+{
+  "browser": "159.0.8154.6",
+  "observations": [
+    {
+      "requested": "low",
+      "actual": "low",
+      "prepareMs": 11.5,
+      "firstFrameMs": 28.5,
+      "p50Ms": 16.699999999999932,
+      "p95Ms": 16.700000000000045,
+      "peakBytes": 6467728,
+      "liveAfter": 0
+    },
+    {
+      "requested": "low",
+      "actual": "low",
+      "prepareMs": 11.199999999953434,
+      "firstFrameMs": 26.199999999953434,
+      "p50Ms": 16.699999999999818,
+      "p95Ms": 16.799999999999727,
+      "peakBytes": 6467728,
+      "liveAfter": 0
+    },
+    {
+      "requested": "low",
+      "actual": "low",
+      "prepareMs": 10.900000000139698,
+      "firstFrameMs": 26,
+      "p50Ms": 16.699999999999818,
+      "p95Ms": 16.800000000000182,
+      "peakBytes": 6467728,
+      "liveAfter": 0
+    },
+    {
+      "requested": "medium",
+      "actual": "medium",
+      "prepareMs": 10.899999999906868,
+      "firstFrameMs": 25.300000000046566,
+      "p50Ms": 16.699999999999818,
+      "p95Ms": 16.700000000000728,
+      "peakBytes": 6473104,
+      "liveAfter": 0
+    },
+    {
+      "requested": "medium",
+      "actual": "medium",
+      "prepareMs": 10.900000000139698,
+      "firstFrameMs": 26,
+      "p50Ms": 16.699999999999818,
+      "p95Ms": 16.700000000000728,
+      "peakBytes": 6473104,
+      "liveAfter": 0
+    },
+    {
+      "requested": "medium",
+      "actual": "medium",
+      "prepareMs": 11.100000000093132,
+      "firstFrameMs": 25.899999999906868,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.799999999999272,
+      "peakBytes": 6473104,
+      "liveAfter": 0
+    },
+    {
+      "requested": "high",
+      "actual": "high",
+      "prepareMs": 11.200000000186265,
+      "firstFrameMs": 26,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 33.20000000000073,
+      "peakBytes": 6487440,
+      "liveAfter": 0
+    },
+    {
+      "requested": "high",
+      "actual": "high",
+      "prepareMs": 11.100000000093132,
+      "firstFrameMs": 26,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.799999999999272,
+      "peakBytes": 6487440,
+      "liveAfter": 0
+    },
+    {
+      "requested": "high",
+      "actual": "high",
+      "prepareMs": 10.900000000139698,
+      "firstFrameMs": 27.600000000093132,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.799999999999272,
+      "peakBytes": 6487440,
+      "liveAfter": 0
+    }
+  ],
+  "limitations": "Development software/headless rendering only. Frame intervals include browser scheduling; tracked bytes exclude driver/internal allocations. No reference-hardware tier certification."
+}
+
+> portalfx@0.1.0 benchmark:effects /home/findteam/portalfx
+> node scripts/benchmark-effects.mjs
+
+{
+  "browser": "159.0.8154.6",
+  "count": 48,
+  "summary": [
+    {
+      "vp": "720p",
+      "effect": "black-hole",
+      "mode": "n/a",
+      "tier": "low",
+      "compileMs": 0.6,
+      "p50Ms": 50,
+      "p95Ms": 149.9,
+      "drawCalls": 1,
+      "peakBytes": 11065040,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "black-hole",
+      "mode": "n/a",
+      "tier": "medium",
+      "compileMs": 1.2,
+      "p50Ms": 116.6,
+      "p95Ms": 199.9,
+      "drawCalls": 1,
+      "peakBytes": 22152360,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "black-hole",
+      "mode": "n/a",
+      "tier": "high",
+      "compileMs": 1,
+      "p50Ms": 133.3,
+      "p95Ms": 233.3,
+      "drawCalls": 1,
+      "peakBytes": 22197160,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "dimensional-rift",
+      "mode": "n/a",
+      "tier": "low",
+      "compileMs": 0.3,
+      "p50Ms": 66.7,
+      "p95Ms": 216.6,
+      "drawCalls": 1,
+      "peakBytes": 11064480,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "dimensional-rift",
+      "mode": "n/a",
+      "tier": "medium",
+      "compileMs": 0.9,
+      "p50Ms": 116.7,
+      "p95Ms": 266.7,
+      "drawCalls": 1,
+      "peakBytes": 22143960,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "dimensional-rift",
+      "mode": "n/a",
+      "tier": "high",
+      "compileMs": 0.8,
+      "p50Ms": 133.4,
+      "p95Ms": 266.8,
+      "drawCalls": 1,
+      "peakBytes": 22174760,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "reality-shatter",
+      "mode": "analytic",
+      "tier": "low",
+      "compileMs": 0.3,
+      "p50Ms": 16.7,
+      "p95Ms": 33.3,
+      "drawCalls": 1,
+      "peakBytes": 11201576,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "reality-shatter",
+      "mode": "analytic",
+      "tier": "medium",
+      "compileMs": 0.3,
+      "p50Ms": 16.7,
+      "p95Ms": 33.4,
+      "drawCalls": 1,
+      "peakBytes": 11271128,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "reality-shatter",
+      "mode": "analytic",
+      "tier": "high",
+      "compileMs": 0.4,
+      "p50Ms": 16.7,
+      "p95Ms": 33.4,
+      "drawCalls": 1,
+      "peakBytes": 11271128,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "reality-shatter",
+      "mode": "impulse",
+      "tier": "low",
+      "compileMs": 0.2,
+      "p50Ms": 16.7,
+      "p95Ms": 33.4,
+      "drawCalls": 1,
+      "peakBytes": 11201576,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "reality-shatter",
+      "mode": "impulse",
+      "tier": "medium",
+      "compileMs": 0.4,
+      "p50Ms": 16.7,
+      "p95Ms": 33.4,
+      "drawCalls": 1,
+      "peakBytes": 11271128,
+      "liveAfter": 0
+    },
+    {
+      "vp": "720p",
+      "effect": "reality-shatter",
+      "mode": "impulse",
+      "tier": "high",
+      "compileMs": 0.3,
+      "p50Ms": 16.7,
+      "p95Ms": 33.4,
+      "drawCalls": 1,
+      "peakBytes": 11271128,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "black-hole",
+      "mode": "n/a",
+      "tier": "low",
+      "compileMs": 0.5,
+      "p50Ms": 50,
+      "p95Ms": 149.97,
+      "drawCalls": 1,
+      "peakBytes": 11065040,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "black-hole",
+      "mode": "n/a",
+      "tier": "medium",
+      "compileMs": 1,
+      "p50Ms": 199.9,
+      "p95Ms": 266.7,
+      "drawCalls": 1,
+      "peakBytes": 45192360,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "black-hole",
+      "mode": "n/a",
+      "tier": "high",
+      "compileMs": 0.8,
+      "p50Ms": 216.6,
+      "p95Ms": 283.3,
+      "drawCalls": 1,
+      "peakBytes": 45237160,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "dimensional-rift",
+      "mode": "n/a",
+      "tier": "low",
+      "compileMs": 0.3,
+      "p50Ms": 83.3,
+      "p95Ms": 216.63,
+      "drawCalls": 1,
+      "peakBytes": 11064480,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "dimensional-rift",
+      "mode": "n/a",
+      "tier": "medium",
+      "compileMs": 0.9,
+      "p50Ms": 250,
+      "p95Ms": 433.17,
+      "drawCalls": 1,
+      "peakBytes": 45183960,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "dimensional-rift",
+      "mode": "n/a",
+      "tier": "high",
+      "compileMs": 1,
+      "p50Ms": 233.4,
+      "p95Ms": 383.3,
+      "drawCalls": 1,
+      "peakBytes": 45214760,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "reality-shatter",
+      "mode": "analytic",
+      "tier": "low",
+      "compileMs": 0.3,
+      "p50Ms": 16.7,
+      "p95Ms": 33.4,
+      "drawCalls": 1,
+      "peakBytes": 11201576,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "reality-shatter",
+      "mode": "analytic",
+      "tier": "medium",
+      "compileMs": 0.3,
+      "p50Ms": 33.4,
+      "p95Ms": 83.3,
+      "drawCalls": 1,
+      "peakBytes": 20487128,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "reality-shatter",
+      "mode": "analytic",
+      "tier": "high",
+      "compileMs": 0.4,
+      "p50Ms": 33.4,
+      "p95Ms": 83.4,
+      "drawCalls": 1,
+      "peakBytes": 20487128,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "reality-shatter",
+      "mode": "impulse",
+      "tier": "low",
+      "compileMs": 0.4,
+      "p50Ms": 16.7,
+      "p95Ms": 33.4,
+      "drawCalls": 1,
+      "peakBytes": 11201576,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "reality-shatter",
+      "mode": "impulse",
+      "tier": "medium",
+      "compileMs": 0.4,
+      "p50Ms": 49.9,
+      "p95Ms": 100,
+      "drawCalls": 1,
+      "peakBytes": 20487128,
+      "liveAfter": 0
+    },
+    {
+      "vp": "1080p",
+      "effect": "reality-shatter",
+      "mode": "impulse",
+      "tier": "high",
+      "compileMs": 0.3,
+      "p50Ms": 50,
+      "p95Ms": 83.3,
+      "drawCalls": 1,
+      "peakBytes": 20487128,
+      "liveAfter": 0
+    }
+  ]
+}
+
+> portalfx@0.1.0 test:e2e /home/findteam/portalfx
+> playwright test
+
+[WebServer] (node:76639) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76651) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:76663) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 79 tests using 1 worker
+
+(node:76732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/browser.spec.ts:25:1 › production extension loads with least privilege and recovers corrupt preferences (522ms)
+  ✓   2 tests/e2e/browser.spec.ts:57:1 › ordinary native links, SPA routes and POST forms remain unchanged (515ms)
+  -   3 tests/e2e/browser.spec.ts:79:3 › native Chromium UI (Linux X11 + xdotool) › real shortcut grants activeTab, captures pixels, renders and releases resources
+  -   4 tests/e2e/browser.spec.ts:100:3 › native Chromium UI (Linux X11 + xdotool) › real link context menu commits once across origins
+  -   5 tests/e2e/browser.spec.ts:118:3 › native Chromium UI (Linux X11 + xdotool) › Escape cancels a context-menu link before commit
+  -   6 tests/e2e/browser.spec.ts:129:3 › native Chromium UI (Linux X11 + xdotool) › sensitive pages, focused inputs and reduced motion skip rendering and capture
+  -   7 tests/e2e/browser.spec.ts:153:3 › native Chromium UI (Linux X11 + xdotool) › optional arrival grants are separate from capture and revocation unregisters the script
+  -   8 tests/e2e/browser.spec.ts:175:3 › native Chromium UI (Linux X11 + xdotool) › switching tabs during an artificially delayed real capture discards the image
+  -   9 tests/e2e/browser.spec.ts:214:5 › native Chromium UI (Linux X11 + xdotool) › explicit redirect destination is requested once and does not strand an overlay
+  -  10 tests/e2e/browser.spec.ts:214:5 › native Chromium UI (Linux X11 + xdotool) › explicit slow destination is requested once and does not strand an overlay
+  -  11 tests/e2e/browser.spec.ts:214:5 › native Chromium UI (Linux X11 + xdotool) › explicit fail destination is requested once and does not strand an overlay
+  -  12 tests/e2e/browser.spec.ts:268:3 › native Chromium UI (Linux X11 + xdotool) › terminating the worker during outgoing playback never replays navigation
+  ✓  13 tests/e2e/effects.spec.ts:41:5 › Phase 3 flagship effects in standalone playground › black-hole captures deterministic t=0..100% snapshots, stage variants, and clean disposal (3.2s)
+  ✓  14 tests/e2e/effects.spec.ts:41:5 › Phase 3 flagship effects in standalone playground › dimensional-rift captures deterministic t=0..100% snapshots, stage variants, and clean disposal (3.8s)
+  ✓  15 tests/e2e/effects.spec.ts:41:5 › Phase 3 flagship effects in standalone playground › reality-shatter captures deterministic t=0..100% snapshots, stage variants, and clean disposal (2.2s)
+  ✓  16 tests/e2e/effects.spec.ts:116:3 › Phase 3 flagship effects in standalone playground › reality-shatter deterministic impulse solver renders and scrubs identically on seek (888ms)
+  ✓  17 tests/e2e/effects.spec.ts:134:3 › Phase 3 flagship effects in standalone playground › 30 repeated cycles across all three flagship effects (cancel and complete) leak zero resources (20.6s)
+  -  18 tests/e2e/effects.spec.ts:168:3 › Phase 3 flagship effects in Chrome extension (native X11) › each flagship effect runs in real Chrome via activeTab shortcut without stuck overlay
+  ✓  19 tests/e2e/foundation.spec.ts:4:1 › Studio preserves migrated preferences, saves selection and can disable pixel capture (872ms)
+  ✓  20 tests/e2e/foundation.spec.ts:49:1 › popup loads stored enabled state and exposes its local Studio action (388ms)
+  ✓  21 tests/e2e/foundation.spec.ts:63:1 › standalone playground renders its actual WebGL texture and responds to source controls without remote requests (944ms)
+  ✓  22 tests/e2e/integration.spec.ts:107:1 › Chrome denies capture without an actual invocation grant (476ms)
+  ✓  23 tests/e2e/integration.spec.ts:131:1 › Studio exclusions persist without requesting host access (761ms)
+  -  24 tests/e2e/integration.spec.ts:165:3 › production native browser integration › a Chrome-assigned action shortcut opens the actual popup and Play captures the source
+  -  25 tests/e2e/integration.spec.ts:238:3 › production native browser integration › sensitive and unsupported fixtures never load the renderer or capture pixels
+  -  26 tests/e2e/integration.spec.ts:267:5 › production native browser integration › Escape during a delayed real capture prevents late playback
+  -  27 tests/e2e/integration.spec.ts:267:5 › production native browser integration › resize during a delayed real capture prevents late playback
+  -  28 tests/e2e/integration.spec.ts:267:5 › production native browser integration › scroll during a delayed real capture prevents late playback
+  -  29 tests/e2e/integration.spec.ts:267:5 › production native browser integration › IME during a delayed real capture prevents late playback
+  -  30 tests/e2e/integration.spec.ts:267:5 › production native browser integration › input focus during a delayed real capture prevents late playback
+  -  31 tests/e2e/integration.spec.ts:267:5 › production native browser integration › reduced motion during a delayed real capture prevents late playback
+  -  32 tests/e2e/integration.spec.ts:290:5 › production native browser integration › source navigation during capture discards the captured result
+  -  33 tests/e2e/integration.spec.ts:290:5 › production native browser integration › source tab closure during capture discards the captured result
+  -  34 tests/e2e/integration.spec.ts:310:3 › production native browser integration › entering fullscreen during capture cancels the effect
+  -  35 tests/e2e/integration.spec.ts:325:3 › production native browser integration › a modal opened during playback cancels without changing native content
+  -  36 tests/e2e/integration.spec.ts:342:3 › production native browser integration › burst invocation captures once and an unrelated background navigation does not cancel it
+  -  37 tests/e2e/integration.spec.ts:359:3 › production native browser integration › opening an existing popover cancels playback while preserving the popover
+  -  38 tests/e2e/integration.spec.ts:381:3 › production native browser integration › Escape during a context-menu capture cancels the link before commit
+  -  39 tests/e2e/integration.spec.ts:394:3 › production native browser integration › a preference change cancels an in-flight capture before rendering
+  -  40 tests/e2e/integration.spec.ts:417:3 › production native browser integration › late renderer injection and stale session messages cannot mount an overlay
+  -  41 tests/e2e/integration.spec.ts:465:3 › production native browser integration › excluded source origins skip before injection and capture
+  -  42 tests/e2e/integration.spec.ts:484:3 › production native browser integration › a corrupt persisted capture lease skips the API and uses a bounded procedural fallback
+  -  43 tests/e2e/integration.spec.ts:498:3 › production native browser integration › declining Chrome arrival permission leaves no origin grant or registration
+  -  44 tests/e2e/integration.spec.ts:512:3 › production native browser integration › download, new-tab, shadow and child-frame menu targets leave native browsing untouched
+  -  45 tests/e2e/integration.spec.ts:529:3 › production native browser integration › a real mouse context menu on a plain anchor requests navigation once
+  -  46 tests/e2e/integration.spec.ts:544:5 › production native browser integration › commit storage failure never retries an explicit navigation
+  -  47 tests/e2e/integration.spec.ts:544:5 › production native browser integration › ambiguous navigation failure never retries an explicit navigation
+  -  48 tests/e2e/integration.spec.ts:586:3 › production native browser integration › a worker terminated after its commit marker never resumes an ambiguous navigation
+  -  49 tests/e2e/integration.spec.ts:619:3 › production native browser integration › arrival is screenshot-free, once per document, and revocation removes registration
+  -  50 tests/e2e/integration.spec.ts:652:3 › production native browser integration › arrival skips a redirect that mismatches its handoff ticket
+  -  51 tests/e2e/integration.spec.ts:668:3 › production native browser integration › a genuinely delayed DOM-ready event expires without an arrival render
+  -  52 tests/e2e/integration.spec.ts:680:3 › production native browser integration › a real slow destination expires its handoff ticket without a late reveal
+  -  53 tests/e2e/integration.spec.ts:701:3 › production native browser integration › permission removal during renderer injection cancels an arriving document
+  -  54 tests/e2e/integration.spec.ts:722:3 › production native browser integration › back/forward restores the document without replaying an old arrival
+  ✓  55 tests/e2e/optimization.spec.ts:3:1 › cancellation during real shader readiness cannot allocate late post-processing resources (203ms)
+  ✓  56 tests/e2e/optimization.spec.ts:28:1 › all three effects prepare shader variants before playback and release owned resources (2.6s)
+  ✓  57 tests/e2e/optimization.spec.ts:52:1 › unchanged resize notifications keep targets; repeated cancellation leaves no context canvas (2.2s)
+  -  58 tests/e2e/phase-zero-gate.spec.ts:48:5 › synthetic first frame aligns at DPR 1, zoom 100%
+  -  59 tests/e2e/phase-zero-gate.spec.ts:48:5 › synthetic first frame aligns at DPR 1, zoom 125%
+  -  60 tests/e2e/phase-zero-gate.spec.ts:48:5 › synthetic first frame aligns at DPR 1, zoom 200%
+  -  61 tests/e2e/phase-zero-gate.spec.ts:48:5 › synthetic first frame aligns at DPR 2, zoom 100%
+  -  62 tests/e2e/phase-zero-gate.spec.ts:48:5 › synthetic first frame aligns at DPR 2, zoom 125%
+  -  63 tests/e2e/phase-zero-gate.spec.ts:48:5 › synthetic first frame aligns at DPR 2, zoom 200%
+  -  64 tests/e2e/phase-zero-gate.spec.ts:166:1 › records a synthetic outgoing/navigation/approved-arrival handoff
+  -  65 tests/e2e/phase-zero-gate.spec.ts:197:1 › capture faults, exhausted budget and WebGL context loss settle without a stuck overlay
+  ✓  66 tests/e2e/qa-hardening.spec.ts:13:1 › zero unwanted network requests, zero broad permissions, zero idle RAFs, and zero stored pixels (1.4s)
+  ✓  67 tests/e2e/qa-hardening.spec.ts:82:1 › stale worker session markers, expired tickets, and rapid tab switching leave clean state (576ms)
+  ✓  68 tests/e2e/qa-hardening.spec.ts:125:1 › accessibility structure, reduced-motion preference, and 64 MiB max-overlay headroom pass (2.5s)
+  ✓  69 tests/e2e/release.spec.ts:24:1 › release ZIP installs in a fresh Chrome profile with offline privacy, icons and no origin grants (490ms)
+  ✓  70 tests/e2e/release.spec.ts:52:1 › actual 0.0.1 package upgrades in place to the candidate and preserves disabled preferences (891ms)
+  -  71 tests/e2e/release.spec.ts:116:1 › native Chrome extension disable/re-enable preserves preferences and uninstall leaves ordinary browsing
+  ✓  72 tests/e2e/runtime.spec.ts:62:1 › deterministic pause/seek/replay and synthetic PNG export use the actual GPU-rendered frame (1.1s)
+  ✓  73 tests/e2e/runtime.spec.ts:96:1 › medium bloom has bounded owned targets; hidden page releases resources and restarts only paused (903ms)
+  ✓  74 tests/e2e/runtime.spec.ts:144:1 › actual WebGL context loss cancels playback and a fresh replay uses a fresh context (743ms)
+  ✓  75 tests/e2e/runtime.spec.ts:163:1 › mute creates no audio context; opt-in uses real Web Audio from Play and closes it on cancellation (1.2s)
+  ✓  76 tests/e2e/runtime.spec.ts:222:1 › 100 real GPU prepare/cancel cycles leave no owned resources, canvases or RAFs (21.0s)
+  ✓  77 tests/e2e/studio.spec.ts:5:1 › onboarding dismisses persistently and WebGL loads lazily only while visible (1.1s)
+  ✓  78 tests/e2e/studio.spec.ts:65:1 › schema parameter editing, preset export/import preview, and strict bounds work cleanly (1.1s)
+  ✓  79 tests/e2e/studio.spec.ts:158:1 › popup stays lightweight, keyboard-accessible, and updates settings cleanly (687ms)
+
+  51 skipped
+  28 passed (1.3m)

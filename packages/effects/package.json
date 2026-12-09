@@ -1,0 +1,19 @@
+{
+  "name": "@portalfx/effects",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./black-hole": "./src/black-hole/index.ts",
+    "./dimensional-rift": "./src/dimensional-rift/index.ts",
+    "./reality-shatter": "./src/reality-shatter/index.ts"
+  },
+  "dependencies": {
+    "@portalfx/contracts": "workspace:*",
+    "@portalfx/core": "workspace:*",
+    "@portalfx/renderer": "workspace:*",
+    "three": "0.187.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,138 @@
+{
+  "browser": "159.0.8154.6",
+  "limitations": "Headless SwiftShader container environment (no physical GPU). Validates CPU wall timings, 64 MiB overlay ceiling tier adaptation, first-use vs warm caching, and zero-leak cleanup.",
+  "overlayCeilingBytes": 67108864,
+  "firstVsWarm": [
+    {
+      "effectId": "black-hole",
+      "scenario": "720p-low",
+      "requestedQuality": "low",
+      "actualTier": "low",
+      "firstUse": {
+        "readyMs": 37.7,
+        "compileMs": 2.8,
+        "firstFrameMs": 24.4,
+        "p95Ms": 100,
+        "peakBytes": 11065040
+      },
+      "warmMedian": {
+        "readyMs": 24,
+        "compileMs": 0.7,
+        "firstFrameMs": 17.1,
+        "p95Ms": 133.4,
+        "peakBytes": 11065040
+      },
+      "liveAfter": 0
+    },
+    {
+      "effectId": "black-hole",
+      "scenario": "1080p-dpr2-high-under-64m",
+      "requestedQuality": "high",
+      "actualTier": "medium",
+      "firstUse": {
+        "readyMs": 59,
+        "compileMs": 1.1,
+        "firstFrameMs": 51.5,
+        "p95Ms": 233.3,
+        "peakBytes": 45192360
+      },
+      "warmMedian": {
+        "readyMs": 53.7,
+        "compileMs": 0.7,
+        "firstFrameMs": 46,
+        "p95Ms": 250,
+        "peakBytes": 45192360
+      },
+      "liveAfter": 0
+    },
+    {
+      "effectId": "dimensional-rift",
+      "scenario": "720p-low",
+      "requestedQuality": "low",
+      "actualTier": "low",
+      "firstUse": {
+        "readyMs": 25.3,
+        "compileMs": 0.3,
+        "firstFrameMs": 17.4,
+        "p95Ms": 150.1,
+        "peakBytes": 11064480
+      },
+      "warmMedian": {
+        "readyMs": 23.9,
+        "compileMs": 0.3,
+        "firstFrameMs": 16.4,
+        "p95Ms": 183.4,
+        "peakBytes": 11064480
+      },
+      "liveAfter": 0
+    },
+    {
+      "effectId": "dimensional-rift",
+      "scenario": "1080p-dpr2-high-under-64m",
+      "requestedQuality": "high",
+      "actualTier": "medium",
+      "firstUse": {
+        "readyMs": 54.9,
+        "compileMs": 0.8,
+        "firstFrameMs": 47.2,
+        "p95Ms": 350,
+        "peakBytes": 45183960
+      },
+      "warmMedian": {
+        "readyMs": 54.8,
+        "compileMs": 0.8,
+        "firstFrameMs": 46.6,
+        "p95Ms": 350,
+        "peakBytes": 45183960
+      },
+      "liveAfter": 0
+    },
+    {
+      "effectId": "reality-shatter",
+      "scenario": "720p-low",
+      "requestedQuality": "low",
+      "actualTier": "low",
+      "firstUse": {
+        "readyMs": 31.1,
+        "compileMs": 0.5,
+        "firstFrameMs": 22.4,
+        "p95Ms": 33.3,
+        "peakBytes": 11201576
+      },
+      "warmMedian": {
+        "readyMs": 26.5,
+        "compileMs": 0.3,
+        "firstFrameMs": 18.9,
+        "p95Ms": 16.8,
+        "peakBytes": 11201576
+      },
+      "liveAfter": 0
+    },
+    {
+      "effectId": "reality-shatter",
+      "scenario": "1080p-dpr2-high-under-64m",
+      "requestedQuality": "high",
+      "actualTier": "medium",
+      "firstUse": {
+        "readyMs": 56.2,
+        "compileMs": 0.8,
+        "firstFrameMs": 47.9,
+        "p95Ms": 133.4,
+        "peakBytes": 45370448
+      },
+      "warmMedian": {
+        "readyMs": 59,
+        "compileMs": 0.8,
+        "firstFrameMs": 48.8,
+        "p95Ms": 150.1,
+        "peakBytes": 45370448
+      },
+      "liveAfter": 0
+    }
+  ],
+  "hundredCycleReview": {
+    "totalCycles": 100,
+    "maxPeakBytes": 45510056,
+    "remainingCanvases": 0
+  }
+}

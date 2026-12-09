@@ -1,0 +1,39 @@
+AGENTS.md 38ms (unchanged)
+README.md 20ms (unchanged)
+docs/PROGRESS.md 33ms (unchanged)
+docs/IMPLEMENTATION_PLAN.md 214ms (unchanged)
+docs/phase-reports/phase-7.md 16ms (unchanged)
+docs/release/RELEASE_CHECKLIST.md 5ms (unchanged)
+docs/release/KNOWN_ISSUES.md 4ms (unchanged)
+scripts/compare-optimization.mjs 53ms (unchanged)
+
+> portalfx@0.1.0 format:check /home/findteam/portalfx
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> portalfx@0.1.0 release:verify /home/findteam/portalfx
+> node scripts/verify-release.mjs
+
+{
+  "version": "0.1.0-beta.1",
+  "archive": "/home/findteam/portalfx/apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip",
+  "bytes": 551626,
+  "zipSha256": "20baccd2f431bd3a8914fd40bb5fae0d141911fe14c4cef1beb1d21f4050c22e",
+  "manifestVersion": "0.1.0",
+  "localCandidateAudit": "passed",
+  "reproducibleArchive": true,
+  "nativePassed": 79,
+  "headlessPassed": 28,
+  "mediaFiles": 8,
+  "publicReleaseApproved": false,
+  "pending": [
+    "physical GPU/reference-display benchmarks and timing calibration",
+    "manual retail Chrome public-site smoke tests",
+    "final name clearance and publisher/support identity",
+    "public privacy URL hosting/verification",
+    "beta distribution, voluntary feedback and owner sign-off",
+    "Chrome Web Store submission/review"
+  ]
+}

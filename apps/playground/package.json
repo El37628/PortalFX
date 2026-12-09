@@ -1,0 +1,30 @@
+{
+  "name": "@portalfx/playground",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort"
+  },
+  "dependencies": {
+    "@portalfx/contracts": "workspace:*",
+    "@portalfx/core": "workspace:*",
+    "@portalfx/fixtures": "workspace:*",
+    "@portalfx/ui": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "zustand": "5.1.0",
+    "@portalfx/renderer": "workspace:*",
+    "@portalfx/effects": "workspace:*",
+    "@portalfx/audio": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "8.4.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "@tailwindcss/vite": "4.3.5"
+  },
+  "license": "MIT"
+}

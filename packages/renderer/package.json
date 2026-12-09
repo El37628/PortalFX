@@ -1,0 +1,17 @@
+{
+  "name": "@portalfx/renderer",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./probe": "./src/probe.ts",
+    "./shaders": "./src/shaders.ts"
+  },
+  "dependencies": {
+    "@portalfx/contracts": "workspace:*",
+    "@portalfx/core": "workspace:*",
+    "three": "0.187.0"
+  },
+  "license": "MIT"
+}

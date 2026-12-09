@@ -1,0 +1,235 @@
+
+> portalfx@0.1.0 test:e2e /home/findteam/portalfx
+> playwright test --max-failures=5 --reporter=list,json
+
+[WebServer] (node:48748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48779) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 79 tests using 1 worker
+
+(node:48840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 tests/e2e/browser.spec.ts:25:1 › production extension loads with least privilege and recovers corrupt preferences (314ms)
+(node:48891) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   2 tests/e2e/browser.spec.ts:57:1 › ordinary native links, SPA routes and POST forms remain unchanged (52ms)
+(node:48931) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   3 tests/e2e/browser.spec.ts:79:3 › native Chromium UI (Linux X11 + xdotool) › real shortcut grants activeTab, captures pixels, renders and releases resources (45ms)
+(node:48971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   4 tests/e2e/browser.spec.ts:100:3 › native Chromium UI (Linux X11 + xdotool) › real link context menu commits once across origins (47ms)
+(node:49004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   5 tests/e2e/browser.spec.ts:118:3 › native Chromium UI (Linux X11 + xdotool) › Escape cancels a context-menu link before commit (46ms)
+Testing stopped early after 5 maximum allowed failures.
+
+
+  1) tests/e2e/browser.spec.ts:25:1 › production extension loads with least privilege and recovers corrupt preferences 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /home/findteam/.cache/portalfx/chrome-for-testing-159.0.8154.59/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --load-extension=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --ozone-platform=x11 --user-data-dir=/tmp/playwright_chromiumdev_profile-6mxWuw --remote-debugging-pipe about:blank
+      - <launched> pid=48857
+      - [pid=48857][err] [48857:48857:1210/071556.519892:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=48857][err] [48857:48857:1210/071556.520020:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=48857] <gracefully close start>
+      - [pid=48857] <kill>
+      - [pid=48857] <will force kill>
+      - [pid=48857] <process did exit: exitCode=1, signal=null>
+      - [pid=48857] starting temporary directories cleanup
+      - [pid=48857] finished temporary directories cleanup
+      - [pid=48857] <gracefully close end>
+
+
+       at support/extension.ts:70
+
+      68 |     ...(bfcache ? ['--disable-back-forward-cache'] : []),
+      69 |   ];
+    > 70 |   const context = await chromium.launchPersistentContext(profilePath, {
+         |                                  ^
+      71 |     ...contextOptions,
+      72 |     ...(chromePath ? { executablePath: chromePath } : { channel: 'chromium' }),
+      73 |     ...(ignored.length ? { ignoreDefaultArgs: ignored } : {}),
+        at launchExtension (/home/findteam/portalfx/tests/e2e/support/extension.ts:70:34)
+        at /home/findteam/portalfx/tests/e2e/browser.spec.ts:19:11
+
+    Error Context: test-results/browser-production-extensi-33bd3-ecovers-corrupt-preferences/error-context.md
+
+  2) tests/e2e/browser.spec.ts:57:1 › ordinary native links, SPA routes and POST forms remain unchanged 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /home/findteam/.cache/portalfx/chrome-for-testing-159.0.8154.59/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --load-extension=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --ozone-platform=x11 --user-data-dir=/tmp/playwright_chromiumdev_profile-TK0G5r --remote-debugging-pipe about:blank
+      - <launched> pid=48908
+      - [pid=48908][err] [48908:48908:1210/071557.049619:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=48908][err] [48908:48908:1210/071557.049654:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=48908] <gracefully close start>
+      - [pid=48908] <kill>
+      - [pid=48908] <will force kill>
+      - [pid=48908] <process did exit: exitCode=1, signal=null>
+      - [pid=48908] starting temporary directories cleanup
+      - [pid=48908] finished temporary directories cleanup
+      - [pid=48908] <gracefully close end>
+
+
+       at support/extension.ts:70
+
+      68 |     ...(bfcache ? ['--disable-back-forward-cache'] : []),
+      69 |   ];
+    > 70 |   const context = await chromium.launchPersistentContext(profilePath, {
+         |                                  ^
+      71 |     ...contextOptions,
+      72 |     ...(chromePath ? { executablePath: chromePath } : { channel: 'chromium' }),
+      73 |     ...(ignored.length ? { ignoreDefaultArgs: ignored } : {}),
+        at launchExtension (/home/findteam/portalfx/tests/e2e/support/extension.ts:70:34)
+        at /home/findteam/portalfx/tests/e2e/browser.spec.ts:19:11
+
+    Error Context: test-results/browser-ordinary-native-li-42f09-POST-forms-remain-unchanged/error-context.md
+
+  3) tests/e2e/browser.spec.ts:79:3 › native Chromium UI (Linux X11 + xdotool) › real shortcut grants activeTab, captures pixels, renders and releases resources 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /home/findteam/.cache/portalfx/chrome-for-testing-159.0.8154.59/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --load-extension=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --ozone-platform=x11 --user-data-dir=/tmp/playwright_chromiumdev_profile-OKerxH --remote-debugging-pipe about:blank
+      - <launched> pid=48948
+      - [pid=48948][err] [48948:48948:1210/071557.560174:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=48948][err] [48948:48948:1210/071557.560219:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=48948] <gracefully close start>
+      - [pid=48948] <kill>
+      - [pid=48948] <will force kill>
+      - [pid=48948] <process did exit: exitCode=1, signal=null>
+      - [pid=48948] starting temporary directories cleanup
+      - [pid=48948] finished temporary directories cleanup
+      - [pid=48948] <gracefully close end>
+
+
+       at support/extension.ts:70
+
+      68 |     ...(bfcache ? ['--disable-back-forward-cache'] : []),
+      69 |   ];
+    > 70 |   const context = await chromium.launchPersistentContext(profilePath, {
+         |                                  ^
+      71 |     ...contextOptions,
+      72 |     ...(chromePath ? { executablePath: chromePath } : { channel: 'chromium' }),
+      73 |     ...(ignored.length ? { ignoreDefaultArgs: ignored } : {}),
+        at launchExtension (/home/findteam/portalfx/tests/e2e/support/extension.ts:70:34)
+        at /home/findteam/portalfx/tests/e2e/browser.spec.ts:19:11
+
+    Error Context: test-results/browser-native-Chromium-UI-e804a-ders-and-releases-resources/error-context.md
+
+  4) tests/e2e/browser.spec.ts:100:3 › native Chromium UI (Linux X11 + xdotool) › real link context menu commits once across origins 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /home/findteam/.cache/portalfx/chrome-for-testing-159.0.8154.59/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --load-extension=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --ozone-platform=x11 --user-data-dir=/tmp/playwright_chromiumdev_profile-nxs4Fw --remote-debugging-pipe about:blank
+      - <launched> pid=48982
+      - [pid=48982][err] [48982:48982:1210/071558.087620:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=48982][err] [48982:48982:1210/071558.087665:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=48982] <gracefully close start>
+      - [pid=48982] <kill>
+      - [pid=48982] <will force kill>
+      - [pid=48982] <process did exit: exitCode=1, signal=null>
+      - [pid=48982] starting temporary directories cleanup
+      - [pid=48982] finished temporary directories cleanup
+      - [pid=48982] <gracefully close end>
+
+
+       at support/extension.ts:70
+
+      68 |     ...(bfcache ? ['--disable-back-forward-cache'] : []),
+      69 |   ];
+    > 70 |   const context = await chromium.launchPersistentContext(profilePath, {
+         |                                  ^
+      71 |     ...contextOptions,
+      72 |     ...(chromePath ? { executablePath: chromePath } : { channel: 'chromium' }),
+      73 |     ...(ignored.length ? { ignoreDefaultArgs: ignored } : {}),
+        at launchExtension (/home/findteam/portalfx/tests/e2e/support/extension.ts:70:34)
+        at /home/findteam/portalfx/tests/e2e/browser.spec.ts:19:11
+
+    Error Context: test-results/browser-native-Chromium-UI-975e0-commits-once-across-origins/error-context.md
+
+  5) tests/e2e/browser.spec.ts:118:3 › native Chromium UI (Linux X11 + xdotool) › Escape cancels a context-menu link before commit 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /home/findteam/.cache/portalfx/chrome-for-testing-159.0.8154.59/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --load-extension=/home/findteam/portalfx/apps/extension/.output/chrome-mv3 --ozone-platform=x11 --user-data-dir=/tmp/playwright_chromiumdev_profile-ZfpSHn --remote-debugging-pipe about:blank
+      - <launched> pid=49030
+      - [pid=49030][err] [49030:49030:1210/071558.584145:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=49030][err] [49030:49030:1210/071558.584182:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=49030] <gracefully close start>
+      - [pid=49030] <kill>
+      - [pid=49030] <will force kill>
+      - [pid=49030] <process did exit: exitCode=1, signal=null>
+      - [pid=49030] starting temporary directories cleanup
+      - [pid=49030] finished temporary directories cleanup
+      - [pid=49030] <gracefully close end>
+
+
+       at support/extension.ts:70
+
+      68 |     ...(bfcache ? ['--disable-back-forward-cache'] : []),
+      69 |   ];
+    > 70 |   const context = await chromium.launchPersistentContext(profilePath, {
+         |                                  ^
+      71 |     ...contextOptions,
+      72 |     ...(chromePath ? { executablePath: chromePath } : { channel: 'chromium' }),
+      73 |     ...(ignored.length ? { ignoreDefaultArgs: ignored } : {}),
+        at launchExtension (/home/findteam/portalfx/tests/e2e/support/extension.ts:70:34)
+        at /home/findteam/portalfx/tests/e2e/browser.spec.ts:19:11
+
+    Error Context: test-results/browser-native-Chromium-UI-e3826-ext-menu-link-before-commit/error-context.md
+
+  5 failed
+    tests/e2e/browser.spec.ts:25:1 › production extension loads with least privilege and recovers corrupt preferences 
+    tests/e2e/browser.spec.ts:57:1 › ordinary native links, SPA routes and POST forms remain unchanged 
+    tests/e2e/browser.spec.ts:79:3 › native Chromium UI (Linux X11 + xdotool) › real shortcut grants activeTab, captures pixels, renders and releases resources 
+    tests/e2e/browser.spec.ts:100:3 › native Chromium UI (Linux X11 + xdotool) › real link context menu commits once across origins 
+    tests/e2e/browser.spec.ts:118:3 › native Chromium UI (Linux X11 + xdotool) › Escape cancels a context-menu link before commit 
+  74 did not run
+  1 error was not a part of any test, see above for details
+ ELIFECYCLE  Command failed with exit code 1.

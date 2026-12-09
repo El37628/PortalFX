@@ -1,0 +1,35 @@
+name: Beta bug report
+description: Voluntary feedback with a synthetic or public reproduction
+body:
+  - type: input
+    id: version
+    attributes:
+      label: PortalFX and Chrome versions
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: Operating system, GPU, display scale and selected quality
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected versus actual result
+      description: Prefer the bundled synthetic fixtures. Omit credentials, private URLs, page captures and personal browsing details.
+    validations:
+      required: true
+  - type: dropdown
+    id: trigger
+    attributes:
+      label: How was the effect triggered?
+      options:
+        - Studio synthetic preview
+        - Popup Play
+        - Keyboard shortcut
+        - Link context menu
+        - Approved arrival
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Optional local diagnostics
+      description: Share only values you choose to send. No background telemetry is collected.
