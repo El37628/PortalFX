@@ -75,222 +75,251 @@ export function StudioSettingsPanel({
     setSkipStatus(`Skipping ${url.origin}.`);
   };
 
+  const volumePct = Math.round(preferences.sound.volume * 100);
+  const excludedRules = preferences.siteRules.filter((rule) => rule.excluded);
+
   return (
     <div className="space-y-6">
-      <Card aria-labelledby="studio-global-heading" className="space-y-4 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 id="studio-global-heading" className="text-lg font-semibold tracking-tight">
-              Playback, accessibility &amp; audio
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Safe defaults remain in control: explicit triggers, reduced motion respected, and
-              local audio muted until you opt in.
-            </p>
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <Card aria-labelledby="studio-global-heading" className="space-y-4 p-5 lg:col-span-7">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h2 id="studio-global-heading" className="text-lg font-semibold tracking-[-0.015em]">
+                Playback, accessibility &amp; audio
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Safe defaults remain in control: explicit triggers, reduced motion respected, and
+                local audio muted until you opt in.
+              </p>
+            </div>
+            {preferences.onboardingDismissed && (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => void onUpdate({ onboardingDismissed: false })}
+              >
+                Show quick start
+              </Button>
+            )}
           </div>
-          {preferences.onboardingDismissed && (
-            <Button
-              type="button"
-              size="sm"
-              variant="ghost"
-              onClick={() => void onUpdate({ onboardingDismissed: false })}
-            >
-              Show quick start
-            </Button>
-          )}
-        </div>
 
-        <div className="grid gap-3 md:grid-cols-2">
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-border/70 bg-background/40 p-3.5">
-            <div>
-              <div className="text-sm font-medium">
-                {preferences.enabled ? 'Explicit playback enabled' : 'Extension paused'}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="pfx-inset-well flex items-center justify-between gap-3 rounded-xl border border-border/80 p-3.5">
+              <div className="min-w-0">
+                <div className="text-sm font-medium text-foreground">
+                  {preferences.enabled ? 'Explicit playback enabled' : 'Extension paused'}
+                </div>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                  Master switch for explicit playback, approved arrivals and left-click effects.
+                </p>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Master switch for explicit playback, approved arrivals and left-click effects.
-              </p>
-            </div>
-            <input
-              id="enabled"
-              type="checkbox"
-              aria-label="Enable explicit playback"
-              checked={preferences.enabled}
-              disabled={pending}
-              onChange={(event) => void onUpdate({ enabled: event.target.checked })}
-              className="size-4 accent-primary"
-            />
-          </div>
-
-          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border/70 bg-background/40 p-3.5">
-            <div>
-              <div className="text-sm font-medium">Use page pixels</div>
-              <p className="text-xs text-muted-foreground">
-                Process one visible page frame locally in memory during explicit playback. Never
-                saved or uploaded. Sensitive-page checks cannot identify every private page.
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              checked={preferences.captureEnabled}
-              disabled={pending}
-              onChange={(event) => void onUpdate({ captureEnabled: event.target.checked })}
-              className="size-4 accent-primary"
-            />
-          </label>
-
-          <a
-            href="privacy.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-primary underline underline-offset-2"
-          >
-            Read the privacy policy
-          </a>
-
-          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border/70 bg-background/40 p-3.5">
-            <div>
-              <div className="text-sm font-medium">Respect reduced motion</div>
-              <p className="text-xs text-muted-foreground">
-                Skip browser animations automatically when prefers-reduced-motion is enabled.
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              checked={preferences.respectReducedMotion}
-              disabled={pending}
-              onChange={(event) => void onUpdate({ respectReducedMotion: event.target.checked })}
-              className="size-4 accent-primary"
-            />
-          </label>
-
-          <div className="space-y-2 rounded-lg border border-border/70 bg-background/40 p-3.5">
-            <label htmlFor="quality-tier" className="text-sm font-medium">
-              Quality tier
-            </label>
-            <select
-              id="quality-tier"
-              value={preferences.quality}
-              disabled={pending}
-              onChange={(event) => void onUpdate({ quality: event.target.value as Quality })}
-              className="h-9 w-full rounded-md border border-border bg-input px-2.5 text-xs"
-            >
-              <option value="auto">Auto (adapt to GPU)</option>
-              <option value="low">Low (minimal shaders)</option>
-              <option value="medium">Medium (selective glow)</option>
-              <option value="high">High (full detail)</option>
-            </select>
-          </div>
-
-          <div className="space-y-1.5 rounded-lg border border-border/70 bg-background/40 p-3.5">
-            <div className="flex items-center justify-between">
-              <label htmlFor="duration-ms" className="text-sm font-medium">
-                Studio / base duration
-              </label>
-              <span className="font-mono text-xs text-primary">{preferences.durationMs} ms</span>
-            </div>
-            <input
-              id="duration-ms"
-              type="range"
-              min={400}
-              max={800}
-              step={25}
-              value={preferences.durationMs}
-              disabled={pending}
-              onChange={(event) => void onUpdate({ durationMs: Number(event.target.value) })}
-              className="w-full accent-primary"
-            />
-          </div>
-
-          <div className="space-y-2 rounded-lg border border-border/70 bg-background/40 p-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <label htmlFor="sound-enabled" className="text-sm font-medium">
-                Local sound cues (muted by default)
-              </label>
               <input
-                id="sound-enabled"
+                id="enabled"
                 type="checkbox"
-                checked={preferences.sound.enabled}
+                aria-label="Enable explicit playback"
+                checked={preferences.enabled}
                 disabled={pending}
-                onChange={(event) =>
-                  void onUpdate({ sound: { ...preferences.sound, enabled: event.target.checked } })
-                }
-                className="size-4 accent-primary"
+                onChange={(event) => void onUpdate({ enabled: event.target.checked })}
               />
             </div>
-            <div className="flex items-center gap-3">
-              <label htmlFor="sound-volume" className="text-xs text-muted-foreground">
-                Volume
-              </label>
+
+            <label className="pfx-inset-well flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-border/80 p-3.5 transition-colors duration-150 hover:border-[#344763]">
+              <div className="min-w-0">
+                <div className="text-sm font-medium text-foreground">Use page pixels</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                  Process one visible page frame locally in memory during explicit playback. Never
+                  saved or uploaded. Sensitive-page checks cannot identify every private page.
+                </p>
+              </div>
               <input
-                id="sound-volume"
-                type="range"
-                min={0}
-                max={100}
-                step={5}
-                value={Math.round(preferences.sound.volume * 100)}
-                disabled={pending || !preferences.sound.enabled}
-                onChange={(event) =>
-                  void onUpdate({
-                    sound: { ...preferences.sound, volume: Number(event.target.value) / 100 },
-                  })
-                }
-                className="flex-1 accent-primary"
+                type="checkbox"
+                checked={preferences.captureEnabled}
+                disabled={pending}
+                onChange={(event) => void onUpdate({ captureEnabled: event.target.checked })}
               />
-              <span className="w-10 text-right font-mono text-xs">
-                {Math.round(preferences.sound.volume * 100)}%
-              </span>
+            </label>
+
+            <label className="pfx-inset-well flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-border/80 p-3.5 transition-colors duration-150 hover:border-[#344763]">
+              <div className="min-w-0">
+                <div className="text-sm font-medium text-foreground">Respect reduced motion</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                  Skip browser animations automatically when prefers-reduced-motion is enabled.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={preferences.respectReducedMotion}
+                disabled={pending}
+                onChange={(event) => void onUpdate({ respectReducedMotion: event.target.checked })}
+              />
+            </label>
+
+            <div className="pfx-inset-well space-y-2 rounded-xl border border-border/80 p-3.5">
+              <label htmlFor="quality-tier" className="block text-sm font-medium text-foreground">
+                Quality tier
+              </label>
+              <select
+                id="quality-tier"
+                value={preferences.quality}
+                disabled={pending}
+                onChange={(event) => void onUpdate({ quality: event.target.value as Quality })}
+                className="min-h-9 w-full rounded-lg border border-border bg-input px-2.5 text-xs"
+              >
+                <option value="auto">Auto (adapt to GPU)</option>
+                <option value="low">Low (minimal shaders)</option>
+                <option value="medium">Medium (selective glow)</option>
+                <option value="high">High (full detail)</option>
+              </select>
+            </div>
+
+            <div className="pfx-inset-well space-y-2 rounded-xl border border-border/80 p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="duration-ms" className="text-sm font-medium text-foreground">
+                  Studio / base duration
+                </label>
+                <span className="rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-xs tabular-nums text-primary">
+                  {preferences.durationMs} ms
+                </span>
+              </div>
+              <input
+                id="duration-ms"
+                type="range"
+                min={400}
+                max={800}
+                step={25}
+                value={preferences.durationMs}
+                disabled={pending}
+                onChange={(event) => void onUpdate({ durationMs: Number(event.target.value) })}
+                className="w-full"
+              />
+            </div>
+
+            <div className="pfx-inset-well space-y-2.5 rounded-xl border border-border/80 p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="sound-enabled" className="text-sm font-medium text-foreground">
+                  Local sound cues (muted by default)
+                </label>
+                <input
+                  id="sound-enabled"
+                  type="checkbox"
+                  checked={preferences.sound.enabled}
+                  disabled={pending}
+                  onChange={(event) =>
+                    void onUpdate({
+                      sound: { ...preferences.sound, enabled: event.target.checked },
+                    })
+                  }
+                />
+              </div>
+              <div className="flex items-center gap-3">
+                <label htmlFor="sound-volume" className="text-xs text-muted-foreground">
+                  Volume
+                </label>
+                <input
+                  id="sound-volume"
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={volumePct}
+                  disabled={pending || !preferences.sound.enabled}
+                  onChange={(event) =>
+                    void onUpdate({
+                      sound: { ...preferences.sound, volume: Number(event.target.value) / 100 },
+                    })
+                  }
+                  className="flex-1"
+                />
+                <span className="w-10 text-right font-mono text-xs tabular-nums text-muted-foreground">
+                  {volumePct}%
+                </span>
+              </div>
             </div>
           </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3">
+            <span className="text-xs text-muted-foreground">
+              All textures and preferences remain strictly local to this browser profile.
+            </span>
+            <a
+              href="privacy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Read the privacy policy
+            </a>
+          </div>
+        </Card>
+
+        <div className="min-w-0 lg:col-span-5">
+          <Card className="space-y-4 p-5">
+            <div>
+              <h2 className="text-lg font-semibold tracking-[-0.015em]">
+                Left-click &amp; automatic routes
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Control automatic left-click captures and URL pathname route transitions across
+                websites.
+              </p>
+            </div>
+            <LeftClickSettings
+              preferences={preferences}
+              pending={pending}
+              onUpdate={onUpdate}
+              onRefresh={onRefresh}
+            />
+          </Card>
         </div>
-      </Card>
+      </div>
 
-      <LeftClickSettings
-        preferences={preferences}
-        pending={pending}
-        onUpdate={onUpdate}
-        onRefresh={onRefresh}
-      />
-
-      <Card aria-labelledby="studio-actions-heading" className="space-y-3 p-5">
-        <h2 id="studio-actions-heading" className="text-lg font-semibold tracking-tight">
-          Action map &amp; browser guarantees
-        </h2>
-        <div className="grid gap-3 md:grid-cols-2">
-          <div className="rounded-lg border border-border/70 bg-background/40 p-3 text-xs">
-            <div className="flex items-center justify-between gap-2 font-semibold">
+      <Card aria-labelledby="studio-actions-heading" className="space-y-4 p-5">
+        <div>
+          <h2 id="studio-actions-heading" className="text-lg font-semibold tracking-[-0.015em]">
+            Action map &amp; browser guarantees
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Clear capability boundaries keep ordinary browsing responsive and protect restricted
+            contexts.
+          </p>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
+            <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
               <span>Toolbar popup / Play shortcut</span>
               <Badge variant="default">In-place</Badge>
             </div>
-            <p className="mt-1 text-muted-foreground">
+            <p className="mt-1.5 leading-relaxed text-muted-foreground">
               Plays directly on the active normal HTTP(S) tab using activeTab without persistent
               site permissions.
             </p>
           </div>
-          <div className="rounded-lg border border-border/70 bg-background/40 p-3 text-xs">
-            <div className="flex items-center justify-between gap-2 font-semibold">
+          <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
+            <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
               <span>Link context menu</span>
               <Badge variant="default">Outgoing</Badge>
             </div>
-            <p className="mt-1 text-muted-foreground">
+            <p className="mt-1.5 leading-relaxed text-muted-foreground">
               Use the separate PortalFX action on a supported, focused link to request one same-tab
               navigation after the outgoing effect.
             </p>
           </div>
-          <div className="rounded-lg border border-border/70 bg-background/40 p-3 text-xs">
-            <div className="flex items-center justify-between gap-2 font-semibold">
+          <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
+            <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
               <span>Approved origin arrivals</span>
               <Badge variant="outline">Opt-in</Badge>
             </div>
-            <p className="mt-1 text-muted-foreground">
+            <p className="mt-1.5 leading-relaxed text-muted-foreground">
               Runs the arrival settle stage only on exact origins you explicitly authorize below.
             </p>
           </div>
-          <div className="rounded-lg border border-border/70 bg-background/40 p-3 text-xs">
-            <div className="flex items-center justify-between gap-2 font-semibold">
+          <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
+            <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
               <span>Sensitive &amp; internal pages</span>
               <Badge variant="outline">Skipped cleanly</Badge>
             </div>
-            <p className="mt-1 text-muted-foreground">
+            <p className="mt-1.5 leading-relaxed text-muted-foreground">
               Without left-click opt-in, ordinary clicks keep native behavior. Restricted pages and
               known sensitive contexts are skipped; safety checks cannot identify every private
               page.
@@ -305,10 +334,10 @@ export function StudioSettingsPanel({
         className="space-y-4 p-5"
       >
         <div>
-          <h2 id="studio-permissions-heading" className="text-lg font-semibold tracking-tight">
+          <h2 id="studio-permissions-heading" className="text-lg font-semibold tracking-[-0.015em]">
             Site permissions &amp; exclusions
           </h2>
-          <p className="text-xs text-muted-foreground">
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             Arrival permissions are requested strictly for the exact origin you submit. Exclusions
             override all browser effects on listed origins.
           </p>
@@ -317,8 +346,8 @@ export function StudioSettingsPanel({
         <div className="grid gap-5 md:grid-cols-2">
           <div className="space-y-3">
             <form onSubmit={(e) => void addOrigin(e)} className="flex flex-wrap items-end gap-2">
-              <div className="min-w-[180px] flex-1 space-y-1">
-                <label htmlFor="origin" className="text-xs font-medium">
+              <div className="min-w-[180px] flex-1 space-y-1.5">
+                <label htmlFor="origin" className="block text-xs font-medium text-foreground">
                   Arrival origin
                 </label>
                 <Input
@@ -328,7 +357,7 @@ export function StudioSettingsPanel({
                   placeholder="https://example.com"
                 />
               </div>
-              <Button type="submit" size="sm">
+              <Button type="submit" size="sm" className="min-h-10">
                 Allow arrival
               </Button>
             </form>
@@ -342,9 +371,9 @@ export function StudioSettingsPanel({
               {preferences.arrivalOrigins.map((origin) => (
                 <li
                   key={origin}
-                  className="flex items-center justify-between gap-2 rounded border border-border/70 bg-background/40 px-3 py-2 text-xs"
+                  className="pfx-inset-well flex items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2 text-xs"
                 >
-                  <span className="truncate font-mono">{origin}</span>
+                  <span className="min-w-0 truncate font-mono text-foreground">{origin}</span>
                   <Button
                     type="button"
                     size="sm"
@@ -357,7 +386,7 @@ export function StudioSettingsPanel({
               ))}
             </ul>
             {preferences.arrivalOrigins.length === 0 && (
-              <p className="rounded border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
+              <p className="rounded-xl border border-dashed border-border/80 bg-background/30 px-3.5 py-3 text-xs text-muted-foreground">
                 No optional site origins approved.
               </p>
             )}
@@ -365,8 +394,8 @@ export function StudioSettingsPanel({
 
           <div className="space-y-3">
             <form onSubmit={(e) => void addSkip(e)} className="flex flex-wrap items-end gap-2">
-              <div className="min-w-[180px] flex-1 space-y-1">
-                <label htmlFor="skip-origin" className="text-xs font-medium">
+              <div className="min-w-[180px] flex-1 space-y-1.5">
+                <label htmlFor="skip-origin" className="block text-xs font-medium text-foreground">
                   Origin to skip
                 </label>
                 <Input
@@ -377,7 +406,7 @@ export function StudioSettingsPanel({
                   placeholder="https://example.com"
                 />
               </div>
-              <Button type="submit" size="sm" variant="outline">
+              <Button type="submit" size="sm" variant="outline" className="min-h-10">
                 Skip this site
               </Button>
             </form>
@@ -387,33 +416,31 @@ export function StudioSettingsPanel({
               </p>
             )}
             <ul aria-label="Excluded origins" className="space-y-2">
-              {preferences.siteRules
-                .filter((rule) => rule.excluded)
-                .map((rule) => (
-                  <li
-                    key={rule.origin}
-                    className="flex items-center justify-between gap-2 rounded border border-border/70 bg-background/40 px-3 py-2 text-xs"
+              {excludedRules.map((rule) => (
+                <li
+                  key={rule.origin}
+                  className="pfx-inset-well flex items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2 text-xs"
+                >
+                  <span className="min-w-0 truncate font-mono text-foreground">{rule.origin}</span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() =>
+                      void onUpdate({
+                        siteRules: preferences.siteRules.filter(
+                          (item) => item.origin !== rule.origin,
+                        ),
+                      })
+                    }
                   >
-                    <span className="truncate font-mono">{rule.origin}</span>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="ghost"
-                      onClick={() =>
-                        void onUpdate({
-                          siteRules: preferences.siteRules.filter(
-                            (item) => item.origin !== rule.origin,
-                          ),
-                        })
-                      }
-                    >
-                      Stop skipping
-                    </Button>
-                  </li>
-                ))}
+                    Stop skipping
+                  </Button>
+                </li>
+              ))}
             </ul>
-            {preferences.siteRules.filter((rule) => rule.excluded).length === 0 && (
-              <p className="rounded border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
+            {excludedRules.length === 0 && (
+              <p className="rounded-xl border border-dashed border-border/80 bg-background/30 px-3.5 py-3 text-xs text-muted-foreground">
                 No excluded sites.
               </p>
             )}
@@ -422,12 +449,15 @@ export function StudioSettingsPanel({
       </Card>
 
       <Card aria-labelledby="studio-diagnostics-heading" className="space-y-3 p-5">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <h2 id="studio-diagnostics-heading" className="text-lg font-semibold tracking-tight">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2
+              id="studio-diagnostics-heading"
+              className="text-lg font-semibold tracking-[-0.015em]"
+            >
               Runtime diagnostics
             </h2>
-            <p className="text-xs text-muted-foreground">
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
               Validated state stored locally in chrome.storage.local (schema v
               {preferences.schemaVersion}).
             </p>
@@ -444,7 +474,10 @@ export function StudioSettingsPanel({
         </div>
         <pre
           id="diagnostics"
-          className="max-h-72 overflow-auto rounded-lg border border-border bg-background/80 p-3 font-mono text-xs leading-relaxed text-foreground"
+          tabIndex={0}
+          role="region"
+          aria-label="Runtime diagnostics JSON"
+          className="pfx-inset-well max-h-72 overflow-auto rounded-xl border border-border/85 p-3.5 font-mono text-xs leading-relaxed text-foreground"
         >
           {JSON.stringify(diagnostics, null, 2)}
         </pre>

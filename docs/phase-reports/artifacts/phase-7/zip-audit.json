@@ -1,17 +1,17 @@
 {
   "zipAudit": "passed",
-  "archive": "apps/extension/.output/portalfx-0.1.2-beta.1-chrome.zip",
-  "zipBytes": 559531,
+  "archive": "apps/extension/.output/portalfx-0.1.3-beta.1-chrome.zip",
+  "zipBytes": 562579,
   "entryCount": 20,
   "entries": {
     "LICENSE.txt": 1078,
     "THIRD_PARTY_NOTICES.txt": 29512,
-    "assets/LeftClickSettings-BuXrcaev.css": 27216,
-    "background.js": 125878,
-    "chunks/LeftClickSettings-jgLj09IX.js": 375038,
-    "chunks/options-BRj4qVNF.js": 48907,
-    "chunks/popup-BI3OZXPe.js": 5399,
-    "chunks/studio-preview-C3Hpuom3.js": 596840,
+    "assets/LeftClickSettings-Dy4byXGj.css": 36192,
+    "background.js": 125904,
+    "chunks/LeftClickSettings-CBlGNjTs.js": 377387,
+    "chunks/options-0-EO7q7v.js": 54175,
+    "chunks/popup-5I6G6Zpc.js": 5792,
+    "chunks/studio-preview-CHGwR29_.js": 596840,
     "content-scripts/arrival.js": 3977,
     "content-scripts/controller.js": 110885,
     "content-scripts/left-click.js": 8815,
@@ -26,7 +26,7 @@
     "privacy.html": 8631
   },
   "productionDependencies": 16,
-  "version": "0.1.2-beta.1",
-  "sha256": "5b48caa9469cecea687b95c28eaab55bf017289073572c2cfe07cf65a653d12e",
+  "version": "0.1.3-beta.1",
+  "sha256": "f4f64ee17108738486f0872a484c83d4d5462aff0f69b558be5abc6f3fe47d7f",
   "exactBuiltOutput": true
 }

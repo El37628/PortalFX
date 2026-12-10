@@ -88,49 +88,45 @@ export function Popup() {
   };
 
   return (
-    <main className="w-[332px] space-y-3 bg-background p-4 text-sm text-foreground">
-      <div className="flex items-center justify-between gap-2">
+    <main className="pfx-studio-backdrop w-[372px] space-y-3.5 bg-background p-4 text-sm text-foreground">
+      <header className="flex items-center justify-between gap-2">
         <Brand />
         <Badge variant={tabInfo.playable ? 'default' : 'outline'}>{tabInfo.badge}</Badge>
-      </div>
+      </header>
 
-      <div className="rounded-xl border border-border/80 bg-card/70 p-3 space-y-2.5">
-        <EffectThumbnail effectId={preferences.defaultEffect} className="h-16" />
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <div className="text-xs font-semibold">{activeEffectMeta.name}</div>
-            <div className="truncate max-w-[240px] text-[11px] text-muted-foreground">
+      <section className="pfx-panel-surface rounded-2xl border border-border/90 p-3 space-y-3">
+        <EffectThumbnail effectId={preferences.defaultEffect} className="h-[72px]" />
+        <div className="flex items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
+            <div className="text-[13px] font-semibold leading-tight text-foreground">
+              {activeEffectMeta.name}
+            </div>
+            <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
               {tabInfo.detail}
             </div>
           </div>
+          <span className="shrink-0 rounded-md border border-border/80 bg-background/70 px-2 py-0.5 font-mono text-[11px] capitalize text-muted-foreground">
+            {preferences.quality}
+          </span>
         </div>
-      </div>
 
-      <Button
-        ref={playButton}
-        type="button"
-        className="w-full"
-        disabled={!preferences.enabled || pending || activeTab?.status === 'excluded'}
-        onClick={() => void playCurrent()}
-      >
-        Play on this page
-      </Button>
-      <p className="text-[11px] leading-relaxed text-muted-foreground">
-        When page pixels are enabled, Play processes one visible page frame locally in memory.
-        Frames are never saved or uploaded.{' '}
-        <a
-          href="privacy.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-2"
+        <Button
+          ref={playButton}
+          type="button"
+          className="w-full"
+          disabled={!preferences.enabled || pending || activeTab?.status === 'excluded'}
+          onClick={() => void playCurrent()}
         >
-          Privacy policy
-        </a>
-      </p>
+          Play on this page
+        </Button>
+      </section>
 
-      <div className="grid grid-cols-2 gap-2">
-        <div className="space-y-1">
-          <label htmlFor="popup-effect" className="text-[11px] text-muted-foreground">
+      <div className="grid grid-cols-[1.4fr_1fr] gap-2.5">
+        <div className="min-w-0 space-y-1">
+          <label
+            htmlFor="popup-effect"
+            className="block text-[11px] font-medium text-muted-foreground"
+          >
             Effect
           </label>
           <select
@@ -139,7 +135,7 @@ export function Popup() {
             value={preferences.defaultEffect}
             disabled={pending}
             onChange={(event) => void update({ defaultEffect: event.target.value as EffectId })}
-            className="h-8 w-full rounded-md border border-border bg-input px-2 text-xs"
+            className="min-h-9 w-full rounded-lg border border-border bg-input px-2.5 py-1 text-xs"
           >
             {effects.map((item) => (
               <option key={item.id} value={item.id}>
@@ -149,8 +145,11 @@ export function Popup() {
           </select>
         </div>
 
-        <div className="space-y-1">
-          <label htmlFor="popup-quality" className="text-[11px] text-muted-foreground">
+        <div className="min-w-0 space-y-1">
+          <label
+            htmlFor="popup-quality"
+            className="block text-[11px] font-medium text-muted-foreground"
+          >
             Quality
           </label>
           <select
@@ -159,7 +158,7 @@ export function Popup() {
             value={preferences.quality}
             disabled={pending}
             onChange={(event) => void update({ quality: event.target.value as Quality })}
-            className="h-8 w-full rounded-md border border-border bg-input px-2 text-xs"
+            className="min-h-9 w-full rounded-lg border border-border bg-input px-2.5 py-1 text-xs"
           >
             <option value="auto">Auto</option>
             <option value="low">Low</option>
@@ -169,19 +168,20 @@ export function Popup() {
         </div>
       </div>
 
-      <div className="space-y-2 rounded-lg border border-border/70 bg-card/40 px-3 py-2">
-        <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-medium">
+      <div className="pfx-inset-well space-y-2 rounded-xl border border-border/80 px-3 py-2.5">
+        <label className="flex cursor-pointer items-center justify-between gap-3 text-xs font-medium">
           <span>Enable PortalFX</span>
           <input
             type="checkbox"
             checked={preferences.enabled}
             disabled={pending}
             onChange={(event) => void update({ enabled: event.target.checked })}
-            className="size-4 accent-primary"
           />
         </label>
 
-        <label className="flex cursor-pointer items-center justify-between gap-2 text-xs">
+        <div className="h-px bg-border/60" />
+
+        <label className="flex cursor-pointer items-center justify-between gap-3 text-xs">
           <span className="text-muted-foreground">Studio audio cues</span>
           <input
             type="checkbox"
@@ -193,7 +193,6 @@ export function Popup() {
                 sound: { ...preferences.sound, enabled: event.target.checked },
               })
             }
-            className="size-4 accent-primary"
           />
         </label>
       </div>
@@ -232,8 +231,21 @@ export function Popup() {
         </Button>
       </div>
 
+      <p className="text-[11px] leading-relaxed text-muted-foreground">
+        When page pixels are enabled, Play processes one visible page frame locally in memory.
+        Frames are never saved or uploaded.{' '}
+        <a
+          href="privacy.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground underline decoration-border underline-offset-4 hover:text-primary"
+        >
+          Privacy policy
+        </a>
+      </p>
+
       {(error ?? notice) && (
-        <p role="status" className="text-xs text-muted-foreground">
+        <p role="status" className="text-xs text-primary">
           {error ?? notice}
         </p>
       )}

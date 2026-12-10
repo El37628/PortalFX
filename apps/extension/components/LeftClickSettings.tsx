@@ -181,10 +181,10 @@ export function LeftClickSettings({
   };
   return (
     <section
-      className="space-y-3 rounded-lg border border-border/70 bg-card/40 p-3"
+      className="pfx-inset-well space-y-3 rounded-xl border border-border/80 p-3.5"
       aria-label="Left-click transitions"
     >
-      <label className="flex items-center justify-between gap-3 text-xs font-medium">
+      <label className="flex cursor-pointer items-center justify-between gap-3 text-xs font-medium text-foreground">
         <span>Left-click effects (experimental)</span>
         <input
           type="checkbox"
@@ -192,7 +192,6 @@ export function LeftClickSettings({
           checked={preferences.leftClickEnabled}
           disabled={pending || busy}
           onChange={(event) => void onUpdate({ leftClickEnabled: event.target.checked })}
-          className="size-4 accent-primary"
         />
       </label>
       <p className="text-[11px] leading-relaxed text-muted-foreground">
@@ -200,7 +199,7 @@ export function LeftClickSettings({
           ? 'Active automatically on every visited site (use Skip this site to disable a specific page). Escape cancels.'
           : 'Enable once to animate links and URL route changes automatically across every visited site. Escape cancels.'}
       </p>
-      <label className="flex items-center justify-between gap-3 text-xs font-medium">
+      <label className="flex cursor-pointer items-center justify-between gap-3 text-xs font-medium text-foreground">
         <span>All websites &amp; URL path changes</span>
         <input
           type="checkbox"
@@ -208,7 +207,6 @@ export function LeftClickSettings({
           checked={allSitesAllowed}
           disabled={pending || busy}
           onChange={(event) => void toggleAllSites(event.target.checked)}
-          className="size-4 accent-primary"
         />
       </label>
       <Button
@@ -246,8 +244,15 @@ export function LeftClickSettings({
             placeholder="https://example.com"
             value={input}
             onChange={(event) => setInput(event.target.value)}
+            className="min-w-[160px] flex-1"
           />
-          <Button type="submit" size="sm" variant="outline" disabled={pending || busy}>
+          <Button
+            type="submit"
+            size="sm"
+            variant="outline"
+            disabled={pending || busy}
+            className="min-h-10"
+          >
             Allow left-click site
           </Button>
         </form>
@@ -255,8 +260,11 @@ export function LeftClickSettings({
       {!origin && (
         <ul aria-label="Left-click approved origins" className="space-y-2">
           {preferences.leftClickOrigins.map((site) => (
-            <li key={site} className="flex items-center justify-between gap-2 text-xs">
-              <span className="truncate font-mono">{site}</span>
+            <li
+              key={site}
+              className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/45 px-2.5 py-1.5 text-xs"
+            >
+              <span className="min-w-0 truncate font-mono text-foreground">{site}</span>
               <Button
                 type="button"
                 size="sm"
@@ -276,7 +284,7 @@ export function LeftClickSettings({
         </p>
       )}
       {notice && (
-        <p role="status" className="text-xs text-muted-foreground">
+        <p role="status" className="text-xs text-primary">
           {notice}
         </p>
       )}

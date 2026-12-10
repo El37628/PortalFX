@@ -104,12 +104,12 @@ export function StudioPresetLibrary({
 
   return (
     <Card aria-labelledby="studio-presets-heading" className="space-y-5 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="studio-presets-heading" className="text-lg font-semibold tracking-tight">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 id="studio-presets-heading" className="text-lg font-semibold tracking-[-0.015em]">
             Presets &amp; JSON import / export
           </h2>
-          <p className="text-xs text-muted-foreground">
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             Starter presets, local library, and schema-checked JSON sharing (max 64 KiB, previewed
             before applying).
           </p>
@@ -125,9 +125,9 @@ export function StudioPresetLibrary({
         </Button>
       </div>
 
-      <form onSubmit={handleSaveCurrent} className="flex flex-wrap items-end gap-2">
-        <div className="min-w-[220px] flex-1 space-y-1">
-          <label htmlFor="preset-label" className="text-xs font-medium">
+      <form onSubmit={handleSaveCurrent} className="flex flex-wrap items-end gap-2.5">
+        <div className="min-w-[190px] flex-1 space-y-1.5">
+          <label htmlFor="preset-label" className="block text-xs font-medium text-foreground">
             Save active configuration
           </label>
           <Input
@@ -138,7 +138,7 @@ export function StudioPresetLibrary({
             placeholder="My custom preset"
           />
         </div>
-        <Button type="submit" size="sm" disabled={disabled}>
+        <Button type="submit" size="sm" disabled={disabled} className="min-h-10">
           Save preset
         </Button>
       </form>
@@ -153,7 +153,7 @@ export function StudioPresetLibrary({
         <div className="space-y-1.5">
           <label
             htmlFor="exported-preset-json"
-            className="text-xs font-medium text-muted-foreground"
+            className="block text-xs font-medium text-muted-foreground"
           >
             Exported preset JSON
           </label>
@@ -163,29 +163,27 @@ export function StudioPresetLibrary({
             readOnly
             rows={5}
             value={exportedJson}
-            className="w-full rounded-lg border border-border bg-background/70 p-2.5 font-mono text-xs text-foreground"
+            className="w-full rounded-xl border border-border bg-input p-3 font-mono text-xs text-foreground"
           />
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="space-y-4">
         <div className="space-y-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Starter presets
-          </h3>
+          <h3 className="text-xs font-semibold text-muted-foreground">Starter presets</h3>
           <ul className="space-y-2">
             {starterPresets.map((preset) => (
               <li
                 key={`starter:${preset.effectId}:${preset.label}`}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/40 px-3 py-2"
+                className="pfx-inset-well flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2.5"
               >
                 <div className="min-w-0">
-                  <div className="text-xs font-medium">{preset.label}</div>
+                  <div className="truncate text-xs font-medium text-foreground">{preset.label}</div>
                   <div className="text-[11px] text-muted-foreground">
                     {effectNameFor(preset.effectId)}
                   </div>
                 </div>
-                <div className="flex gap-1.5">
+                <div className="flex shrink-0 gap-1.5">
                   <Button
                     type="button"
                     size="sm"
@@ -210,27 +208,29 @@ export function StudioPresetLibrary({
         </div>
 
         <div className="space-y-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <h3 className="text-xs font-semibold tabular-nums text-muted-foreground">
             Saved presets ({savedPresets.length}/32)
           </h3>
           {savedPresets.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-border px-3 py-4 text-xs text-muted-foreground">
-              No custom presets saved yet.
+            <p className="rounded-xl border border-dashed border-border/80 bg-background/30 px-3.5 py-4 text-xs text-muted-foreground">
+              No custom presets saved yet. Name your current tuning above and choose Save preset.
             </p>
           ) : (
             <ul className="space-y-2">
               {savedPresets.map((preset) => (
                 <li
                   key={`saved:${preset.label}`}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/40 px-3 py-2"
+                  className="pfx-inset-well flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2.5"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-medium">{preset.label}</div>
+                    <div className="truncate text-xs font-medium text-foreground">
+                      {preset.label}
+                    </div>
                     <div className="text-[11px] text-muted-foreground">
                       {effectNameFor(preset.effectId)}
                     </div>
                   </div>
-                  <div className="flex gap-1.5">
+                  <div className="flex shrink-0 gap-1.5">
                     <Button
                       type="button"
                       size="sm"
@@ -259,9 +259,9 @@ export function StudioPresetLibrary({
         </div>
       </div>
 
-      <div className="space-y-3 rounded-xl border border-border/80 bg-background/35 p-4">
+      <div className="pfx-inset-well space-y-3 rounded-xl border border-border/80 p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label htmlFor="import-preset-json" className="text-xs font-semibold">
+          <label htmlFor="import-preset-json" className="text-xs font-semibold text-foreground">
             Import preset JSON (validated &amp; previewed before applying)
           </label>
           <input
@@ -269,7 +269,7 @@ export function StudioPresetLibrary({
             aria-label="Choose preset JSON file"
             accept=".json,application/json"
             onChange={(event) => void handleFileImport(event)}
-            className="text-xs text-muted-foreground"
+            className="max-w-full text-xs text-muted-foreground file:mr-2 file:rounded-md file:border file:border-border file:bg-card file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-foreground hover:file:bg-muted"
           />
         </div>
         <textarea
@@ -279,7 +279,7 @@ export function StudioPresetLibrary({
           value={importDraft}
           onChange={(event) => setImportDraft(event.target.value)}
           placeholder='{"schemaVersion":1,"effectId":"black-hole","label":"Example","params":{...}}'
-          className="w-full rounded-lg border border-border bg-background/70 p-2.5 font-mono text-xs text-foreground"
+          className="w-full rounded-lg border border-border bg-input p-2.5 font-mono text-xs text-foreground placeholder:text-muted-foreground/70"
         />
         <div className="flex flex-wrap gap-2">
           <Button
@@ -315,12 +315,14 @@ export function StudioPresetLibrary({
         {stagedImport && (
           <div
             aria-label="Staged preset preview"
-            className="space-y-3 rounded-lg border border-primary/50 bg-primary/10 p-3.5"
+            className="space-y-3 rounded-xl border border-primary/45 bg-primary/10 p-3.5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
+              <div className="min-w-0">
                 <Badge variant="default">Validated import ready</Badge>
-                <div className="mt-1 text-sm font-semibold">{stagedImport.label}</div>
+                <div className="mt-1.5 truncate text-sm font-semibold text-foreground">
+                  {stagedImport.label}
+                </div>
                 <div className="text-xs text-muted-foreground">
                   Effect: {effectNameFor(stagedImport.effectId)}
                 </div>
@@ -362,7 +364,7 @@ export function StudioPresetLibrary({
                 </Button>
               </div>
             </div>
-            <pre className="overflow-x-auto rounded border border-border/70 bg-background/60 p-2 font-mono text-[11px]">
+            <pre className="overflow-x-auto rounded-lg border border-border/75 bg-background/70 p-2.5 font-mono text-[11px]">
               {JSON.stringify(stagedImport.params, null, 2)}
             </pre>
           </div>

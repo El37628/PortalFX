@@ -834,7 +834,8 @@ export default defineBackground(() => {
         ((pendingRoute && finalRoute === pendingRoute) || (prevRoute && prevRoute !== finalRoute))
       )
         void triggerRouteEffect(tab, epochFor(tabId));
-      if (freshHandled) handledOutgoings.delete(tabId);
+      if (freshHandled && (!handled.route || finalRoute === handled.route))
+        handledOutgoings.delete(tabId);
     }
   });
   chrome.tabs.onReplaced.addListener((added, removed) => {
@@ -979,7 +980,7 @@ export default defineBackground(() => {
           void invoke(tab, undefined, invocationEpoch).catch(() => {
             lastResult = { outcome: 'failed' };
           });
-        }, 50);
+        }, 110);
       } else if (message.type === 'arrival-rule' || message.type === 'left-click-rule') {
         const pattern = exactOriginPattern(message.origin);
         if (

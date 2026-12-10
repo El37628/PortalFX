@@ -31,12 +31,14 @@ function ParameterRow({
   if (descriptor.type === 'number') {
     const num = typeof value === 'number' ? value : descriptor.defaultValue;
     return (
-      <div className="space-y-1.5 rounded-lg border border-border/70 bg-background/40 p-3">
+      <div className="pfx-inset-well flex flex-col justify-between gap-2.5 rounded-xl border border-border/80 p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor={inputId} className="text-xs font-medium">
+          <label htmlFor={inputId} className="text-xs font-medium text-foreground">
             {descriptor.label}
           </label>
-          <span className="font-mono text-xs text-primary">{num}</span>
+          <span className="rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-xs tabular-nums text-primary">
+            {num}
+          </span>
         </div>
         <input
           id={inputId}
@@ -47,9 +49,11 @@ function ParameterRow({
           value={num}
           disabled={disabled}
           onChange={(event) => onUpdate(Number(event.target.value))}
-          className="w-full accent-primary"
+          className="w-full"
         />
-        <p className="text-[11px] text-muted-foreground">{descriptor.description}</p>
+        <p className="text-[11px] leading-relaxed text-muted-foreground">
+          {descriptor.description}
+        </p>
       </div>
     );
   }
@@ -57,18 +61,16 @@ function ParameterRow({
   if (descriptor.type === 'enum') {
     const selected = typeof value === 'string' ? value : descriptor.defaultValue;
     return (
-      <div className="space-y-1.5 rounded-lg border border-border/70 bg-background/40 p-3">
-        <div className="flex items-center justify-between gap-2">
-          <label htmlFor={inputId} className="text-xs font-medium">
-            {descriptor.label}
-          </label>
-        </div>
+      <div className="pfx-inset-well flex flex-col justify-between gap-2 rounded-xl border border-border/80 p-3.5">
+        <label htmlFor={inputId} className="text-xs font-medium text-foreground">
+          {descriptor.label}
+        </label>
         <select
           id={inputId}
           value={selected}
           disabled={disabled}
           onChange={(event) => onUpdate(event.target.value)}
-          className="h-9 w-full rounded-md border border-border bg-input px-2.5 text-xs text-foreground"
+          className="min-h-9 w-full rounded-lg border border-border bg-input px-2.5 text-xs text-foreground"
         >
           {descriptor.options.map((option) => (
             <option key={option.value} value={option.value}>
@@ -76,7 +78,9 @@ function ParameterRow({
             </option>
           ))}
         </select>
-        <p className="text-[11px] text-muted-foreground">{descriptor.description}</p>
+        <p className="text-[11px] leading-relaxed text-muted-foreground">
+          {descriptor.description}
+        </p>
       </div>
     );
   }
@@ -85,11 +89,13 @@ function ParameterRow({
   return (
     <label
       htmlFor={inputId}
-      className="flex cursor-pointer items-start justify-between gap-3 rounded-lg border border-border/70 bg-background/40 p-3"
+      className="pfx-inset-well flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-border/80 p-3.5 transition-colors duration-150 hover:border-[#344763]"
     >
-      <div>
-        <div className="text-xs font-medium">{descriptor.label}</div>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{descriptor.description}</p>
+      <div className="min-w-0">
+        <div className="text-xs font-medium text-foreground">{descriptor.label}</div>
+        <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+          {descriptor.description}
+        </p>
       </div>
       <input
         id={inputId}
@@ -97,7 +103,7 @@ function ParameterRow({
         checked={checked}
         disabled={disabled}
         onChange={(event) => onUpdate(event.target.checked)}
-        className="mt-0.5 size-4 accent-primary"
+        className="mt-0.5"
       />
     </label>
   );
@@ -119,12 +125,12 @@ export function StudioParameterInspector({
 
   return (
     <Card aria-labelledby="studio-params-heading" className="space-y-4 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="studio-params-heading" className="text-lg font-semibold tracking-tight">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 id="studio-params-heading" className="text-lg font-semibold tracking-[-0.015em]">
             {effectName} parameters
           </h2>
-          <p className="text-xs text-muted-foreground">
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             Generated from strict effect schemas. Changes save immediately and sync to preview.
           </p>
         </div>

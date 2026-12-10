@@ -13,21 +13,20 @@ export function StudioEffectGallery({
   onSelect,
 }: StudioEffectGalleryProps) {
   return (
-    <section aria-labelledby="studio-gallery-heading" className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 id="studio-gallery-heading" className="text-lg font-semibold tracking-tight">
+    <Card aria-labelledby="studio-gallery-heading" className="space-y-4 p-5">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h2 id="studio-gallery-heading" className="text-lg font-semibold tracking-[-0.015em]">
             Effect gallery
           </h2>
-          <p className="text-xs text-muted-foreground">
-            Cards render static vector thumbnails. WebGL loads only when you launch the live
-            preview.
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Cards render static vector artwork. WebGL loads only when you launch the live preview.
           </p>
         </div>
-        <Badge variant="outline">3 bundled GPU effects</Badge>
+        <Badge variant="outline">3 effects</Badge>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3 lg:grid-cols-1">
         {effects.map((effect) => {
           const active = selectedEffect === effect.id;
           return (
@@ -37,31 +36,29 @@ export function StudioEffectGallery({
               disabled={disabled}
               aria-pressed={active}
               onClick={() => onSelect(effect.id)}
-              className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl"
+              className={cn(
+                'group relative flex flex-col gap-3 rounded-xl border p-3.5 text-left transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                active
+                  ? 'border-primary/70 bg-primary/10 shadow-[inset_0_1px_0_rgba(139,218,199,0.22)]'
+                  : 'border-border/80 bg-background/45 hover:border-[#344763] hover:bg-muted/45',
+              )}
             >
-              <Card
-                className={cn(
-                  'flex h-full flex-col gap-3 p-4 transition-colors',
-                  active
-                    ? 'border-primary bg-primary/10 shadow-sm'
-                    : 'hover:border-border/90 hover:bg-card/85',
-                )}
-              >
-                <EffectThumbnail effectId={effect.id} />
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-sm font-semibold">{effect.name}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                      {effect.description}
-                    </p>
-                  </div>
-                  {active && <Badge variant="default">Active</Badge>}
+              <EffectThumbnail effectId={effect.id} className="h-[88px]" />
+              <div className="flex items-start justify-between gap-2 min-w-0">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold tracking-[-0.01em] text-foreground">
+                    {effect.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {effect.description}
+                  </p>
                 </div>
-              </Card>
+                {active && <Badge variant="default">Active</Badge>}
+              </div>
             </button>
           );
         })}
       </div>
-    </section>
+    </Card>
   );
 }

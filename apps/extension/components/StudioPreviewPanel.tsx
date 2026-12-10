@@ -185,10 +185,10 @@ export function StudioPreviewPanel({
       aria-labelledby="studio-preview-heading"
       className="space-y-4 p-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 id="studio-preview-heading" className="text-lg font-semibold tracking-tight">
+            <h2 id="studio-preview-heading" className="text-lg font-semibold tracking-[-0.015em]">
               Interactive preview stage
             </h2>
             <Badge variant={liveActive ? 'default' : 'outline'}>
@@ -198,13 +198,13 @@ export function StudioPreviewPanel({
               <Badge variant="default">Staging preset: {previewOverride.label}</Badge>
             )}
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Static synthetic source. {effectMeta.name} renders only on local synthetic artwork —
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Static synthetic source. {effectMeta.name} renders only on local synthetic artwork,
             never on hidden tabs or real browsing pixels.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {previewOverride && onClearOverride && (
             <Button type="button" size="sm" variant="outline" onClick={onClearOverride}>
               Exit staged preset
@@ -214,7 +214,7 @@ export function StudioPreviewPanel({
             aria-label="Fixture theme"
             value={theme}
             onChange={(event) => onChangeTheme(event.target.value as FixtureTheme)}
-            className="h-8 rounded-md border border-border bg-input px-2.5 text-xs text-foreground"
+            className="min-h-8 w-auto min-w-[128px] rounded-lg border border-border bg-input px-2.5 py-1 text-xs text-foreground"
           >
             <option value="light">Fixture: light</option>
             <option value="dark">Fixture: dark</option>
@@ -242,7 +242,7 @@ export function StudioPreviewPanel({
       </div>
 
       <div
-        className={`relative overflow-hidden rounded-xl border border-border bg-[#070a10] ${aspectClass[aspect]} max-h-[420px] w-full`}
+        className={`relative overflow-hidden rounded-xl border border-white/10 bg-[#05080e] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${aspectClass[aspect]} max-h-[430px] w-full`}
       >
         <canvas
           ref={staticCanvasRef}
@@ -252,16 +252,19 @@ export function StudioPreviewPanel({
         <div ref={liveHostRef} className={`h-full w-full ${liveActive ? 'block' : 'hidden'}`} />
       </div>
 
-      <div className="grid gap-3 md:grid-cols-4">
-        <div className="space-y-1">
-          <label htmlFor="preview-stage" className="text-xs font-medium text-muted-foreground">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto]">
+        <div className="min-w-0 space-y-1">
+          <label
+            htmlFor="preview-stage"
+            className="block text-xs font-medium text-muted-foreground"
+          >
             Stage
           </label>
           <select
             id="preview-stage"
             value={stage}
             onChange={(event) => setStage(event.target.value as EffectStage)}
-            className="h-9 w-full rounded-md border border-border bg-input px-2.5 text-xs"
+            className="min-h-10 w-full rounded-lg border border-border bg-input px-2.5 text-xs"
           >
             <option value="in-place">In-place transition</option>
             <option value="outgoing">Outgoing dissolve</option>
@@ -269,15 +272,18 @@ export function StudioPreviewPanel({
           </select>
         </div>
 
-        <div className="space-y-1">
-          <label htmlFor="preview-aspect" className="text-xs font-medium text-muted-foreground">
+        <div className="min-w-0 space-y-1">
+          <label
+            htmlFor="preview-aspect"
+            className="block text-xs font-medium text-muted-foreground"
+          >
             Aspect ratio
           </label>
           <select
             id="preview-aspect"
             value={aspect}
             onChange={(event) => setAspect(event.target.value as PreviewAspect)}
-            className="h-9 w-full rounded-md border border-border bg-input px-2.5 text-xs"
+            className="min-h-10 w-full rounded-lg border border-border bg-input px-2.5 text-xs"
           >
             <option value="16:9">16:9 widescreen</option>
             <option value="4:3">4:3 classic</option>
@@ -285,67 +291,77 @@ export function StudioPreviewPanel({
           </select>
         </div>
 
-        <div className="space-y-1">
-          <label htmlFor="preview-resolution" className="text-xs font-medium text-muted-foreground">
+        <div className="min-w-0 space-y-1">
+          <label
+            htmlFor="preview-resolution"
+            className="block text-xs font-medium text-muted-foreground"
+          >
             Source resolution
           </label>
           <select
             id="preview-resolution"
             value={resolution}
             onChange={(event) => setResolution(event.target.value as PreviewResolution)}
-            className="h-9 w-full rounded-md border border-border bg-input px-2.5 text-xs"
+            className="min-h-10 w-full rounded-lg border border-border bg-input px-2.5 text-xs"
           >
             <option value="720p">720p synthetic</option>
             <option value="1080p">1080p synthetic</option>
           </select>
         </div>
 
-        <label
-          htmlFor="reduced-motion-preview"
-          className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/40 px-3 py-2 text-xs"
-        >
-          <span>Reduced-motion preview</span>
-          <input
-            id="reduced-motion-preview"
-            type="checkbox"
-            checked={reducedMotionPreview}
-            onChange={(event) => setReducedMotionPreview(event.target.checked)}
-            className="size-4 accent-primary"
-          />
-        </label>
+        <div className="min-w-0 space-y-1">
+          <span className="block text-xs font-medium text-muted-foreground">Motion mode</span>
+          <label
+            htmlFor="reduced-motion-preview"
+            className="pfx-inset-well flex min-h-10 cursor-pointer items-center justify-between gap-2.5 rounded-lg border border-border/80 px-3 text-xs whitespace-nowrap"
+          >
+            <span>Reduced-motion preview</span>
+            <input
+              id="reduced-motion-preview"
+              type="checkbox"
+              checked={reducedMotionPreview}
+              onChange={(event) => setReducedMotionPreview(event.target.checked)}
+            />
+          </label>
+        </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border/70 bg-background/45 p-3">
-        <Button
-          type="button"
-          size="sm"
-          onClick={() => triggerLaunch({ autoplay: true, allowSound: true })}
-        >
-          Replay
-        </Button>
-        {liveActive && snapshot.state === 'playing' && (
+      <div className="pfx-inset-well flex flex-wrap items-center gap-3 rounded-xl border border-border/80 p-3">
+        <div className="flex items-center gap-2">
           <Button
             type="button"
             size="sm"
-            variant="outline"
-            onClick={() => controllerRef.current?.pause()}
+            onClick={() => triggerLaunch({ autoplay: true, allowSound: true })}
           >
-            Pause
+            Replay
           </Button>
-        )}
-        {liveActive && snapshot.state === 'paused' && (
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => controllerRef.current?.resume()}
-          >
-            Resume
-          </Button>
-        )}
+          {liveActive && snapshot.state === 'playing' && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => controllerRef.current?.pause()}
+            >
+              Pause
+            </Button>
+          )}
+          {liveActive && snapshot.state === 'paused' && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => controllerRef.current?.resume()}
+            >
+              Resume
+            </Button>
+          )}
+        </div>
 
         <div className="flex min-w-[180px] flex-1 items-center gap-3">
-          <label htmlFor="preview-scrubber" className="text-xs font-medium whitespace-nowrap">
+          <label
+            htmlFor="preview-scrubber"
+            className="text-xs font-medium whitespace-nowrap tabular-nums text-foreground"
+          >
             Timeline {progressPct}%
           </label>
           <input
@@ -363,7 +379,7 @@ export function StudioPreviewPanel({
                 controllerRef.current?.seek(frac);
               }
             }}
-            className="w-full accent-primary"
+            className="w-full"
           />
         </div>
       </div>
@@ -376,31 +392,35 @@ export function StudioPreviewPanel({
 
       <dl
         aria-label="Preview quality and performance metrics"
-        className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-5"
+        className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-5"
       >
-        <div className="rounded-lg border border-border/70 bg-background/40 p-2.5">
-          <dt className="text-muted-foreground">Quality tier</dt>
-          <dd className="mt-0.5 font-mono font-semibold">{snapshot.tier}</dd>
+        <div className="pfx-inset-well rounded-xl border border-border/75 p-2.5">
+          <dt className="text-[11px] text-muted-foreground">Quality tier</dt>
+          <dd className="mt-1 font-mono text-xs font-semibold tabular-nums capitalize">
+            {snapshot.tier}
+          </dd>
         </div>
-        <div className="rounded-lg border border-border/70 bg-background/40 p-2.5">
-          <dt className="text-muted-foreground">Compile / first frame</dt>
-          <dd className="mt-0.5 font-mono font-semibold">
+        <div className="pfx-inset-well rounded-xl border border-border/75 p-2.5">
+          <dt className="text-[11px] text-muted-foreground">Compile / first frame</dt>
+          <dd className="mt-1 font-mono text-xs font-semibold tabular-nums">
             {snapshot.compileMs}ms / {snapshot.firstFrameMs}ms
           </dd>
         </div>
-        <div className="rounded-lg border border-border/70 bg-background/40 p-2.5">
-          <dt className="text-muted-foreground">Frame p50 / p95</dt>
-          <dd className="mt-0.5 font-mono font-semibold">
+        <div className="pfx-inset-well rounded-xl border border-border/75 p-2.5">
+          <dt className="text-[11px] text-muted-foreground">Frame p50 / p95</dt>
+          <dd className="mt-1 font-mono text-xs font-semibold tabular-nums">
             {snapshot.frameP50Ms}ms / {snapshot.frameP95Ms}ms
           </dd>
         </div>
-        <div className="rounded-lg border border-border/70 bg-background/40 p-2.5">
-          <dt className="text-muted-foreground">Active GPU objects</dt>
-          <dd className="mt-0.5 font-mono font-semibold">{snapshot.activeResources}</dd>
+        <div className="pfx-inset-well rounded-xl border border-border/75 p-2.5">
+          <dt className="text-[11px] text-muted-foreground">Active GPU objects</dt>
+          <dd className="mt-1 font-mono text-xs font-semibold tabular-nums">
+            {snapshot.activeResources}
+          </dd>
         </div>
-        <div className="rounded-lg border border-border/70 bg-background/40 p-2.5">
-          <dt className="text-muted-foreground">Estimated VRAM peak</dt>
-          <dd className="mt-0.5 font-mono font-semibold">
+        <div className="pfx-inset-well rounded-xl border border-border/75 p-2.5 col-span-2 sm:col-span-1">
+          <dt className="text-[11px] text-muted-foreground">Estimated VRAM peak</dt>
+          <dd className="mt-1 font-mono text-xs font-semibold tabular-nums">
             {Math.round(snapshot.peakBytes / 1024)} KiB
           </dd>
         </div>

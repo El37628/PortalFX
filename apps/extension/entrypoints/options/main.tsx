@@ -14,11 +14,11 @@ import { StudioSettingsPanel } from '../../components/StudioSettingsPanel';
 
 type NavTarget = { id: string; label: string };
 const studioSections: readonly NavTarget[] = [
-  { id: 'studio-gallery-section', label: 'Gallery' },
+  { id: 'studio-gallery-section', label: 'Effects' },
   { id: 'studio-preview-section', label: 'Preview' },
   { id: 'studio-parameters-section', label: 'Parameters' },
   { id: 'studio-presets-section', label: 'Presets' },
-  { id: 'studio-settings-section', label: 'Settings & Permissions' },
+  { id: 'studio-settings-section', label: 'Permissions' },
 ];
 
 export function Studio() {
@@ -81,41 +81,51 @@ export function Studio() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="pfx-studio-backdrop min-h-screen bg-background text-foreground">
       <a
         href="#studio-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3.5 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground"
       >
         Skip to Studio workspace
       </a>
 
-      <header className="sticky top-0 z-20 border-b border-border/80 bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-20 border-b border-border/80 bg-background/88 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <div className="flex min-w-0 items-center gap-3.5">
             <Brand />
-            <div>
-              <h1 className="text-base font-semibold tracking-tight sm:text-lg">PortalFX Studio</h1>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-base font-semibold tracking-[-0.02em] sm:text-lg">
+                  PortalFX Studio
+                </h1>
+                <Badge variant={preferences.enabled ? 'default' : 'outline'}>
+                  {preferences.enabled ? 'Enabled' : 'Paused'}
+                </Badge>
+              </div>
               <p className="hidden text-xs text-muted-foreground sm:block">
-                Local GPU transition studio · schema v{preferences.schemaVersion}
+                Local WebGL transition workbench, schema v{preferences.schemaVersion}
               </p>
             </div>
-            <Badge variant={preferences.enabled ? 'default' : 'outline'}>
-              {preferences.enabled ? 'Enabled' : 'Paused'}
-            </Badge>
           </div>
 
-          <nav aria-label="Studio sections" className="flex flex-wrap items-center gap-1.5">
-            {studioSections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className={cn(
-                  'rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                )}
-              >
-                {section.label}
-              </a>
-            ))}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <nav
+              aria-label="Studio sections"
+              className="hidden items-center gap-1 rounded-xl border border-border/80 bg-card/75 p-1 md:flex"
+            >
+              {studioSections.map((section) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className={cn(
+                    'rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted/80 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                  )}
+                >
+                  {section.label}
+                </a>
+              ))}
+            </nav>
+
             <Button
               type="button"
               size="sm"
@@ -125,15 +135,15 @@ export function Studio() {
             >
               {preferences.enabled ? 'Disable extension' : 'Enable extension'}
             </Button>
-          </nav>
+          </div>
         </div>
       </header>
 
-      <main id="studio-main" className="mx-auto max-w-6xl space-y-6 px-5 py-7 sm:px-8">
+      <main id="studio-main" className="mx-auto max-w-7xl space-y-7 px-5 py-7 sm:px-8">
         {error && (
           <p
             role="alert"
-            className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-2.5 text-xs text-destructive"
+            className="rounded-xl border border-destructive/50 bg-destructive/10 px-4 py-3 text-xs text-destructive"
           >
             {error}
           </p>
@@ -145,29 +155,34 @@ export function Studio() {
           onJumpTo={jumpTo}
         />
 
-        <div id="studio-gallery-section">
-          <StudioEffectGallery
-            selectedEffect={activeEffect}
-            disabled={pending}
-            onSelect={(effectId) => {
-              setPreviewOverride(null);
-              void update({ defaultEffect: effectId });
-            }}
-          />
+        {/* Asymmetric Workbench Stage: effect selector rail + optical WebGL preview stage */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div id="studio-gallery-section" className="min-w-0 lg:col-span-4">
+            <StudioEffectGallery
+              selectedEffect={activeEffect}
+              disabled={pending}
+              onSelect={(effectId) => {
+                setPreviewOverride(null);
+                void update({ defaultEffect: effectId });
+              }}
+            />
+          </div>
+
+          <div className="min-w-0 lg:col-span-8">
+            <StudioPreviewPanel
+              preferences={preferences}
+              activeEffect={activeEffect}
+              activeParams={activeParams}
+              theme={theme}
+              onChangeTheme={setTheme}
+              previewOverride={previewOverride}
+              onClearOverride={() => setPreviewOverride(null)}
+            />
+          </div>
         </div>
 
-        <StudioPreviewPanel
-          preferences={preferences}
-          activeEffect={activeEffect}
-          activeParams={activeParams}
-          theme={theme}
-          onChangeTheme={setTheme}
-          previewOverride={previewOverride}
-          onClearOverride={() => setPreviewOverride(null)}
-        />
-
-        <div id="studio-parameters-section" className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+        <div id="studio-parameters-section" className="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div className="min-w-0 lg:col-span-7">
             <StudioParameterInspector
               effectId={activeEffect}
               effectName={activeEffectMeta.name}
@@ -184,7 +199,7 @@ export function Studio() {
             />
           </div>
 
-          <div id="studio-presets-section" className="lg:col-span-6">
+          <div id="studio-presets-section" className="min-w-0 lg:col-span-5">
             <StudioPresetLibrary
               activeEffect={activeEffect}
               activeParams={activeParams}
@@ -197,7 +212,7 @@ export function Studio() {
           </div>
         </div>
 
-        <div id="studio-settings-section">
+        <div id="studio-settings-section" className="min-w-0">
           <StudioSettingsPanel
             preferences={preferences}
             diagnostics={diagnostics}
