@@ -48,6 +48,7 @@ export const contentMessageSchema = z.discriminatedUnion('type', [
     expiresAt: z.number().int().positive().max(8_640_000_000_000_000),
     viewport: viewportSchema,
     target: url.optional(),
+    routeChange: z.boolean().optional(),
     respectReducedMotion: z.boolean().optional(),
   }),
   z.strictObject({ v: z.literal(1), type: z.literal('cancel'), sessionId: id }),

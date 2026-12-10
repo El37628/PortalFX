@@ -528,7 +528,6 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     const studio = await h.context.newPage();
     await studio.goto(h.optionsUrl);
     await expect(studio.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
-    await studio.getByLabel('Enable left-click effects', { exact: true }).check();
     await nativeFocus(studio);
     await studio.getByRole('button', { name: 'Allow left-click snapshots', exact: true }).click();
     await studio.waitForTimeout(1100);
@@ -579,6 +578,7 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     const spaDiag = await h.diagnostics();
     expect(spaDiag.outcome).toBe('completed');
     expect(spaDiag.capture).toBe('procedural');
+    expect(spaDiag.elapsedMs).toBeGreaterThanOrEqual(500);
 
     // In-app back button (history.back()) should also trigger cleanly.
     await page.evaluate(() => {

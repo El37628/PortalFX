@@ -92,10 +92,10 @@ export class Coordinator {
     this.running.set(invocation.tabId, run);
     let pixels: string | undefined;
     const totalBudgetMs = invocation.leftClick
-      ? Math.max(0, 700 - (Date.now() - invocation.leftClick.createdAt))
+      ? Math.max(0, 780 - (Date.now() - invocation.leftClick.createdAt))
       : invocation.target
         ? 700
-        : 1200;
+        : 1350;
     const remaining = () => totalBudgetMs - (this.now() - started);
     try {
       const source = await deadline(this.ports.prepare(invocation), 250);
@@ -163,8 +163,8 @@ export class Coordinator {
       session.move('preparing');
       try {
         session.move('outgoing');
-        const reserveMs = invocation.target ? 100 : 20;
-        const maxPlayMs = invocation.target ? 500 : 950;
+        const reserveMs = invocation.target ? 80 : 20;
+        const maxPlayMs = invocation.leftClick ? 560 : invocation.target ? 500 : 1150;
         const playback = this.ports.play(
           source,
           session.id,

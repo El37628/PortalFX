@@ -1,7 +1,7 @@
 import { allowedUrl } from './policy';
 import { pageEligible } from './page-guard';
 
-export const leftClickBudgetMs = 700;
+export const leftClickBudgetMs = 780;
 
 export function clickRequestId(): string {
   if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();

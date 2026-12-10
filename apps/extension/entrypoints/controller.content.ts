@@ -122,12 +122,14 @@ export default defineContentScript({
           timer: window.setTimeout(cancel, message.expiresAt - Date.now()),
         };
         const options = { signal: listeners.signal, capture: true };
-        for (const event of ['resize', 'scroll', 'blur', 'pagehide', 'compositionstart'])
-          window.addEventListener(event, cancel, options);
+        const scrollEvents = message.routeChange
+          ? (['resize', 'blur', 'pagehide', 'compositionstart'] as const)
+          : (['resize', 'scroll', 'blur', 'pagehide', 'compositionstart'] as const);
+        for (const event of scrollEvents) window.addEventListener(event, cancel, options);
         for (const event of ['visibilitychange', 'fullscreenchange'])
           document.addEventListener(event, cancel, options);
         visualViewport?.addEventListener('resize', cancel, options);
-        visualViewport?.addEventListener('scroll', cancel, options);
+        if (!message.routeChange) visualViewport?.addEventListener('scroll', cancel, options);
         if (respectReducedMotion)
           matchMedia('(prefers-reduced-motion: reduce)').addEventListener(
             'change',
@@ -172,7 +174,7 @@ export default defineContentScript({
           owner.expiresAt !== message.expiresAt ||
           owner.expiresAt <= Date.now() ||
           !pageEligible(owner.target, message.respectReducedMotion ?? owner.respectReducedMotion) ||
-          !viewportUnchanged(owner.expected) ||
+          (!message.routeChange && !viewportUnchanged(owner.expected)) ||
           (message.stage === 'arrival' &&
             ((!message.routeChange && arrivalPlayed) || message.pixels)) ||
           !controller.render

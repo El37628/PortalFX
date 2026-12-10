@@ -40,12 +40,22 @@ export async function playOverlay(
     cancelled = true;
     playback?.cancel();
   };
+  const fallbackDurationMs =
+    request.stage === 'arrival' ? 200 : request.stage === 'outgoing' ? 220 : 550;
+  const targetDurationMs = request.durationMs ?? fallbackDurationMs;
   const watchdog = window.setTimeout(
     () => playback?.fail(),
-    request.stage === 'arrival' ? 500 : request.stage === 'outgoing' ? 600 : 950,
+    Math.max(
+      request.stage === 'arrival' ? 500 : request.stage === 'outgoing' ? 600 : 950,
+      targetDurationMs + 450,
+    ),
   );
   signal.addEventListener('abort', cancel, { once: true });
-  for (const name of ['pagehide', 'resize', 'scroll', 'blur'])
+  const overlayCancelEvents =
+    request.stage === 'arrival'
+      ? (['pagehide', 'resize', 'blur'] as const)
+      : (['pagehide', 'resize', 'scroll', 'blur'] as const);
+  for (const name of overlayCancelEvents)
     window.addEventListener(name, cancel, { signal: listeners.signal, capture: true });
   visualViewport?.addEventListener('resize', cancel, { signal: listeners.signal });
   document.addEventListener('visibilitychange', cancel, { signal: listeners.signal });
@@ -79,7 +89,7 @@ export async function playOverlay(
       cancelled ||
       expired() ||
       !pageEligible(undefined, respectReducedMotion) ||
-      (request.viewport && !viewportUnchanged(request.viewport))
+      (request.stage !== 'arrival' && request.viewport && !viewportUnchanged(request.viewport))
     ) {
       result.outcome = 'cancelled';
       return result;
@@ -108,11 +118,9 @@ export async function playOverlay(
       onContextLost: () => playback?.fail(),
     });
     const effectDurationMs =
-      request.stage === 'arrival'
-        ? 200
-        : request.stage === 'outgoing'
-          ? 220
-          : Math.max(120, Math.min(600, request.durationMs ?? 260));
+      request.durationMs !== undefined
+        ? Math.max(200, Math.min(1000, request.durationMs))
+        : fallbackDurationMs;
     playback = new Playback({
       request: {
         id: effectId,
@@ -149,7 +157,7 @@ export async function playOverlay(
       cancelled ||
       expired() ||
       !pageEligible(undefined, respectReducedMotion) ||
-      (request.viewport && !viewportUnchanged(request.viewport))
+      (request.stage !== 'arrival' && request.viewport && !viewportUnchanged(request.viewport))
     )
       playback.cancel();
     else {

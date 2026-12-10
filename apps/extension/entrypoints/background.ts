@@ -35,16 +35,14 @@ export default defineBackground(() => {
   const handledOutgoings = new Map<number, { route?: string; at: number }>();
   const tabRoutes = new Map<number, string>();
   const pendingReloadRoutes = new Map<number, string>();
+  const activeRouteTransitions = new Map<number, { route: string; at: number }>();
   const routeKey = (rawUrl?: string): string | undefined => {
     const parsed = rawUrl ? allowedUrl(rawUrl) : undefined;
     return parsed ? `${parsed.origin}${parsed.pathname}` : undefined;
   };
   const allSitesLeftClickActive = async (): Promise<boolean> => {
-    const stored = await chrome.storage.local.get(['leftClickSnapshots', 'leftClickAllSites']);
-    const enabled =
-      stored['leftClickAllSites'] !== undefined
-        ? stored['leftClickAllSites'] === true
-        : stored['leftClickSnapshots'] === true;
+    const stored = await chrome.storage.local.get(['leftClickAllSites']);
+    const enabled = stored['leftClickAllSites'] !== false;
     return enabled && (await chrome.permissions.contains({ origins: ['<all_urls>'] }));
   };
   let preferenceWrites: Promise<unknown> = Promise.resolve();
@@ -192,7 +190,12 @@ export default defineBackground(() => {
     return (
       checked.success &&
       checked.data.href === source.href &&
-      sameViewport(source.viewport, checked.data.viewport) &&
+      (source.routeChange
+        ? source.viewport.width === checked.data.viewport.width &&
+          source.viewport.height === checked.data.viewport.height &&
+          source.viewport.dpr === checked.data.viewport.dpr &&
+          source.viewport.scale === checked.data.viewport.scale
+        : sameViewport(source.viewport, checked.data.viewport)) &&
       source.epoch === epochFor(source.tabId)
     );
   };
@@ -256,6 +259,7 @@ export default defineBackground(() => {
           expiresAt,
           viewport: source.viewport,
           respectReducedMotion: preferences.respectReducedMotion,
+          ...(source.routeChange ? { routeChange: true } : {}),
           ...(target ? { target } : {}),
         }),
       ).success;
@@ -297,6 +301,14 @@ export default defineBackground(() => {
           effectId = preferences.defaultEffect;
         const params = preferences.effectParameters[effectId];
         const stage = outgoing ? 'outgoing' : source.routeChange ? 'arrival' : 'in-place';
+        const durationMs =
+          stage === 'outgoing'
+            ? source.leftClick
+              ? Math.max(510, Math.min(540, preferences.durationMs))
+              : Math.max(350, Math.min(450, preferences.durationMs))
+            : stage === 'arrival' && !source.routeChange
+              ? 200
+              : Math.max(520, Math.min(800, preferences.durationMs));
         const operation = send(source, {
           v: 1,
           type: 'play',
@@ -307,9 +319,7 @@ export default defineBackground(() => {
           ...(source.routeChange ? { routeChange: true } : {}),
           effectId,
           quality: preferences.quality === 'auto' ? 'low' : preferences.quality,
-          ...(stage === 'in-place'
-            ? { durationMs: Math.min(600, Math.round(preferences.durationMs * 0.75)) }
-            : {}),
+          durationMs,
           respectReducedMotion: preferences.respectReducedMotion,
           ...(params ? { params } : {}),
           viewport: source.viewport,
@@ -413,18 +423,26 @@ export default defineBackground(() => {
   };
   const triggerRouteEffect = async (tab: chrome.tabs.Tab, expectedEpoch: number) => {
     if (tab.id === undefined || tab.incognito || !tab.active || !allowedUrl(tab.url)) return;
-    await ready;
-    const preferences = await readPreferences();
-    if (
-      !preferences.enabled ||
-      !preferences.leftClickEnabled ||
-      isExcluded(tab.url!, preferences) ||
-      arrivalRuns.has(tab.id) ||
-      !(await allSitesLeftClickActive()) ||
-      epochFor(tab.id) !== expectedEpoch
-    )
-      return;
-    await invoke(tab, undefined, expectedEpoch, true);
+    const targetRoute = routeKey(tab.url);
+    if (!targetRoute) return;
+    activeRouteTransitions.set(tab.id, { route: targetRoute, at: Date.now() });
+    try {
+      await ready;
+      const preferences = await readPreferences();
+      if (
+        !preferences.enabled ||
+        !preferences.leftClickEnabled ||
+        isExcluded(tab.url!, preferences) ||
+        arrivalRuns.has(tab.id) ||
+        !(await allSitesLeftClickActive()) ||
+        epochFor(tab.id) !== expectedEpoch
+      )
+        return;
+      await invoke(tab, undefined, expectedEpoch, true);
+    } finally {
+      if (activeRouteTransitions.get(tab.id)?.route === targetRoute)
+        activeRouteTransitions.delete(tab.id);
+    }
   };
   const ensureMenu = async () => {
     const config = {
@@ -722,6 +740,7 @@ export default defineBackground(() => {
     epochs.delete(tabId);
     tabRoutes.delete(tabId);
     pendingReloadRoutes.delete(tabId);
+    activeRouteTransitions.delete(tabId);
     handledOutgoings.delete(tabId);
     void chrome.storage.session.remove([
       `commit:${tabId}`,
@@ -733,9 +752,11 @@ export default defineBackground(() => {
     if (tab.incognito) {
       tabRoutes.delete(tabId);
       pendingReloadRoutes.delete(tabId);
+      activeRouteTransitions.delete(tabId);
       handledOutgoings.delete(tabId);
       return;
     }
+    const interruptedRoute = activeRouteTransitions.get(tabId);
     if (change.status === 'loading' || change.url || change.discarded) invalidateTab(tabId);
     const handled = handledOutgoings.get(tabId);
     const freshHandled = handled !== undefined && Date.now() - handled.at < 2500;
@@ -759,6 +780,14 @@ export default defineBackground(() => {
           pendingReloadRoutes.delete(tabId);
           void triggerRouteEffect(tab, epochFor(tabId));
         }
+      } else if (
+        change.status === 'loading' &&
+        nextRoute &&
+        interruptedRoute &&
+        interruptedRoute.route === nextRoute &&
+        Date.now() - interruptedRoute.at < 250
+      ) {
+        pendingReloadRoutes.set(tabId, nextRoute);
       }
     }
     if (change.status === 'complete') {
@@ -781,6 +810,7 @@ export default defineBackground(() => {
     epochs.delete(removed);
     tabRoutes.delete(removed);
     pendingReloadRoutes.delete(removed);
+    activeRouteTransitions.delete(removed);
     handledOutgoings.delete(removed);
     invalidateTab(added);
     void chrome.storage.session.remove([
@@ -793,7 +823,22 @@ export default defineBackground(() => {
     invalidate();
     void queueReconcile().catch(() => undefined);
   });
-  chrome.permissions.onAdded.addListener(() => {
+  chrome.permissions.onAdded.addListener((permissions) => {
+    if (permissions.origins?.includes('<all_urls>')) {
+      void (async () => {
+        await ready;
+        const stored = await chrome.storage.local.get(['leftClickSnapshots', 'leftClickAllSites']);
+        const next: Record<string, boolean> = {};
+        if (stored['leftClickSnapshots'] !== false) next['leftClickSnapshots'] = true;
+        if (stored['leftClickAllSites'] !== false) next['leftClickAllSites'] = true;
+        if (Object.keys(next).length) await chrome.storage.local.set(next);
+        await updatePreferences((current) =>
+          current.leftClickEnabled ? current : { ...current, leftClickEnabled: true },
+        );
+        await queueReconcile();
+      })().catch(() => undefined);
+      return;
+    }
     void queueReconcile().catch(() => undefined);
   });
   chrome.storage.onChanged.addListener((changes, area) => {
@@ -840,7 +885,7 @@ export default defineBackground(() => {
             allSites: await allSitesLeftClickActive(),
           };
         const age = Date.now() - message.createdAt;
-        if (!enabled || age < 0 || age > 700 || !allowedUrl(message.target)) return { ok: false };
+        if (!enabled || age < 0 || age > 780 || !allowedUrl(message.target)) return { ok: false };
         const result = await coordinator.run({
           tabId: tab.id,
           windowId: tab.windowId,

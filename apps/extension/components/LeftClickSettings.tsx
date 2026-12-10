@@ -32,15 +32,12 @@ export function LeftClickSettings({
       void chrome.storage.local
         .get(['leftClickSnapshots', 'leftClickAllSites'])
         .then((stored) => {
-          const snap = stored['leftClickSnapshots'] === true;
-          setSnapshotPreference(snap);
-          setAllSitesPreference(
-            stored['leftClickAllSites'] !== undefined ? stored['leftClickAllSites'] === true : snap,
-          );
+          setSnapshotPreference(stored['leftClickSnapshots'] === true);
+          setAllSitesPreference(stored['leftClickAllSites'] !== false);
         })
         .catch(() => {
           setSnapshotPreference(false);
-          setAllSitesPreference(false);
+          setAllSitesPreference(true);
         });
     };
     syncSnapshotState();
@@ -80,6 +77,7 @@ export function LeftClickSettings({
         if (granted) {
           await chrome.storage.local.set({ leftClickAllSites: true });
           setAllSitesPreference(true);
+          if (!preferences.leftClickEnabled) await onUpdate({ leftClickEnabled: true });
           await sendUiMessage({ v: 1, type: 'reconcile' });
         }
         setNotice(
@@ -121,6 +119,7 @@ export function LeftClickSettings({
           });
           setSnapshotPreference(true);
           setAllSitesPreference(true);
+          if (!preferences.leftClickEnabled) await onUpdate({ leftClickEnabled: true });
           await sendUiMessage({ v: 1, type: 'reconcile' });
         }
         setNotice(
@@ -180,7 +179,6 @@ export function LeftClickSettings({
       setBusy(false);
     }
   };
-  const approved = origin && preferences.leftClickOrigins.includes(origin);
   return (
     <section
       className="space-y-3 rounded-lg border border-border/70 bg-card/40 p-3"
@@ -198,9 +196,9 @@ export function LeftClickSettings({
         />
       </label>
       <p className="text-[11px] leading-relaxed text-muted-foreground">
-        {snapshotAllowed
-          ? 'On approved sites, captures a visible snapshot of ordinary same-tab links before opening them. Escape cancels.'
-          : 'On approved sites, animate ordinary same-tab links before opening them. Uses procedural mode unless left-click snapshots are allowed. Escape cancels.'}
+        {allSitesAllowed
+          ? 'Active automatically on every visited site (use Skip this site to disable a specific page). Escape cancels.'
+          : 'Enable once to animate links and URL route changes automatically across every visited site. Escape cancels.'}
       </p>
       <label className="flex items-center justify-between gap-3 text-xs font-medium">
         <span>All websites &amp; URL path changes</span>
@@ -235,18 +233,7 @@ export function LeftClickSettings({
           Revoke all-sites permission
         </Button>
       )}
-      {origin ? (
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          className="w-full"
-          disabled={pending || busy}
-          onClick={() => void updateOrigin(origin, !approved)}
-        >
-          {approved ? 'Remove left-click site' : 'Allow left-click on this site'}
-        </Button>
-      ) : (
+      {!origin && (
         <form
           className="flex flex-wrap gap-2"
           onSubmit={(event) => {
