@@ -18,6 +18,7 @@ export default defineContentScript({
     world[key] = true;
     let enabled = false,
       respectReducedMotion = true,
+      allSites = false,
       refreshId = 0;
     let pending:
       | {
@@ -42,7 +43,7 @@ export default defineContentScript({
         document.hasFocus() &&
         document.visibilityState === 'visible' &&
         pending.anchor.href === pending.target &&
-        eligibleAnchor(pending.anchor, respectReducedMotion),
+        eligibleAnchor(pending.anchor, respectReducedMotion, allSites),
       );
     const navigate = () => {
       if (!valid() || !pending) {
@@ -75,8 +76,10 @@ export default defineContentScript({
           return;
         enabled = config.enabled === true;
         respectReducedMotion = config.respectReducedMotion !== false;
+        allSites = 'allSites' in config && config.allSites === true;
       } catch {
         enabled = false;
+        allSites = false;
       }
     };
     const listener: Parameters<typeof chrome.runtime.onMessage.addListener>[0] = (
@@ -121,7 +124,7 @@ export default defineContentScript({
         return;
       }
       if (!enabled || !document.hasFocus()) return;
-      const anchor = clickedAnchor(event, respectReducedMotion);
+      const anchor = clickedAnchor(event, respectReducedMotion, allSites);
       if (!anchor) return;
       const id = clickRequestId(),
         createdAt = Date.now();

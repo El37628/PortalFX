@@ -59,6 +59,7 @@ export const contentMessageSchema = z.discriminatedUnion('type', [
     prepareExpiresAt: z.number().int().positive().max(8_640_000_000_000_000),
     expiresAt: z.number().int().positive().max(8_640_000_000_000_000),
     stage: z.enum(['in-place', 'outgoing', 'arrival']),
+    routeChange: z.boolean().optional(),
     effectId: effectIdSchema.optional(),
     quality: z.enum(['low', 'medium', 'high']).optional(),
     durationMs: z.number().int().min(100).max(3000).optional(),

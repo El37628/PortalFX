@@ -173,7 +173,8 @@ export default defineContentScript({
           owner.expiresAt <= Date.now() ||
           !pageEligible(owner.target, message.respectReducedMotion ?? owner.respectReducedMotion) ||
           !viewportUnchanged(owner.expected) ||
-          (message.stage === 'arrival' && (arrivalPlayed || message.pixels)) ||
+          (message.stage === 'arrival' &&
+            ((!message.routeChange && arrivalPlayed) || message.pixels)) ||
           !controller.render
         ) {
           delete message.pixels;
@@ -182,7 +183,7 @@ export default defineContentScript({
         }
         owner.played = true;
         owner.renderAbort = new AbortController();
-        if (message.stage === 'arrival') arrivalPlayed = true;
+        if (message.stage === 'arrival' && !message.routeChange) arrivalPlayed = true;
         void controller
           .render(message, owner.renderAbort.signal)
           .then((result) => {
@@ -202,11 +203,12 @@ export default defineContentScript({
       suspended = true;
       stop(true);
     });
-    ctx.addEventListener(window, 'pageshow', (event) => {
-      if (event.persisted) {
-        stop(false);
-        suspended = false;
-      }
+    ctx.addEventListener(window, 'pageshow', () => {
+      stop(false);
+      suspended = false;
+    });
+    ctx.addEventListener(document, 'visibilitychange', () => {
+      if (document.visibilityState === 'visible') suspended = false;
     });
     ctx.onInvalidated(() => {
       suspended = true;

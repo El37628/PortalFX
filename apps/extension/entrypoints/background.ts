@@ -32,7 +32,7 @@ export default defineBackground(() => {
   };
   let lastResult: unknown = { outcome: 'idle' };
   const arrivalRuns = new Map<number, { documentId: string; sessionId: string }>();
-  const handledOutgoings = new Map<number, number>();
+  const handledOutgoings = new Map<number, { route?: string; at: number }>();
   const tabRoutes = new Map<number, string>();
   const pendingReloadRoutes = new Map<number, string>();
   const routeKey = (rawUrl?: string): string | undefined => {
@@ -296,18 +296,20 @@ export default defineBackground(() => {
         const preferences = await readPreferences(),
           effectId = preferences.defaultEffect;
         const params = preferences.effectParameters[effectId];
+        const stage = outgoing ? 'outgoing' : source.routeChange ? 'arrival' : 'in-place';
         const operation = send(source, {
           v: 1,
           type: 'play',
           sessionId,
           expiresAt,
           prepareExpiresAt,
-          stage: outgoing ? 'outgoing' : 'in-place',
+          stage,
+          ...(source.routeChange ? { routeChange: true } : {}),
           effectId,
           quality: preferences.quality === 'auto' ? 'low' : preferences.quality,
-          ...(outgoing
-            ? {}
-            : { durationMs: Math.min(600, Math.round(preferences.durationMs * 0.75)) }),
+          ...(stage === 'in-place'
+            ? { durationMs: Math.min(600, Math.round(preferences.durationMs * 0.75)) }
+            : {}),
           respectReducedMotion: preferences.respectReducedMotion,
           ...(params ? { params } : {}),
           viewport: source.viewport,
@@ -348,8 +350,10 @@ export default defineBackground(() => {
     },
     async navigate(source, target) {
       if (!allowedUrl(target)) throw new Error('Invalid target');
+      const targetRoute = routeKey(target);
+      const record = { ...(targetRoute ? { route: targetRoute } : {}), at: Date.now() };
       if (source.leftClick) {
-        handledOutgoings.set(source.tabId, Date.now());
+        handledOutgoings.set(source.tabId, record);
         if (
           !ackSchema.safeParse(
             await send(source, {
@@ -366,7 +370,7 @@ export default defineBackground(() => {
         return;
       }
       // Resolving this API means requested, never proof that a destination loaded.
-      handledOutgoings.set(source.tabId, Date.now());
+      handledOutgoings.set(source.tabId, record);
       await chrome.tabs.update(source.tabId, { url: target });
     },
   });
@@ -420,9 +424,6 @@ export default defineBackground(() => {
       epochFor(tab.id) !== expectedEpoch
     )
       return;
-    // Allow SPA partial DOM mutations one frame to flush before optional capture.
-    await new Promise((resolve) => setTimeout(resolve, 25));
-    if (epochFor(tab.id) !== expectedEpoch) return;
     await invoke(tab, undefined, expectedEpoch, true);
   };
   const ensureMenu = async () => {
@@ -736,14 +737,20 @@ export default defineBackground(() => {
       return;
     }
     if (change.status === 'loading' || change.url || change.discarded) invalidateTab(tabId);
-    const recentOutgoingAt = handledOutgoings.get(tabId);
-    const recentlyHandled = recentOutgoingAt !== undefined && Date.now() - recentOutgoingAt < 2500;
+    const handled = handledOutgoings.get(tabId);
+    const freshHandled = handled !== undefined && Date.now() - handled.at < 2500;
+    const isHandledRoute = (route?: string) =>
+      freshHandled &&
+      (handled.route === undefined ||
+        route === handled.route ||
+        change.status === 'loading' ||
+        tab.status === 'loading');
     if (change.url || change.status === 'loading') {
       const prevRoute = tabRoutes.get(tabId);
       const nextRoute = routeKey(change.url ?? tab.url);
       if (nextRoute) tabRoutes.set(tabId, nextRoute);
       else tabRoutes.delete(tabId);
-      if (recentlyHandled) {
+      if (isHandledRoute(nextRoute)) {
         pendingReloadRoutes.delete(tabId);
       } else if (prevRoute && nextRoute && prevRoute !== nextRoute) {
         if (change.status === 'loading' || tab.status === 'loading')
@@ -755,13 +762,18 @@ export default defineBackground(() => {
       }
     }
     if (change.status === 'complete') {
+      const prevRoute = tabRoutes.get(tabId);
       const pendingRoute = pendingReloadRoutes.get(tabId);
       pendingReloadRoutes.delete(tabId);
       const finalRoute = routeKey(tab.url);
       if (finalRoute) tabRoutes.set(tabId, finalRoute);
-      if (!recentlyHandled && pendingRoute && finalRoute === pendingRoute)
+      if (
+        !isHandledRoute(finalRoute) &&
+        finalRoute &&
+        ((pendingRoute && finalRoute === pendingRoute) || (prevRoute && prevRoute !== finalRoute))
+      )
         void triggerRouteEffect(tab, epochFor(tabId));
-      if (recentlyHandled) handledOutgoings.delete(tabId);
+      if (freshHandled) handledOutgoings.delete(tabId);
     }
   });
   chrome.tabs.onReplaced.addListener((added, removed) => {
@@ -822,7 +834,11 @@ export default defineBackground(() => {
         const preferences = await readPreferences();
         const enabled = await leftClickAllowed(href, preferences);
         if (message.type === 'left-click-config')
-          return { enabled, respectReducedMotion: preferences.respectReducedMotion };
+          return {
+            enabled,
+            respectReducedMotion: preferences.respectReducedMotion,
+            allSites: await allSitesLeftClickActive(),
+          };
         const age = Date.now() - message.createdAt;
         if (!enabled || age < 0 || age > 700 || !allowedUrl(message.target)) return { ok: false };
         const result = await coordinator.run({

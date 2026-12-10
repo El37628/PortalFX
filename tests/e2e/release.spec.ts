@@ -27,8 +27,8 @@ test('release ZIP installs in a fresh Chrome profile with offline privacy, icons
   const harness = await launchExtension({ buildPath: temporary });
   try {
     expect(await harness.worker.evaluate(() => chrome.runtime.getManifest())).toMatchObject({
-      version: '0.1.1',
-      version_name: '0.1.1-beta.1',
+      version: '0.1.2',
+      version_name: '0.1.2-beta.1',
       icons: { '128': 'icons/128.png' },
     });
     expect(
@@ -96,7 +96,7 @@ test('actual 0.0.1 package upgrades in place to the candidate and preserves disa
     const updated = await replacement;
     await expect
       .poll(() => updated.evaluate(() => chrome.runtime.getManifest().version))
-      .toBe('0.1.1');
+      .toBe('0.1.2');
     expect(await updated.evaluate(() => chrome.runtime.id)).toBe(id);
     await expect(page.locator('#enabled')).toBeEnabled();
     await expect(page.locator('#enabled')).not.toBeChecked();

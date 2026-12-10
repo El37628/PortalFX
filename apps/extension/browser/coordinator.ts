@@ -147,7 +147,7 @@ export class Coordinator {
       session.move('capturing');
       const captureStart = this.now();
       const captureBudget = Math.max(0, 250 - (this.now() - started));
-      if (captureBudget > 0) {
+      if (captureBudget > 0 && !invocation.routeChange) {
         try {
           pixels = await deadline(this.ports.capture(source, session.id), captureBudget);
         } catch {

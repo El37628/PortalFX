@@ -104,6 +104,16 @@ describe('explicit browser sessions (mocked ports, not Chrome feasibility)', () 
     await coordinator.run(inPlace);
     expect(ports.navigate).not.toHaveBeenCalled();
   });
+  it('route-change arrival transitions skip screenshot capture and never navigate', async () => {
+    const { ports, coordinator } = setup();
+    const route = { ...invocation, routeChange: true };
+    delete route.target;
+    const result = await coordinator.run(route);
+    expect(result.capture).toBe('procedural');
+    expect(ports.capture).not.toHaveBeenCalled();
+    expect(ports.play.mock.calls[0]?.[2]).toBeUndefined();
+    expect(ports.navigate).not.toHaveBeenCalled();
+  });
   it.each(['switch', 'navigation', 'permission-revocation', 'resize'])(
     'discards capture on %s identity invalidation',
     async () => {

@@ -16,13 +16,27 @@ export function clickRequestId(): string {
 
 // This deliberately supports a narrow subset of anchor semantics. Site-handled
 // events win: listen during bubbling and never stop propagation or replay click.
-export function eligibleAnchor(anchor: HTMLAnchorElement, respectReducedMotion: boolean): boolean {
+export function eligibleAnchor(
+  anchor: HTMLAnchorElement,
+  respectReducedMotion: boolean,
+  allSites = false,
+): boolean {
   const target = allowedUrl(anchor.href);
   const source = allowedUrl(location.href);
   const effectiveTarget =
     anchor.getAttribute('target') ??
     document.querySelector('base[target]')?.getAttribute('target') ??
     '';
+  const strictDenied = allSites
+    ? anchor.matches('[download], [ping], [attributionsrc]') ||
+      Boolean(anchor.closest('[contenteditable], [data-portalfx-skip]'))
+    : anchor.matches('[download], [ping], [attributionsrc], [referrerpolicy], [onclick]') ||
+      anchor.relList.contains('noreferrer') ||
+      Boolean(
+        anchor.closest(
+          '[contenteditable], [onclick], [role="button"], [role="tab"], [data-portalfx-skip]',
+        ),
+      );
   return Boolean(
     source &&
     target &&
@@ -30,11 +44,7 @@ export function eligibleAnchor(anchor: HTMLAnchorElement, respectReducedMotion: 
     anchor.isConnected &&
     anchor.getRootNode() === document &&
     (!effectiveTarget || effectiveTarget.toLowerCase() === '_self') &&
-    !anchor.matches('[download], [ping], [attributionsrc], [referrerpolicy], [onclick]') &&
-    !anchor.relList.contains('noreferrer') &&
-    !anchor.closest(
-      '[contenteditable], [onclick], [role="button"], [role="tab"], [data-portalfx-skip]',
-    ) &&
+    !strictDenied &&
     pageEligible(undefined, respectReducedMotion),
   );
 }
@@ -42,6 +52,7 @@ export function eligibleAnchor(anchor: HTMLAnchorElement, respectReducedMotion: 
 export function clickedAnchor(
   event: MouseEvent,
   respectReducedMotion: boolean,
+  allSites = false,
 ): HTMLAnchorElement | undefined {
   if (
     !event.isTrusted ||
@@ -63,7 +74,10 @@ export function clickedAnchor(
   )
     return;
   const anchor = first.closest('a[href]');
-  if (!(anchor instanceof HTMLAnchorElement) || !eligibleAnchor(anchor, respectReducedMotion))
+  if (
+    !(anchor instanceof HTMLAnchorElement) ||
+    !eligibleAnchor(anchor, respectReducedMotion, allSites)
+  )
     return;
   return anchor;
 }

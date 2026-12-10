@@ -567,29 +567,57 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     await page.waitForTimeout(300);
     expect((await observations(h.worker)).plays).toEqual([]);
 
-    // Pathname change with partial DOM update should capture a snapshot and animate.
+    // Pathname change with partial DOM update should open an arrival reveal immediately without freezing new content.
     await page.locator('#spa-path-btn').click();
     await expect(page).toHaveURL('http://localhost:4174/partial-dom-route?tab=overview');
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
     await expect(page.locator('#partial-dom')).toHaveCount(1);
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
     const spaObs = await observations(h.worker);
-    expect(spaObs.captures).toBe(1);
-    expect(spaObs.plays).toEqual([{ stage: 'in-place', pixels: true }]);
+    expect(spaObs.captures).toBe(0);
+    expect(spaObs.plays).toEqual([{ stage: 'arrival', pixels: false }]);
     const spaDiag = await h.diagnostics();
     expect(spaDiag.outcome).toBe('completed');
-    expect(spaDiag.capture).toBe('snapshot');
+    expect(spaDiag.capture).toBe('procedural');
 
-    // Full-page ordinary link on the unlisted origin should also work.
-    await page.waitForTimeout(700);
+    // In-app back button (history.back()) should also trigger cleanly.
+    await page.evaluate(() => {
+      const backBtn = document.createElement('button');
+      backBtn.id = 'in-app-back';
+      backBtn.textContent = 'Back';
+      backBtn.addEventListener('click', () => history.back());
+      document.body.append(backBtn);
+    });
+    await page.locator('#in-app-back').click();
+    await expect(page).toHaveURL('http://localhost:4174/?page=2');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
+    // Full-page link with rel="noreferrer" & analytics onclick on the unlisted origin should play outgoing snapshot before navigation.
+    await page.evaluate(() => {
+      const link = document.querySelector<HTMLAnchorElement>('#ordinary')!;
+      link.setAttribute('rel', 'noreferrer');
+      link.setAttribute('onclick', 'void 0');
+    });
+    await page.waitForTimeout(650);
     await page.locator('#ordinary').click({ noWaitAfter: true });
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
     await expect(page).toHaveURL('http://localhost:4174/destination');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
+    // Browser Back button (history / BFCache restore) should also trigger arrival transition.
+    await page.goBack();
+    await expect(page).toHaveURL('http://localhost:4174/?page=2');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
     const finalObs = await observations(h.worker);
-    expect(finalObs.captures).toBe(2);
+    expect(finalObs.captures).toBe(1);
     expect(finalObs.plays).toEqual([
-      { stage: 'in-place', pixels: true },
+      { stage: 'arrival', pixels: false },
+      { stage: 'arrival', pixels: false },
       { stage: 'outgoing', pixels: true },
+      { stage: 'arrival', pixels: false },
     ]);
   });
 });
