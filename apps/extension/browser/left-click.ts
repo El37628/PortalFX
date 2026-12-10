@@ -26,11 +26,7 @@ export function eligibleAnchor(anchor: HTMLAnchorElement, respectReducedMotion: 
   return Boolean(
     source &&
     target &&
-    !(
-      source.origin === target.origin &&
-      source.pathname === target.pathname &&
-      source.search === target.search
-    ) &&
+    !(source.origin === target.origin && source.pathname === target.pathname) &&
     anchor.isConnected &&
     anchor.getRootNode() === document &&
     (!effectiveTarget || effectiveTarget.toLowerCase() === '_self') &&

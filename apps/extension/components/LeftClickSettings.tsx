@@ -22,6 +22,7 @@ export function LeftClickSettings({
   const [busy, setBusy] = useState(false);
   const [snapshotPermission, setSnapshotPermission] = useState(false);
   const [snapshotPreference, setSnapshotPreference] = useState(false);
+  const [allSitesPreference, setAllSitesPreference] = useState(false);
   useEffect(() => {
     const syncSnapshotState = () => {
       void chrome.permissions
@@ -29,17 +30,29 @@ export function LeftClickSettings({
         .then((allowed) => setSnapshotPermission(allowed))
         .catch(() => setSnapshotPermission(false));
       void chrome.storage.local
-        .get('leftClickSnapshots')
-        .then((stored) => setSnapshotPreference(stored['leftClickSnapshots'] === true))
-        .catch(() => setSnapshotPreference(false));
+        .get(['leftClickSnapshots', 'leftClickAllSites'])
+        .then((stored) => {
+          const snap = stored['leftClickSnapshots'] === true;
+          setSnapshotPreference(snap);
+          setAllSitesPreference(
+            stored['leftClickAllSites'] !== undefined ? stored['leftClickAllSites'] === true : snap,
+          );
+        })
+        .catch(() => {
+          setSnapshotPreference(false);
+          setAllSitesPreference(false);
+        });
     };
     syncSnapshotState();
     const onStorageChange = (
       changes: Record<string, chrome.storage.StorageChange>,
       area: string,
     ) => {
-      if (area === 'local' && changes['leftClickSnapshots'])
+      if (area !== 'local') return;
+      if (changes['leftClickSnapshots'])
         setSnapshotPreference(changes['leftClickSnapshots'].newValue === true);
+      if (changes['leftClickAllSites'])
+        setAllSitesPreference(changes['leftClickAllSites'].newValue === true);
     };
     chrome.permissions.onAdded.addListener(syncSnapshotState);
     chrome.permissions.onRemoved.addListener(syncSnapshotState);
@@ -51,24 +64,64 @@ export function LeftClickSettings({
     };
   }, []);
   const snapshotAllowed = snapshotPermission && snapshotPreference;
+  const allSitesAllowed = snapshotPermission && allSitesPreference;
+  const toggleAllSites = async (enabled: boolean) => {
+    setBusy(true);
+    try {
+      if (!enabled) {
+        await chrome.storage.local.set({ leftClickAllSites: false });
+        setAllSitesPreference(false);
+        await sendUiMessage({ v: 1, type: 'reconcile' });
+        setNotice('All-websites left-click disabled. Approved site rules still apply.');
+      } else {
+        const granted =
+          snapshotPermission || (await chrome.permissions.request({ origins: ['<all_urls>'] }));
+        setSnapshotPermission(granted);
+        if (granted) {
+          await chrome.storage.local.set({ leftClickAllSites: true });
+          setAllSitesPreference(true);
+          await sendUiMessage({ v: 1, type: 'reconcile' });
+        }
+        setNotice(
+          granted
+            ? 'Left-click & URL-path transitions active on all non-excluded websites.'
+            : 'All-sites permission declined. Site-by-site rules still apply.',
+        );
+      }
+    } catch {
+      setNotice('Could not update all-websites setting. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
   const toggleSnapshots = async () => {
     setBusy(true);
     try {
       if (snapshotAllowed) {
         await chrome.storage.local.set({ leftClickSnapshots: false });
         setSnapshotPreference(false);
-        if (preferences.leftClickOrigins.length === 0 && preferences.arrivalOrigins.length === 0) {
+        if (
+          !allSitesPreference &&
+          preferences.leftClickOrigins.length === 0 &&
+          preferences.arrivalOrigins.length === 0
+        ) {
           await chrome.permissions.remove({ origins: ['<all_urls>'] });
           setSnapshotPermission(false);
         }
+        await sendUiMessage({ v: 1, type: 'reconcile' });
         setNotice('Left-click snapshots disabled. Procedural transitions remain active.');
       } else {
         const granted =
           snapshotPermission || (await chrome.permissions.request({ origins: ['<all_urls>'] }));
         setSnapshotPermission(granted);
         if (granted) {
-          await chrome.storage.local.set({ leftClickSnapshots: true });
+          await chrome.storage.local.set({
+            leftClickSnapshots: true,
+            leftClickAllSites: true,
+          });
           setSnapshotPreference(true);
+          setAllSitesPreference(true);
+          await sendUiMessage({ v: 1, type: 'reconcile' });
         }
         setNotice(
           granted
@@ -85,10 +138,12 @@ export function LeftClickSettings({
   const revokeAllUrls = async () => {
     setBusy(true);
     try {
-      await chrome.storage.local.set({ leftClickSnapshots: false });
+      await chrome.storage.local.set({ leftClickSnapshots: false, leftClickAllSites: false });
       await chrome.permissions.remove({ origins: ['<all_urls>'] });
       setSnapshotPreference(false);
+      setAllSitesPreference(false);
       setSnapshotPermission(false);
+      await sendUiMessage({ v: 1, type: 'reconcile' });
       setNotice('All-sites permission removed. Re-approve individual sites as needed.');
     } catch {
       setNotice('Could not revoke all-sites permission. Check Chrome site access.');
@@ -147,6 +202,17 @@ export function LeftClickSettings({
           ? 'On approved sites, captures a visible snapshot of ordinary same-tab links before opening them. Escape cancels.'
           : 'On approved sites, animate ordinary same-tab links before opening them. Uses procedural mode unless left-click snapshots are allowed. Escape cancels.'}
       </p>
+      <label className="flex items-center justify-between gap-3 text-xs font-medium">
+        <span>All websites &amp; URL path changes</span>
+        <input
+          type="checkbox"
+          aria-label="Enable left-click on all websites"
+          checked={allSitesAllowed}
+          disabled={pending || busy}
+          onChange={(event) => void toggleAllSites(event.target.checked)}
+          className="size-4 accent-primary"
+        />
+      </label>
       <Button
         type="button"
         size="sm"
@@ -157,7 +223,7 @@ export function LeftClickSettings({
       >
         {snapshotAllowed ? 'Disable left-click snapshots' : 'Allow left-click snapshots'}
       </Button>
-      {snapshotPermission && !snapshotPreference && (
+      {snapshotPermission && !snapshotPreference && !allSitesPreference && (
         <Button
           type="button"
           size="sm"

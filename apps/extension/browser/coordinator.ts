@@ -10,6 +10,7 @@ export interface Source {
   viewport: Viewport;
   epoch: number;
   target?: string;
+  routeChange?: boolean;
   leftClick?: { requestId: string; documentId: string; createdAt: number };
 }
 export interface Invocation {
@@ -18,6 +19,7 @@ export interface Invocation {
   href: string;
   epoch: number;
   target?: string;
+  routeChange?: boolean;
   leftClick?: { requestId: string; documentId: string; createdAt: number };
 }
 export interface CoordinatorPorts {

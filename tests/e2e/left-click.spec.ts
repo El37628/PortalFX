@@ -523,4 +523,73 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     ]);
     expect((await h.diagnostics()).capture).toBe('procedural');
   });
+
+  test('all-websites mode animates unlisted origins and partial-DOM URL path changes while ignoring query params', async () => {
+    const studio = await h.context.newPage();
+    await studio.goto(h.optionsUrl);
+    await expect(studio.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
+    await studio.getByLabel('Enable left-click effects', { exact: true }).check();
+    await nativeFocus(studio);
+    await studio.getByRole('button', { name: 'Allow left-click snapshots', exact: true }).click();
+    await studio.waitForTimeout(1100);
+    nativeKeys('Tab', 'Return');
+    await expect(
+      studio.getByRole('status').filter({ hasText: 'Left-click page snapshots enabled.' }),
+    ).toBeVisible();
+
+    // Visit http://localhost:4174 (not added to leftClickOrigins manually).
+    const page = await h.context.newPage();
+    await page.goto('http://localhost:4174/');
+    await nativeFocus(page);
+    await page.waitForTimeout(200);
+    await page.evaluate(() => {
+      const qLink = document.createElement('a');
+      qLink.id = 'query-only-link';
+      qLink.href = 'http://localhost:4174/?page=2';
+      qLink.textContent = 'Query filter';
+      qLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        history.pushState({}, '', '/?page=2');
+      });
+      const spaBtn = document.createElement('button');
+      spaBtn.id = 'spa-path-btn';
+      spaBtn.textContent = 'SPA route';
+      spaBtn.addEventListener('click', () => {
+        history.pushState({}, '', '/partial-dom-route?tab=overview');
+        document.body.insertAdjacentHTML('beforeend', '<p id="partial-dom">Updated node</p>');
+      });
+      document.body.append(qLink, spaBtn);
+    });
+
+    // Query-parameter-only URL change should not trigger a transition.
+    await page.locator('#query-only-link').click();
+    await expect(page).toHaveURL('http://localhost:4174/?page=2');
+    await page.waitForTimeout(300);
+    expect((await observations(h.worker)).plays).toEqual([]);
+
+    // Pathname change with partial DOM update should capture a snapshot and animate.
+    await page.locator('#spa-path-btn').click();
+    await expect(page).toHaveURL('http://localhost:4174/partial-dom-route?tab=overview');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('#partial-dom')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+    const spaObs = await observations(h.worker);
+    expect(spaObs.captures).toBe(1);
+    expect(spaObs.plays).toEqual([{ stage: 'in-place', pixels: true }]);
+    const spaDiag = await h.diagnostics();
+    expect(spaDiag.outcome).toBe('completed');
+    expect(spaDiag.capture).toBe('snapshot');
+
+    // Full-page ordinary link on the unlisted origin should also work.
+    await page.waitForTimeout(700);
+    await page.locator('#ordinary').click({ noWaitAfter: true });
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    const finalObs = await observations(h.worker);
+    expect(finalObs.captures).toBe(2);
+    expect(finalObs.plays).toEqual([
+      { stage: 'in-place', pixels: true },
+      { stage: 'outgoing', pixels: true },
+    ]);
+  });
 });

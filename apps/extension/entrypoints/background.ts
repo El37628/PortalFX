@@ -32,6 +32,21 @@ export default defineBackground(() => {
   };
   let lastResult: unknown = { outcome: 'idle' };
   const arrivalRuns = new Map<number, { documentId: string; sessionId: string }>();
+  const handledOutgoings = new Map<number, number>();
+  const tabRoutes = new Map<number, string>();
+  const pendingReloadRoutes = new Map<number, string>();
+  const routeKey = (rawUrl?: string): string | undefined => {
+    const parsed = rawUrl ? allowedUrl(rawUrl) : undefined;
+    return parsed ? `${parsed.origin}${parsed.pathname}` : undefined;
+  };
+  const allSitesLeftClickActive = async (): Promise<boolean> => {
+    const stored = await chrome.storage.local.get(['leftClickSnapshots', 'leftClickAllSites']);
+    const enabled =
+      stored['leftClickAllSites'] !== undefined
+        ? stored['leftClickAllSites'] === true
+        : stored['leftClickSnapshots'] === true;
+    return enabled && (await chrome.permissions.contains({ origins: ['<all_urls>'] }));
+  };
   let preferenceWrites: Promise<unknown> = Promise.resolve();
   const loadPreferences = async (): Promise<Preferences> => {
     const { preferences } = await chrome.storage.local.get('preferences');
@@ -120,15 +135,20 @@ export default defineBackground(() => {
   const leftClickAllowed = async (href: string, preferences: Preferences) => {
     const url = allowedUrl(href);
     const pattern = url && exactOriginPattern(url.origin);
-    return Boolean(
-      url &&
-      pattern &&
-      preferences.enabled &&
-      preferences.leftClickEnabled &&
+    if (
+      !url ||
+      !pattern ||
+      !preferences.enabled ||
+      !preferences.leftClickEnabled ||
+      isExcluded(href, preferences)
+    )
+      return false;
+    if (
       preferences.leftClickOrigins.includes(url.origin) &&
-      !isExcluded(href, preferences) &&
-      (await chrome.permissions.contains({ origins: [pattern] })),
-    );
+      (await chrome.permissions.contains({ origins: [pattern] }))
+    )
+      return true;
+    return allSitesLeftClickActive();
   };
   const pendingClick = async (
     source: Pick<Source, 'tabId' | 'documentId'>,
@@ -156,7 +176,11 @@ export default defineBackground(() => {
     )
       return false;
     const tab = await chrome.tabs.get(source.tabId);
-    if (tab.url !== source.href || tab.status === 'loading') return false;
+    if (
+      tab.url !== source.href ||
+      (!source.leftClick && !source.routeChange && tab.status === 'loading')
+    )
+      return false;
     const checked = probeSchema.safeParse(
       await send(source, {
         v: 1,
@@ -239,7 +263,7 @@ export default defineBackground(() => {
     valid,
     async capture(source, sessionId) {
       if (!(await readPreferences()).captureEnabled) return;
-      if (source.leftClick) {
+      if (source.leftClick || source.routeChange) {
         const { leftClickSnapshots } = await chrome.storage.local.get('leftClickSnapshots');
         if (
           leftClickSnapshots !== true ||
@@ -325,6 +349,7 @@ export default defineBackground(() => {
     async navigate(source, target) {
       if (!allowedUrl(target)) throw new Error('Invalid target');
       if (source.leftClick) {
+        handledOutgoings.set(source.tabId, Date.now());
         if (
           !ackSchema.safeParse(
             await send(source, {
@@ -334,11 +359,14 @@ export default defineBackground(() => {
               target,
             }),
           ).success
-        )
+        ) {
+          handledOutgoings.delete(source.tabId);
           throw new Error('Stale click');
+        }
         return;
       }
       // Resolving this API means requested, never proof that a destination loaded.
+      handledOutgoings.set(source.tabId, Date.now());
       await chrome.tabs.update(source.tabId, { url: target });
     },
   });
@@ -358,6 +386,7 @@ export default defineBackground(() => {
     tab: chrome.tabs.Tab,
     target?: string,
     expectedEpoch = tab.id === undefined ? -1 : epochFor(tab.id),
+    routeChange = false,
   ) => {
     if (
       tab.id === undefined ||
@@ -373,9 +402,28 @@ export default defineBackground(() => {
       windowId: tab.windowId,
       href: tab.url!,
       epoch: expectedEpoch,
+      ...(routeChange ? { routeChange: true } : {}),
       ...(target ? { target } : {}),
     };
     lastResult = await coordinator.run(invocation);
+  };
+  const triggerRouteEffect = async (tab: chrome.tabs.Tab, expectedEpoch: number) => {
+    if (tab.id === undefined || tab.incognito || !tab.active || !allowedUrl(tab.url)) return;
+    await ready;
+    const preferences = await readPreferences();
+    if (
+      !preferences.enabled ||
+      !preferences.leftClickEnabled ||
+      isExcluded(tab.url!, preferences) ||
+      arrivalRuns.has(tab.id) ||
+      !(await allSitesLeftClickActive()) ||
+      epochFor(tab.id) !== expectedEpoch
+    )
+      return;
+    // Allow SPA partial DOM mutations one frame to flush before optional capture.
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    if (epochFor(tab.id) !== expectedEpoch) return;
+    await invoke(tab, undefined, expectedEpoch, true);
   };
   const ensureMenu = async () => {
     const config = {
@@ -399,22 +447,38 @@ export default defineBackground(() => {
   const reconcile = async () => {
     await ready;
     const preferences = await readPreferences();
+    const allSitesLeftClick =
+      preferences.enabled && preferences.leftClickEnabled && (await allSitesLeftClickActive());
+    const excludedPatterns = [
+      ...new Set(
+        preferences.siteRules
+          .filter((rule) => rule.excluded)
+          .map((rule) => exactOriginPattern(rule.origin))
+          .filter((value): value is string => Boolean(value)),
+      ),
+    ].sort();
     for (const feature of ['arrival', 'left-click'] as const) {
+      const isGlobalLeftClick = feature === 'left-click' && allSitesLeftClick;
       const origins =
         feature === 'arrival' ? preferences.arrivalOrigins : preferences.leftClickOrigins;
       const permitted: string[] = [];
-      for (const origin of origins) {
-        const pattern = exactOriginPattern(origin);
-        if (
-          preferences.enabled &&
-          (feature === 'arrival' || preferences.leftClickEnabled) &&
-          !isExcluded(origin, preferences) &&
-          pattern &&
-          (await chrome.permissions.contains({ origins: [pattern] }))
-        )
-          permitted.push(pattern);
+      if (isGlobalLeftClick) {
+        permitted.push('http://*/*', 'https://*/*');
+      } else {
+        for (const origin of origins) {
+          const pattern = exactOriginPattern(origin);
+          if (
+            preferences.enabled &&
+            (feature === 'arrival' || preferences.leftClickEnabled) &&
+            !isExcluded(origin, preferences) &&
+            pattern &&
+            (await chrome.permissions.contains({ origins: [pattern] }))
+          )
+            permitted.push(pattern);
+        }
       }
       const patterns = [...new Set(permitted)].sort();
+      const excludes = isGlobalLeftClick ? excludedPatterns : [];
       const old = (await chrome.scripting.getRegisteredContentScripts()).filter((script) =>
         script.id.startsWith(`portalfx-${feature}-`),
       );
@@ -422,7 +486,8 @@ export default defineBackground(() => {
       if (!(
         old.length === 1 &&
         old[0]!.id === id &&
-        JSON.stringify([...(old[0]!.matches ?? [])].sort()) === JSON.stringify(patterns)
+        JSON.stringify([...(old[0]!.matches ?? [])].sort()) === JSON.stringify(patterns) &&
+        JSON.stringify([...(old[0]!.excludeMatches ?? [])].sort()) === JSON.stringify(excludes)
       )) {
         if (old.length)
           await chrome.scripting.unregisterContentScripts({ ids: old.map((script) => script.id) });
@@ -432,6 +497,7 @@ export default defineBackground(() => {
               id,
               js: [`content-scripts/${feature}.js`],
               matches: patterns,
+              ...(excludes.length ? { excludeMatches: excludes } : {}),
               allFrames: false,
               runAt: 'document_start',
               persistAcrossSessions: true,
@@ -444,6 +510,10 @@ export default defineBackground(() => {
     // inject only on approved source origins so the switch works without reload.
     for (const tab of await chrome.tabs.query({})) {
       if (tab.id === undefined) continue;
+      if (!tab.incognito) {
+        const rk = routeKey(tab.url);
+        if (rk && !tabRoutes.has(tab.id)) tabRoutes.set(tab.id, rk);
+      }
       try {
         await chrome.tabs.sendMessage(tab.id, { v: 1, type: 'left-click-refresh' }, { frameId: 0 });
       } catch {
@@ -634,23 +704,72 @@ export default defineBackground(() => {
   };
   chrome.runtime.onInstalled.addListener(start);
   chrome.runtime.onStartup.addListener(start);
-  chrome.tabs.onActivated.addListener(invalidate);
+  chrome.tabs.onActivated.addListener((info) => {
+    invalidate();
+    if (!tabRoutes.has(info.tabId))
+      void chrome.tabs
+        .get(info.tabId)
+        .then((tab) => {
+          const rk = !tab.incognito ? routeKey(tab.url) : undefined;
+          if (rk) tabRoutes.set(info.tabId, rk);
+        })
+        .catch(() => undefined);
+  });
   chrome.windows.onFocusChanged.addListener(invalidate);
   chrome.tabs.onRemoved.addListener((tabId) => {
     invalidateTab(tabId);
     epochs.delete(tabId);
+    tabRoutes.delete(tabId);
+    pendingReloadRoutes.delete(tabId);
+    handledOutgoings.delete(tabId);
     void chrome.storage.session.remove([
       `commit:${tabId}`,
       `arrival:${tabId}`,
       `arrivalTicket:${tabId}`,
     ]);
   });
-  chrome.tabs.onUpdated.addListener((tabId, change) => {
+  chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
+    if (tab.incognito) {
+      tabRoutes.delete(tabId);
+      pendingReloadRoutes.delete(tabId);
+      handledOutgoings.delete(tabId);
+      return;
+    }
     if (change.status === 'loading' || change.url || change.discarded) invalidateTab(tabId);
+    const recentOutgoingAt = handledOutgoings.get(tabId);
+    const recentlyHandled = recentOutgoingAt !== undefined && Date.now() - recentOutgoingAt < 2500;
+    if (change.url || change.status === 'loading') {
+      const prevRoute = tabRoutes.get(tabId);
+      const nextRoute = routeKey(change.url ?? tab.url);
+      if (nextRoute) tabRoutes.set(tabId, nextRoute);
+      else tabRoutes.delete(tabId);
+      if (recentlyHandled) {
+        pendingReloadRoutes.delete(tabId);
+      } else if (prevRoute && nextRoute && prevRoute !== nextRoute) {
+        if (change.status === 'loading' || tab.status === 'loading')
+          pendingReloadRoutes.set(tabId, nextRoute);
+        else if (tab.status === 'complete') {
+          pendingReloadRoutes.delete(tabId);
+          void triggerRouteEffect(tab, epochFor(tabId));
+        }
+      }
+    }
+    if (change.status === 'complete') {
+      const pendingRoute = pendingReloadRoutes.get(tabId);
+      pendingReloadRoutes.delete(tabId);
+      const finalRoute = routeKey(tab.url);
+      if (finalRoute) tabRoutes.set(tabId, finalRoute);
+      if (!recentlyHandled && pendingRoute && finalRoute === pendingRoute)
+        void triggerRouteEffect(tab, epochFor(tabId));
+      if (recentlyHandled) handledOutgoings.delete(tabId);
+    }
   });
   chrome.tabs.onReplaced.addListener((added, removed) => {
     invalidateTab(removed);
     epochs.delete(removed);
+    tabRoutes.delete(removed);
+    pendingReloadRoutes.delete(removed);
+    handledOutgoings.delete(removed);
     invalidateTab(added);
     void chrome.storage.session.remove([
       `commit:${removed}`,
@@ -666,7 +785,10 @@ export default defineBackground(() => {
     void queueReconcile().catch(() => undefined);
   });
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes['preferences']) {
+    if (
+      area === 'local' &&
+      (changes['preferences'] || changes['leftClickAllSites'] || changes['leftClickSnapshots'])
+    ) {
       invalidate();
       void queueReconcile().catch(() => undefined);
     }
@@ -680,13 +802,19 @@ export default defineBackground(() => {
       void (async () => {
         await ready;
         const tab = sender.tab,
-          href = sender.url;
+          senderUrl = sender.url,
+          href =
+            tab?.url && senderUrl && allowedUrl(tab.url)?.origin === allowedUrl(senderUrl)?.origin
+              ? tab.url
+              : senderUrl;
         if (
           !tab ||
           tab.id === undefined ||
           tab.incognito ||
           sender.frameId !== 0 ||
           !sender.documentId ||
+          !senderUrl ||
+          !allowedUrl(senderUrl) ||
           !href ||
           !allowedUrl(href)
         )
@@ -735,9 +863,7 @@ export default defineBackground(() => {
     if ((!isOptions && !isPopup) || (sender.frameId !== undefined && sender.frameId !== 0)) return;
     if (
       !isOptions &&
-      (message.type === 'arrival-rule' ||
-        message.type === 'reconcile' ||
-        (message.type === 'settings' && message.patch.siteRules))
+      (message.type === 'arrival-rule' || (message.type === 'settings' && message.patch.siteRules))
     )
       return;
     void (async () => {
