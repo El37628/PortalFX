@@ -1,0 +1,87 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1280"
+  height="360"
+  viewBox="0 0 1280 360"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">PortalFX</title>
+  <desc id="desc">
+    Bend the page. Cinematic page effects rendered locally, with the PortalFX folded-page portal
+    logo.
+  </desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2=".7">
+      <stop stop-color="#0c1521" />
+      <stop offset="1" stop-color="#102f32" />
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#70e7c8" stop-opacity=".15" />
+      <stop offset="1" stop-color="#70e7c8" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8bdbca" stroke-opacity=".045" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#background)" />
+  <rect width="1280" height="360" rx="24" fill="url(#grid)" />
+  <ellipse cx="1060" cy="180" rx="310" ry="180" fill="url(#glow)" />
+  <g fill="none" stroke="#7bcebe" stroke-opacity=".16">
+    <ellipse cx="1070" cy="176" rx="215" ry="94" transform="rotate(-28 1070 176)" />
+    <ellipse cx="1070" cy="176" rx="215" ry="94" transform="rotate(28 1070 176)" />
+  </g>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="66" y="65" fill="#8bdfca" font-size="12" font-weight="600" letter-spacing="3">
+      LOCAL CINEMA / CHROME MV3
+    </text>
+    <text x="62" y="149" fill="#f0f6f5" font-size="78" font-weight="750" letter-spacing="-4">
+      PortalFX
+    </text>
+    <text x="66" y="205" fill="#e1f2ed" font-size="32" font-weight="500" letter-spacing="-1">
+      Bend the page.
+    </text>
+    <text x="67" y="243" fill="#a7c1bd" font-size="18">
+      Explicit effects. Local rendering. Your controls.
+    </text>
+    <path d="M67 283h32" stroke="#8bdfca" stroke-width="2" />
+    <text x="112" y="287" fill="#82b2aa" font-size="11" font-weight="600" letter-spacing="1.8">
+      BLACK HOLE / DIMENSIONAL RIFT / REALITY SHATTER
+    </text>
+  </g>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    x="910"
+    y="17"
+    width="326"
+    height="326"
+    viewBox="0 0 128 128"
+  >
+    <title>PortalFX — an opening in a folded page</title>
+    <defs>
+      <linearGradient id="body" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#183b43" />
+        <stop offset="1" stop-color="#071319" />
+      </linearGradient>
+      <linearGradient id="rim" x1="38" y1="86" x2="90" y2="40" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#51dfba" />
+        <stop offset=".55" stop-color="#bdfff0" />
+        <stop offset="1" stop-color="#8aa7ff" />
+      </linearGradient>
+    </defs>
+    <rect x="16" y="16" width="96" height="96" rx="25" fill="url(#body)" />
+    <path d="M37 43h35l19 19v25H37Z" fill="#214c52" />
+    <path d="M72 43v19h19" fill="#58887f" />
+    <ellipse
+      cx="63"
+      cy="67"
+      rx="21"
+      ry="28"
+      transform="rotate(31 63 67)"
+      fill="#061116"
+      stroke="url(#rim)"
+      stroke-width="7"
+    />
+    <path d="m92 28 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#e3fff3" />
+  </svg>
+</svg>

@@ -19,6 +19,8 @@
 
 Phase 7 extension icons are original SVG artwork in `assets/extension-icon.svg`, rasterized locally into PNGs. Store screenshots and the unretimed demo in `assets/release/0.1.0-beta.1/` derive only from built Studio/localhost fixtures; `provenance.json` records the actual files and hashes. Promotional images are separately identified vector-derived artwork.
 
+The README header and icon badges in `assets/readme/` are original SVG compositions using the same PortalFX logo and palette. The effect gallery reuses the unmodified, provenance-recorded Studio screenshots; badges are local artwork, not remote CI or store-approval indicators.
+
 No downloaded artwork, audio, shader pack, franchise imagery or external font is used. The owner selected MIT for the project on 10 December 2026; see the root `LICENSE`. Third-party runtime notices remain bundled separately. Final name/rights review remains a release gate.
 
 shadcn/ui adaptation: Copyright (c) 2023 shadcn, MIT. The common MIT grant and disclaimer are included in the extension's bundled `THIRD_PARTY_NOTICES.txt`.

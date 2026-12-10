@@ -1,51 +1,165 @@
-# PortalFX
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="PortalFX — Bend the page. Explicit cinematic effects, rendered locally." width="1200" />
+</p>
 
-A local-first Chrome MV3 visual-effects extension with three bundled cinematic effects, a reusable deterministic WebGL engine, guarded explicit actions and local Studio customization. **0.1.0-beta.1 is a local candidate, not a published release.** Automated Phase 6 hardening passed; physical GPU and retail public-site sign-off remain pending. See [current progress](docs/PROGRESS.md), the [Phase 7 report](docs/phase-reports/phase-7.md) and the [release checklist](docs/release/RELEASE_CHECKLIST.md).
+<p align="center">
+  <a href="docs/release/RELEASE_CHECKLIST.md"><img src="assets/readme/beta.svg" alt="Local beta candidate 0.1.0-beta.1" height="28" /></a>
+  <a href="docs/permissions.md"><img src="assets/readme/chrome.svg" alt="Chrome Manifest V3" height="28" /></a>
+  <a href="docs/ARCHITECTURE.md"><img src="assets/readme/webgl.svg" alt="Three.js and WebGL 2" height="28" /></a>
+  <a href="docs/PRIVACY_POLICY.md"><img src="assets/readme/local.svg" alt="Local-only processing" height="28" /></a>
+  <a href="LICENSE"><img src="assets/readme/license.svg" alt="MIT license" height="28" /></a>
+</p>
 
-Build the candidate with `pnpm package:extension`. The ZIP and SHA-256 sidecar are under `apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip`. See the [installation and update guide](docs/INSTALLATION.md), [known issues](docs/release/KNOWN_ISSUES.md), [privacy policy](docs/PRIVACY_POLICY.md), [changelog](CHANGELOG.md) and [MIT license](LICENSE). GitHub hosting is optional; the owner will handle any push using the [handoff](docs/release/GITHUB_HANDOFF.md).
+<p align="center">
+  <strong>Open a rift. Bend light. Shatter the page.</strong><br />
+  Three cinematic effects, a reusable WebGL engine, and a local customization Studio.<br />
+  You choose when the effects play.
+</p>
 
-Progress is tracked by phase in [the implementation plan](docs/IMPLEMENTATION_PLAN.md). See [Phase 0 evidence and remaining checks](docs/phase-reports/phase-0.md).
+<p align="center">
+  <a href="#get-started">Get started</a> ·
+  <a href="#effects">Explore the effects</a> ·
+  <a href="assets/release/0.1.0-beta.1/explicit-handoff.webm">Watch the demo ↗</a> ·
+  <a href="docs/INSTALLATION.md">Installation guide</a> ·
+  <a href="docs/PROGRESS.md">Project status</a>
+</p>
 
-## Run locally
+> [!NOTE]
+> **Local beta, not a published store release.** The `0.1.0-beta.1` candidate is verified locally. Physical GPU benchmarks and retail Chrome public-site sign-off remain pending. See the [release checklist](docs/release/RELEASE_CHECKLIST.md).
 
-Use Node **22.20.0** and pnpm **10.28.2** (also pinned in the workspace).
+<a id="effects"></a>
+
+## <img src="assets/readme/icons/sparkles.svg" width="20" height="20" alt="" /> Three ways to bend reality
+
+|                                                           <img src="assets/readme/icons/hole.svg" width="20" height="20" alt="" /> Black Hole                                                            |                                                                <img src="assets/readme/icons/rift.svg" width="20" height="20" alt="" /> Dimensional Rift                                                                 |                                                                <img src="assets/readme/icons/shatter.svg" width="20" height="20" alt="" /> Reality Shatter                                                                 |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <a href="assets/release/0.1.0-beta.1/02-black-hole.png"><img src="assets/release/0.1.0-beta.1/02-black-hole.png" alt="Black Hole bending the synthetic page around its luminous core" width="260" /></a> | <a href="assets/release/0.1.0-beta.1/03-dimensional-rift.png"><img src="assets/release/0.1.0-beta.1/03-dimensional-rift.png" alt="Dimensional Rift opening a charged seam through the synthetic page" width="260" /></a> | <a href="assets/release/0.1.0-beta.1/04-reality-shatter.png"><img src="assets/release/0.1.0-beta.1/04-reality-shatter.png" alt="Reality Shatter separating the synthetic page into irregular fragments" width="260" /></a> |
+|                                                                  Gravitational lensing, spiraling light and a luminous accretion disk.                                                                   |                                                                             A spatial tear with a refracted boundary and an energetic core.                                                                              |                                                                          Image-mapped fragments with depth, crystalline edges and outward motion.                                                                          |
+
+<p align="center"><sub>Actual built Studio previews on original synthetic artwork. Click an image for the full view. These are paused previews, not hardware performance claims.</sub></p>
+
+## <img src="assets/readme/icons/controls.svg" width="20" height="20" alt="" /> Make the effect yours
+
+|                                                                                                      | What you can do                                                                                 |
+| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **<img src="assets/readme/icons/play.svg" width="20" height="20" alt="" /> Play intentionally**      | Use the toolbar popup, a keyboard shortcut, or PortalFX’s separate action on a supported link.  |
+| **<img src="assets/readme/icons/controls.svg" width="20" height="20" alt="" /> Customize in Studio** | Preview synthetic artwork, adjust parameters, scrub the timeline and save local presets.        |
+| **<img src="assets/readme/icons/swap.svg" width="20" height="20" alt="" /> Share a preset**          | Import or export bounded JSON. No account or server is required.                                |
+| **<img src="assets/readme/icons/shield.svg" width="20" height="20" alt="" /> Keep control**          | Exclude sites, disable page-pixel capture, respect reduced motion or turn effects off globally. |
+| **<img src="assets/readme/icons/sound.svg" width="20" height="20" alt="" /> Add sound optionally**   | Local synthesized cues stay muted until you opt in.                                             |
+
+<details>
+<summary><strong><img src="assets/readme/icons/window.svg" width="20" height="20" alt="" /> See the Studio workspace</strong></summary>
+
+![PortalFX Studio gallery and synthetic preview workspace](assets/release/0.1.0-beta.1/01-studio.png)
+
+The live Three.js preview loads when you launch it. Studio supports stage selection, aspect ratios, source resolutions, pause/replay, seeking, parameter controls and local presets. Hidden-tab disposal keeps previews from running in the background.
+
+</details>
+
+<a id="get-started"></a>
+
+## <img src="assets/readme/icons/rocket.svg" width="20" height="20" alt="" /> Try it locally
+
+Use **Node 22.20.0** and **pnpm 10.28.2**, both pinned in the workspace.
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm build
+pnpm package:extension
 pnpm fixtures
 ```
 
-In an isolated Chrome profile, open `chrome://extensions`, enable Developer mode and load unpacked **`apps/extension/.output/chrome-mv3`**. Open `http://localhost:4173` or `http://localhost:4174`.
+1. Open `chrome://extensions` in an isolated Chrome profile and enable **Developer mode**.
+2. Choose **Load unpacked** and select `apps/extension/.output/chrome-mv3`.
+3. Open `http://localhost:4173`, then click **Play on this page** in the toolbar popup.
+4. Open **Studio** to explore all three effects, customize parameters and review capture/site controls.
 
-- Open the toolbar popup and click **Play on this page**, or press **Ctrl+Shift+Y** (Command on macOS) for the separate direct-play shortcut. Chrome may require assigning a conflicting shortcut at `chrome://extensions/shortcuts`. You can also assign an optional popup action shortcut there.
-- Right-click a plain link and choose **PortalFX: open link in this tab**. It opens the URL once in the current tab. Website click handlers, downloads, forms and new-tab semantics are not recreated.
-- **Escape** cancels before a link is committed. Ordinary browsing is unaffected.
-- Open **Studio** from the popup or extension Options for a lazy live synthetic WebGL preview, effect parameters, local presets/import/export, enable/disable, capture opt-out, **Sites to skip**, local diagnostics and optional site-approved arrival reveals.
+The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
 
-Arrival requests persistent scheme/host/port access only after clicking Allow arrival, and PortalFX also checks your exact saved origin. A browser that refuses that permission scope leaves arrival disabled. Screenshot access remains tied to explicit invocation. See [the permission matrix](docs/permissions.md).
+| Action                           | Trigger                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| **Play on this page**            | Toolbar popup → **Play**                                                                    |
+| **Direct playback**              | **Ctrl+Shift+Y**, or Command on macOS; resolve conflicts at `chrome://extensions/shortcuts` |
+| **Open a supported link**        | Link context menu → **PortalFX: open link in this tab**                                     |
+| **Cancel before a link commits** | **Escape**                                                                                  |
+| **Enable optional arrival**      | Studio → grant access to one exact origin                                                   |
 
-Screenshots remain in extension memory and are never stored or sent to a server. The page can observe its injected overlay; Shadow DOM is style isolation. Sensitive routes/forms, focused inputs, reduced motion, incognito and restricted pages skip playback. Capture may be skipped if identity, timing or permission is uncertain.
+## <img src="assets/readme/icons/shield.svg" width="20" height="20" alt="" /> Your page stays on your device
 
-## Phase validation
+Explicit playback can process **one visible page frame in transient memory** when page pixels are enabled. Frames are never saved or uploaded by the extension. Turn off **Use page pixels** for procedural rendering, or exclude a site entirely.
 
-Write tests while implementing tasks, then run the following together **at the end of a phase's implementation**, not per task:
+There are no accounts, servers, analytics or external runtime requests. Install-time permissions are limited to `activeTab`, `scripting`, `storage` and `contextMenus`. Optional arrival is screenshot-free and requires an exact-origin grant you can revoke.
+
+**Ordinary browsing stays native.** PortalFX does not animate every click, intercept SPA routes, replay forms or promise a seamless canvas across origins. Unsupported contexts skip safely. Sensitive-page checks cannot identify every private page; capture opt-out and exclusions remain available. Shadow DOM provides style isolation, not a privacy boundary.
+
+[Privacy policy](docs/PRIVACY_POLICY.md) · [Permissions and support matrix](docs/permissions.md) · [Known limitations](docs/release/KNOWN_ISSUES.md)
+
+## <img src="assets/readme/icons/code.svg" width="20" height="20" alt="" /> For developers
+
+**WXT · strict TypeScript · Three.js · WebGL 2 / GLSL · React · Tailwind v4 · shadcn/ui**
+
+The rendering engine stays independent of React and Chrome APIs. Effects use deterministic time, seeded behavior and tracked resource ownership, with conservative Auto quality, bounded memory and explicit cleanup.
+
+<details>
+<summary><strong><img src="assets/readme/icons/controls.svg" width="20" height="20" alt="" /> Development and benchmark commands</strong></summary>
 
 ```bash
-pnpm install --frozen-lockfile
+pnpm dev:extension
+pnpm dev:playground
+
+# Serve the production workbench at http://127.0.0.1:4175
+pnpm --filter @portalfx/playground preview
+
+# Local timing and ownership evidence
+pnpm benchmark
+pnpm benchmark:runtime
+pnpm benchmark:effects
+pnpm benchmark:hardening
+```
+
+The development workbench runs at `http://127.0.0.1:5173`. It provides deterministic play/pause/replay/cancel, seeking, synthetic source/seed/stage controls and synthetic-only PNG export, alongside the separate engineering probe.
+
+Benchmarks report development-browser frame intervals and owned-resource estimates. Headless/SwiftShader results do not certify physical hardware FPS or driver memory. Auto starts conservatively at Low; explicit higher tiers remain subject to capability, budget and sustained-frame limits.
+
+`pnpm benchmark:optimization` retains the historical Phase 6A source baseline regardless of the output evidence directory. Phase 6B intentionally changed artwork, so that image-equivalence comparison is historical evidence rather than the current release gate.
+
+</details>
+
+<details>
+<summary><strong><img src="assets/readme/icons/check.svg" width="20" height="20" alt="" /> Phase-end validation and native Chrome checks</strong></summary>
+
+Write coverage while implementing, then run checks **together after phase implementation is complete**, not after individual tasks:
+
+```bash
 pnpm exec playwright install chromium
 pnpm validate:phase
+
 PORTALFX_NATIVE_UI=1 PORTALFX_PHASE0_GATE=1 PORTALFX_EVIDENCE_PHASE=phase-7 pnpm test:e2e
 ```
 
-The native suite needs Linux X11 (`DISPLAY`), `xdotool`, `xwininfo` and ImageMagick `import`, with Chrome's default light menu theme. It uses real shortcuts, context-menu selection and Chrome permission confirmation in an isolated profile. Use an isolated Xvfb display (`PORTALFX_VIRTUAL_DISPLAY=1`) to avoid host focus interference. The default headless suite explicitly skips native checks; a headless pass does not validate `activeTab`. General browser trace/video/screenshot collection is off. The opt-in `PORTALFX_PHASE0_GATE=1` suite records only the known synthetic fixtures. `PORTALFX_CHROME_PATH` may select an official Chrome for Testing executable; ordinary retail Chrome requires manual unpacked loading and is not supported by the automated sideload flags.
+The consolidated pass covers formatting, lint, strict types, unit tests, production/ZIP audits, a clean frozen/offline build with matching hashes, benchmarks and headless browser checks. Native checks require Linux X11, `xdotool`, `xwininfo` and ImageMagick `import`, with Chrome’s default light menu theme. Prefer an isolated Xvfb display with `PORTALFX_VIRTUAL_DISPLAY=1`; see the [Phase 7 report](docs/phase-reports/phase-7.md) for the actual recipe and results.
 
-Development uses `pnpm dev:extension` and `pnpm dev:playground` (standalone workbench on `http://127.0.0.1:5173`). A built workbench can be served with `pnpm --filter @portalfx/playground preview` on port 4175. The workbench supports deterministic Play/Pause/Replay/Cancel, timeline seeking, source/seed/quality controls, an optional local sound cue and synthetic-only PNG frame export. The workbench runs Black Hole, Dimensional Rift and Reality Shatter as well as the separate engineering probe, with deterministic stage and parameter controls.
+The headless suite explicitly skips native checks and does not prove a trusted `activeTab` invocation. `PORTALFX_CHROME_PATH` can select Chrome for Testing. Retail Chrome installation and public-site smoke tests remain manual gates.
 
-`pnpm benchmark` observes synthetic texture preparation/first render submission. `pnpm benchmark:runtime` records the shared study's frame intervals and resource estimates across quality tiers. Both use development headless Chromium and do not certify a physical hardware quality tier. Auto quality starts conservatively at low; higher tiers are explicit options with capability checks and sustained-frame degradation. Muted mode creates no AudioContext; opt-in sound unlocks only in the direct Play/Replay gesture.
+General browser trace/video/screenshot collection is off. The opt-in `PORTALFX_PHASE0_GATE=1` gate records only known synthetic fixtures and isolated management UI. Evidence defaults to `phase-7`; earlier phase artifacts remain separate. CI runs only through manual `workflow_dispatch`.
 
-`pnpm validate:phase` runs format, lint, types, unit tests, production builds/audits, clean offline/frozen install and matching output hashes, static, runtime and flagship-effect benchmarks, and headless browser integration together at phase completion. CI is **manual `workflow_dispatch` only**, so it is not triggered after individual tasks. Native checks form the separate phase-end display pass. `pnpm test:visual` runs the opt-in synthetic frame/recording gate on an available native display. `PORTALFX_EVIDENCE_PHASE=phase-7` (the current default) stores synthetic evidence under this subphase instead of replacing earlier artifacts. `pnpm benchmark:optimization` compares the preserved pre-change engine against the current production playground at matching buffers; its raw timing/visual/cleanup observations do not certify hardware targets. `pnpm package:extension` builds, canonically packages and audits the exact production ZIP.
+</details>
 
-Shared contracts, browser-free engine ports and boundaries are described in [the architecture guide](docs/ARCHITECTURE.md). Settings schema 3 migrates schemas 1/2; corrupted or unsupported settings recover with playback disabled. Release readiness still depends on the later hardware, privacy, installation and store review gates.
+## <img src="assets/readme/icons/book.svg" width="20" height="20" alt="" /> Find your way around
 
-The optimization comparison retains the historical Phase 6A source baseline regardless of the output evidence directory. Phase 6B intentionally changed artwork, so that historical image-equivalence gate is not the current release gate. Current release QA uses the effects matrix, `benchmark:hardening` and the release/browser checks.
+| Guide                                                                                                                              | Contents                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| <img src="assets/readme/icons/check.svg" width="20" height="20" alt="" /> [Progress](docs/PROGRESS.md)                             | Completed work, actual results and remaining release gates |
+| <img src="assets/readme/icons/code.svg" width="20" height="20" alt="" /> [Architecture](docs/ARCHITECTURE.md)                      | Shared packages, engine ports and browser boundaries       |
+| <img src="assets/readme/icons/book.svg" width="20" height="20" alt="" /> [Implementation plan](docs/IMPLEMENTATION_PLAN.md)        | Phased specification and acceptance criteria               |
+| <img src="assets/readme/icons/package.svg" width="20" height="20" alt="" /> [Release checklist](docs/release/RELEASE_CHECKLIST.md) | Candidate verification and publisher sign-off              |
+| <img src="assets/readme/icons/bug.svg" width="20" height="20" alt="" /> [Beta feedback](docs/release/BETA_FEEDBACK.md)             | Voluntary reports without background telemetry             |
+| <img src="assets/readme/icons/globe.svg" width="20" height="20" alt="" /> [GitHub handoff](docs/release/GITHUB_HANDOFF.md)         | Owner-operated push and optional privacy-page hosting      |
+
+---
+
+<p align="center">
+  <img src="assets/extension-icon.svg" alt="PortalFX logo" width="48" height="48" /><br />
+  Built for a little cinema, on your terms.<br />
+  <a href="LICENSE">MIT license</a> · <a href="assets/ATTRIBUTION.md">Original artwork &amp; attribution</a> · <a href="CHANGELOG.md">Changelog</a>
+</p>
