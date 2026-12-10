@@ -72,6 +72,7 @@ for (const required of [
   'content-scripts/overlay.js',
   'content-scripts/controller.js',
   'content-scripts/arrival.js',
+  'content-scripts/left-click.js',
   'options.html',
   'THIRD_PARTY_NOTICES.txt',
 ]) {
@@ -80,14 +81,14 @@ for (const required of [
     `Missing packaged path: ${required}`,
   );
 }
-for (const file of ['controller', 'arrival']) {
+for (const file of ['controller', 'arrival', 'left-click']) {
   const code = await readFile(path.join(output, `content-scripts/${file}.js`), 'utf8');
   assert.ok(
     !/WebGLRenderer|createShader|compileShader|InstancedBufferGeometry/.test(code),
     `${file} must not contain a renderer`,
   );
   assert.ok(
-    Buffer.byteLength(code) < (file === 'arrival' ? 15_000 : 180_000),
+    Buffer.byteLength(code) < (file === 'controller' ? 180_000 : 20_000),
     `${file} entrypoint exceeded its lightweight budget`,
   );
 }

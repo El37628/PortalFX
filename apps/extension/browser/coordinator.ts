@@ -10,6 +10,7 @@ export interface Source {
   viewport: Viewport;
   epoch: number;
   target?: string;
+  leftClick?: { requestId: string; documentId: string; createdAt: number };
 }
 export interface Invocation {
   tabId: number;
@@ -17,6 +18,7 @@ export interface Invocation {
   href: string;
   epoch: number;
   target?: string;
+  leftClick?: { requestId: string; documentId: string; createdAt: number };
 }
 export interface CoordinatorPorts {
   prepare(invocation: Invocation): Promise<Source | undefined>;
@@ -87,7 +89,11 @@ export class Coordinator {
     };
     this.running.set(invocation.tabId, run);
     let pixels: string | undefined;
-    const totalBudgetMs = invocation.target ? 700 : 1200;
+    const totalBudgetMs = invocation.leftClick
+      ? Math.max(0, 700 - (Date.now() - invocation.leftClick.createdAt))
+      : invocation.target
+        ? 700
+        : 1200;
     const remaining = () => totalBudgetMs - (this.now() - started);
     try {
       const source = await deadline(this.ports.prepare(invocation), 250);
@@ -139,7 +145,7 @@ export class Coordinator {
       session.move('capturing');
       const captureStart = this.now();
       const captureBudget = Math.max(0, 250 - (this.now() - started));
-      if (captureBudget > 0) {
+      if (captureBudget > 0 && !invocation.leftClick) {
         try {
           pixels = await deadline(this.ports.capture(source, session.id), captureBudget);
         } catch {
@@ -180,7 +186,7 @@ export class Coordinator {
         result.outcome = 'failed';
         await deadline(this.ports.stopEffect(source, session.id), 50).catch(() => undefined);
       }
-      // Explicit action only: failures may skip VFX but never retry a navigation.
+      // A failed effect may skip VFX; navigation still has a single commit owner.
       if (remaining() > 0) await navigate();
     } catch {
       result.outcome = 'failed';

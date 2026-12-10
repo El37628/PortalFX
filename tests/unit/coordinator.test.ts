@@ -30,7 +30,7 @@ function setup() {
     begin: vi.fn<CoordinatorPorts['begin']>(async () => true),
     valid: vi.fn(async () => true),
     capture: vi.fn(async (): Promise<string | undefined> => 'private image'),
-    play: vi.fn(async () => ({
+    play: vi.fn<CoordinatorPorts['play']>(async () => ({
       outcome: 'completed' as 'completed' | 'cancelled' | 'failed',
       decodeMs: 2,
       compileMs: 1,
@@ -71,6 +71,22 @@ describe('explicit browser sessions (mocked ports, not Chrome feasibility)', () 
       expect.any(Number),
       expect.any(Number),
     );
+    expect(ports.navigate).toHaveBeenCalledOnce();
+  });
+  it('automatic links use no capture port and commit through the same navigation owner once', async () => {
+    const { ports, coordinator } = setup();
+    const automatic = {
+      ...invocation,
+      leftClick: {
+        requestId: crypto.randomUUID(),
+        documentId: source.documentId,
+        createdAt: Date.now(),
+      },
+    };
+    ports.prepare.mockResolvedValue({ ...source, ...automatic });
+    expect((await coordinator.run(automatic)).capture).toBe('procedural');
+    expect(ports.capture).not.toHaveBeenCalled();
+    expect(ports.play.mock.calls[0]?.[2]).toBeUndefined();
     expect(ports.navigate).toHaveBeenCalledOnce();
   });
   it('never navigates for in-place play', async () => {

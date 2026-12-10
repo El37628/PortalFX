@@ -89,7 +89,11 @@ export default defineBackground(() => {
       !tab.pendingUrl
     );
   };
-  const inject = async (tabId: number, file: 'controller' | 'overlay', documentId?: string) => {
+  const inject = async (
+    tabId: number,
+    file: 'controller' | 'overlay' | 'left-click',
+    documentId?: string,
+  ) => {
     const injected = await chrome.scripting.executeScript({
       target: documentId ? { tabId, documentIds: [documentId] } : { tabId, frameIds: [0] },
       world: 'ISOLATED',
@@ -113,6 +117,27 @@ export default defineBackground(() => {
   const cancel = async (source: Pick<Source, 'tabId' | 'documentId'>, sessionId: string) => {
     await send(source, { v: 1, type: 'cancel', sessionId }).catch(() => undefined);
   };
+  const leftClickAllowed = async (href: string, preferences: Preferences) => {
+    const url = allowedUrl(href);
+    const pattern = url && exactOriginPattern(url.origin);
+    return Boolean(
+      url &&
+      pattern &&
+      preferences.enabled &&
+      preferences.leftClickEnabled &&
+      preferences.leftClickOrigins.includes(url.origin) &&
+      !isExcluded(href, preferences) &&
+      (await chrome.permissions.contains({ origins: [pattern] })),
+    );
+  };
+  const pendingClick = async (
+    source: Pick<Source, 'tabId' | 'documentId'>,
+    click: NonNullable<Invocation['leftClick']>,
+    target: string,
+  ) =>
+    ackSchema.safeParse(
+      await send(source, { v: 1, type: 'left-click-check', requestId: click.requestId, target }),
+    ).success;
   const valid = async (source: Source, sessionId: string) => {
     const preferences = await readPreferences();
     if (
@@ -121,6 +146,13 @@ export default defineBackground(() => {
       isExcluded(source.href, preferences) ||
       !allowedUrl(source.href) ||
       !(await focused(source.tabId, source.windowId))
+    )
+      return false;
+    if (
+      source.leftClick &&
+      (!(await leftClickAllowed(source.href, preferences)) ||
+        !source.target ||
+        !(await pendingClick(source, source.leftClick, source.target)))
     )
       return false;
     const tab = await chrome.tabs.get(source.tabId);
@@ -152,7 +184,22 @@ export default defineBackground(() => {
         !(await focused(invocation.tabId, invocation.windowId))
       )
         return;
-      const documentId = await inject(invocation.tabId, 'controller');
+      if (
+        invocation.leftClick &&
+        (!(await leftClickAllowed(invocation.href, preferences)) ||
+          !invocation.target ||
+          !(await pendingClick(
+            { tabId: invocation.tabId, documentId: invocation.leftClick.documentId },
+            invocation.leftClick,
+            invocation.target,
+          )))
+      )
+        return;
+      const documentId = await inject(
+        invocation.tabId,
+        'controller',
+        invocation.leftClick?.documentId,
+      );
       if (!documentId || invocation.epoch !== epochFor(invocation.tabId)) return;
       const parsed = probeSchema.safeParse(
         await send(
@@ -190,7 +237,7 @@ export default defineBackground(() => {
     },
     valid,
     async capture(source, sessionId) {
-      if (!(await readPreferences()).captureEnabled) return;
+      if (source.leftClick || !(await readPreferences()).captureEnabled) return;
       return gate.capture(async () => {
         if (
           !(await valid(source, sessionId)) ||
@@ -268,6 +315,20 @@ export default defineBackground(() => {
     },
     async navigate(source, target) {
       if (!allowedUrl(target)) throw new Error('Invalid target');
+      if (source.leftClick) {
+        if (
+          !ackSchema.safeParse(
+            await send(source, {
+              v: 1,
+              type: 'left-click-commit',
+              requestId: source.leftClick.requestId,
+              target,
+            }),
+          ).success
+        )
+          throw new Error('Stale click');
+        return;
+      }
       // Resolving this API means requested, never proof that a destination loaded.
       await chrome.tabs.update(source.tabId, { url: target });
     },
@@ -329,41 +390,59 @@ export default defineBackground(() => {
   const reconcile = async () => {
     await ready;
     const preferences = await readPreferences();
-    const permitted: string[] = [];
-    for (const origin of preferences.arrivalOrigins) {
-      const pattern = exactOriginPattern(origin);
-      if (
-        preferences.enabled &&
-        !isExcluded(origin, preferences) &&
-        pattern &&
-        (await chrome.permissions.contains({ origins: [pattern] }))
-      )
-        permitted.push(pattern);
+    for (const feature of ['arrival', 'left-click'] as const) {
+      const origins =
+        feature === 'arrival' ? preferences.arrivalOrigins : preferences.leftClickOrigins;
+      const permitted: string[] = [];
+      for (const origin of origins) {
+        const pattern = exactOriginPattern(origin);
+        if (
+          preferences.enabled &&
+          (feature === 'arrival' || preferences.leftClickEnabled) &&
+          !isExcluded(origin, preferences) &&
+          pattern &&
+          (await chrome.permissions.contains({ origins: [pattern] }))
+        )
+          permitted.push(pattern);
+      }
+      const patterns = [...new Set(permitted)].sort();
+      const old = (await chrome.scripting.getRegisteredContentScripts()).filter((script) =>
+        script.id.startsWith(`portalfx-${feature}-`),
+      );
+      const id = `portalfx-${feature}-v1`;
+      if (!(
+        old.length === 1 &&
+        old[0]!.id === id &&
+        JSON.stringify([...(old[0]!.matches ?? [])].sort()) === JSON.stringify(patterns)
+      )) {
+        if (old.length)
+          await chrome.scripting.unregisterContentScripts({ ids: old.map((script) => script.id) });
+        if (patterns.length)
+          await chrome.scripting.registerContentScripts([
+            {
+              id,
+              js: [`content-scripts/${feature}.js`],
+              matches: patterns,
+              allFrames: false,
+              runAt: 'document_start',
+              persistAcrossSessions: true,
+              world: 'ISOLATED',
+            },
+          ]);
+      }
     }
-    const patterns = [...new Set(permitted)].sort();
-    const old = (await chrome.scripting.getRegisteredContentScripts()).filter((script) =>
-      script.id.startsWith('portalfx-arrival-'),
-    );
-    if (
-      old.length === 1 &&
-      old[0]!.id === 'portalfx-arrival-v1' &&
-      JSON.stringify([...(old[0]!.matches ?? [])].sort()) === JSON.stringify(patterns)
-    )
-      return;
-    if (old.length)
-      await chrome.scripting.unregisterContentScripts({ ids: old.map((script) => script.id) });
-    if (patterns.length)
-      await chrome.scripting.registerContentScripts([
-        {
-          id: 'portalfx-arrival-v1',
-          js: ['content-scripts/arrival.js'],
-          matches: patterns,
-          allFrames: false,
-          runAt: 'document_start',
-          persistAcrossSessions: true,
-          world: 'ISOLATED',
-        },
-      ]);
+    // Registrations affect future documents. Refresh existing loaders as well;
+    // inject only on approved source origins so the switch works without reload.
+    for (const tab of await chrome.tabs.query({})) {
+      if (tab.id === undefined) continue;
+      try {
+        await chrome.tabs.sendMessage(tab.id, { v: 1, type: 'left-click-refresh' }, { frameId: 0 });
+      } catch {
+        /* No loader in this document yet. */
+      }
+      if (!tab.incognito && allowedUrl(tab.url) && (await leftClickAllowed(tab.url!, preferences)))
+        await inject(tab.id, 'left-click').catch(() => undefined);
+    }
   };
   let registrationWork: Promise<unknown> = Promise.resolve();
   const queueReconcile = () => {
@@ -588,6 +667,48 @@ export default defineBackground(() => {
     const parsed = workerMessageSchema.safeParse(raw);
     if (!parsed.success) return;
     const message = parsed.data;
+    if (message.type === 'left-click-config' || message.type === 'left-click') {
+      void (async () => {
+        await ready;
+        const tab = sender.tab,
+          href = sender.url;
+        if (
+          !tab ||
+          tab.id === undefined ||
+          tab.incognito ||
+          sender.frameId !== 0 ||
+          !sender.documentId ||
+          !href ||
+          !allowedUrl(href)
+        )
+          return { enabled: false, cancelled: true };
+        const preferences = await readPreferences();
+        const enabled = await leftClickAllowed(href, preferences);
+        if (message.type === 'left-click-config')
+          return { enabled, respectReducedMotion: preferences.respectReducedMotion };
+        const age = Date.now() - message.createdAt;
+        if (!enabled || age < 0 || age > 700 || !allowedUrl(message.target)) return { ok: false };
+        const result = await coordinator.run({
+          tabId: tab.id,
+          windowId: tab.windowId,
+          href,
+          target: message.target,
+          epoch: epochFor(tab.id),
+          leftClick: {
+            requestId: message.requestId,
+            documentId: sender.documentId,
+            createdAt: message.createdAt,
+          },
+        });
+        lastResult = result;
+        // Chrome activation can precede the source's visibility/blur event.
+        // A definite browser identity loss cancels the held GET immediately.
+        return { ok: true, cancelled: !(await focused(tab.id, tab.windowId)) };
+      })()
+        .then(respond)
+        .catch(() => respond({ ok: false }));
+      return true;
+    }
     if (message.type === 'arrival') {
       void arrival(sender, message.createdAt)
         .then(respond)
@@ -630,7 +751,7 @@ export default defineBackground(() => {
             lastResult = { outcome: 'failed' };
           });
         }, 50);
-      } else if (message.type === 'arrival-rule') {
+      } else if (message.type === 'arrival-rule' || message.type === 'left-click-rule') {
         const pattern = exactOriginPattern(message.origin);
         if (
           !pattern ||
@@ -638,12 +759,18 @@ export default defineBackground(() => {
           (message.enabled && !(await chrome.permissions.contains({ origins: [pattern] })))
         )
           return { ok: false };
+        if (isPopup && message.type === 'left-click-rule') {
+          const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+          if (!tab || tab.incognito || allowedUrl(tab.url)?.origin !== message.origin)
+            return { ok: false };
+        }
         invalidate();
+        const field = message.type === 'arrival-rule' ? 'arrivalOrigins' : 'leftClickOrigins';
         await updatePreferences((current) => ({
           ...current,
-          arrivalOrigins: message.enabled
-            ? [...new Set([...current.arrivalOrigins, message.origin])]
-            : current.arrivalOrigins.filter((origin) => origin !== message.origin),
+          [field]: message.enabled
+            ? [...new Set([...current[field], message.origin])]
+            : current[field].filter((origin) => origin !== message.origin),
         }));
         await queueReconcile();
       } else if (message.type === 'set-current-site-excluded') {

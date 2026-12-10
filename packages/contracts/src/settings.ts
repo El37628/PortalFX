@@ -46,7 +46,7 @@ const soundSchema = z.strictObject({ enabled: z.boolean(), volume: z.number().mi
 const savedPresetsSchema = z.array(presetSchema).max(32);
 
 export const preferencesSchema = z.strictObject({
-  schemaVersion: z.literal(3),
+  schemaVersion: z.literal(4),
   enabled: z.boolean(),
   mode: z.literal('explicit'),
   defaultEffect: effectIdSchema,
@@ -56,6 +56,8 @@ export const preferencesSchema = z.strictObject({
   respectReducedMotion: z.boolean(),
   sound: soundSchema,
   arrivalOrigins: origins,
+  leftClickEnabled: z.boolean(),
+  leftClickOrigins: origins,
   siteRules,
   effectParameters: effectParametersSchema,
   savedPresets: savedPresetsSchema,
@@ -63,7 +65,7 @@ export const preferencesSchema = z.strictObject({
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
 export const defaults: Preferences = {
-  schemaVersion: 3,
+  schemaVersion: 4,
   enabled: true,
   mode: 'explicit',
   defaultEffect: 'dimensional-rift',
@@ -73,6 +75,8 @@ export const defaults: Preferences = {
   respectReducedMotion: true,
   sound: { enabled: false, volume: 0.25 },
   arrivalOrigins: [],
+  leftClickEnabled: false,
+  leftClickOrigins: [],
   siteRules: [],
   effectParameters: {},
   savedPresets: [],
@@ -81,6 +85,7 @@ export const defaults: Preferences = {
 export const settingsPatchSchema = z
   .strictObject({
     enabled: z.boolean().optional(),
+    leftClickEnabled: z.boolean().optional(),
     defaultEffect: effectIdSchema.optional(),
     quality: qualitySchema.optional(),
     captureEnabled: z.boolean().optional(),
@@ -101,6 +106,7 @@ export function applyPreferencesPatch(current: Preferences, patch: SettingsPatch
   return {
     ...current,
     enabled: patch.enabled ?? current.enabled,
+    leftClickEnabled: patch.leftClickEnabled ?? current.leftClickEnabled,
     defaultEffect: patch.defaultEffect ?? current.defaultEffect,
     quality: patch.quality ?? current.quality,
     captureEnabled: patch.captureEnabled ?? current.captureEnabled,
@@ -135,22 +141,32 @@ const legacyV2Schema = z.strictObject({
   effectParameters: effectParametersSchema,
 });
 
+const legacyV3Schema = preferencesSchema
+  .omit({ leftClickEnabled: true, leftClickOrigins: true })
+  .extend({ schemaVersion: z.literal(3) });
+
 export function readPreferences(raw: unknown): {
   value: Preferences;
   status: 'current' | 'new' | 'migrated' | 'recovered';
 } {
   const current = preferencesSchema.safeParse(raw);
   if (current.success) return { value: current.data, status: 'current' };
+  const v3 = legacyV3Schema.safeParse(raw);
+  if (v3.success)
+    return {
+      value: { ...structuredClone(defaults), ...v3.data, schemaVersion: 4 },
+      status: 'migrated',
+    };
   const v2 = legacyV2Schema.safeParse(raw);
   if (v2.success)
     return {
-      value: { ...structuredClone(defaults), ...v2.data, schemaVersion: 3 },
+      value: { ...structuredClone(defaults), ...v2.data, schemaVersion: 4 },
       status: 'migrated',
     };
   const v1 = legacyV1Schema.safeParse(raw);
   if (v1.success)
     return {
-      value: { ...structuredClone(defaults), ...v1.data, schemaVersion: 3 },
+      value: { ...structuredClone(defaults), ...v1.data, schemaVersion: 4 },
       status: 'migrated',
     };
   if (raw === undefined) return { value: structuredClone(defaults), status: 'new' };

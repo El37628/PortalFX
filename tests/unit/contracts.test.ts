@@ -18,7 +18,7 @@ import {
 import { PortalFxError, seededRandom } from '@portalfx/core';
 
 describe('versioned preferences', () => {
-  it('migrates v1 and v2 preferences to v3 without re-enabling disabled state or losing origins', () => {
+  it('migrates v1 and v2 preferences to v4 without re-enabling disabled state or losing origins', () => {
     const v1 = readPreferences({
       schemaVersion: 1,
       enabled: false,
@@ -26,7 +26,7 @@ describe('versioned preferences', () => {
     });
     expect(v1.status).toBe('migrated');
     expect(v1.value).toMatchObject({
-      schemaVersion: 3,
+      schemaVersion: 4,
       enabled: false,
       arrivalOrigins: ['http://localhost:4174'],
       captureEnabled: true,
@@ -52,7 +52,7 @@ describe('versioned preferences', () => {
     });
     expect(v2.status).toBe('migrated');
     expect(v2.value).toMatchObject({
-      schemaVersion: 3,
+      schemaVersion: 4,
       enabled: true,
       defaultEffect: 'black-hole',
       quality: 'medium',
@@ -66,6 +66,36 @@ describe('versioned preferences', () => {
       onboardingDismissed: false,
     });
     expect(preferencesSchema.safeParse(v2.value).success).toBe(true);
+  });
+  it('migrates v3 with automatic clicks off and preserves presets, exclusions and privacy choices', () => {
+    const {
+      leftClickEnabled: _enabled,
+      leftClickOrigins: _origins,
+      ...old
+    } = structuredClone(defaults);
+    void _enabled;
+    void _origins;
+    const legacy = {
+      ...old,
+      schemaVersion: 3,
+      enabled: false,
+      captureEnabled: false,
+      onboardingDismissed: true,
+      siteRules: [{ origin: 'https://skip.test', excluded: true }],
+      savedPresets: [starterPresets[0]!],
+    };
+    const result = readPreferences(legacy);
+    expect(result.status).toBe('migrated');
+    expect(result.value).toMatchObject({
+      ...legacy,
+      schemaVersion: 4,
+      leftClickEnabled: false,
+      leftClickOrigins: [],
+    });
+    expect(readPreferences({ ...legacy, unexpected: true }).status).toBe('recovered');
+    expect(
+      settingsPatchSchema.safeParse({ leftClickOrigins: ['https://example.test'] }).success,
+    ).toBe(false);
   });
   it('starts new installations with isolated default objects', () => {
     const one = readPreferences(undefined),

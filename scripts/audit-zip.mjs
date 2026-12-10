@@ -81,6 +81,7 @@ assert.ok(
 for (const lightweight of [
   popupEntry,
   'content-scripts/arrival.js',
+  'content-scripts/left-click.js',
   'content-scripts/controller.js',
 ]) {
   const code = entries.get(lightweight).toString('utf8');

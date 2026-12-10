@@ -15,3 +15,5 @@ Applies to `0.1.0-beta.1`, prepared 10 December 2026.
 - The name PortalFX is provisional and has existing software-name matches. No trademark clearance or store-name reservation is claimed.
 
 The candidate has no accounts, server, telemetry, remote code or marketplace. See [privacy](../PRIVACY_POLICY.md). Report reproducible bugs voluntarily using [the feedback guide](BETA_FEEDBACK.md).
+
+- Local `0.1.1-beta.1` adds default-off experimental left-click effects on individually approved sites. Automatic mode is screenshot-free and supports a narrow subset of anchors; unknown JavaScript routers and retail public-site compatibility remain unverified. The `0.1.0-beta.1` media/provenance and Phase 7 results describe that earlier candidate.

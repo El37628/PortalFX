@@ -1,6 +1,6 @@
 # Install and update the local beta
 
-PortalFX `0.1.0-beta.1` is a local candidate. Public distribution is pending the release checklist. Chrome for Testing fixture automation is separate from a retail Chrome installation check.
+PortalFX `0.1.1-beta.1` is a local candidate. Public distribution is pending the release checklist. Chrome for Testing fixture automation is separate from a retail Chrome installation check.
 
 ## Build
 
@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm package:extension
 ```
 
-This produces `apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip` and its `.sha256` sidecar. The ZIP is built from the audited production directory with fixed dates, sorted filenames and fixed permissions. It contains no source maps, remote runtime code, capture files or private keys.
+This produces `apps/extension/.output/portalfx-0.1.1-beta.1-chrome.zip` and its `.sha256` sidecar. The ZIP is built from the audited production directory with fixed dates, sorted filenames and fixed permissions. It contains no source maps, remote runtime code, capture files or private keys.
 
 ## Load unpacked in a clean desktop profile
 
@@ -31,7 +31,7 @@ Export any presets you want to keep independently. Close Studio and active previ
 
 Changing the unpacked directory can change the extension ID and make it appear as a different extension. A future store item has its own ID; once the owner creates its draft, record the dashboard public key and ID as described in the release handoff. Do not generate, commit or share a private signing key. Cross-ID data transfer is not promised; preset JSON is the supported manual export path.
 
-Preference schemas 1/2 migrate to schema 3. Invalid/future preferences recover with playback disabled. The release tests seed a legacy profile in the real preserved 0.0.1 package, close Chrome, replace files at the same path and reopen the same profile; they do not claim an unknown historical public release was upgraded. The retail Reload workflow above remains part of the manual smoke checklist.
+Preference schemas 1/2/3 migrate to schema 4, with left-click effects off. Invalid/future preferences recover with playback disabled. The release tests seed a legacy profile in the real preserved 0.0.1 package, close Chrome, replace files at the same path and reopen the same profile followed by Chrome’s extension Reload; they do not claim an unknown historical public release was upgraded. This also clears Chrome’s cached worker code after unpacked files change. Retail-site smoke testing remains manual.
 
 ## Disable, remove and delete data
 
@@ -45,3 +45,5 @@ The Studio enabled switch stops effects while keeping your configuration. Turnin
 - Jank: start with Auto/Low, keep sound off unless wanted, or disable effects. Hardware performance remains unverified until the physical matrix is recorded.
 
 See [permissions and support matrix](permissions.md), [known limitations](release/KNOWN_ISSUES.md) and [release checklist](release/RELEASE_CHECKLIST.md).
+
+Experimental left-click mode is off by default, including after upgrades. In the popup or Studio, enable **Left-click effects (experimental)** and approve individual source sites. See [permissions and limitations](permissions.md).

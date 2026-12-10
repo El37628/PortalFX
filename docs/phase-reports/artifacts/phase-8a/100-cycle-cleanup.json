@@ -1,0 +1,39 @@
+{
+  "cycles": 100,
+  "peakTrackedBytes": 6467728,
+  "final": {
+    "state": "cancelled",
+    "elapsedMs": 116.66799999999785,
+    "deltaMs": 16.700000000000728,
+    "progress": 0.2916699999999946,
+    "frames": 8,
+    "prepareMs": 10.599999999627471,
+    "firstFrameMs": 24.699999999254942,
+    "frameP50Ms": 16.700000000000728,
+    "frameP95Ms": 33.367999999998574,
+    "resources": {
+      "live": 0,
+      "bytes": 0,
+      "peakBytes": 6467728,
+      "created": 7,
+      "disposed": 7,
+      "errors": 0
+    },
+    "decodeMs": 0.09999999962747097,
+    "compileMs": 0.2999999988824129,
+    "renderer": {
+      "tier": "low",
+      "width": 786,
+      "height": 442,
+      "particles": 800,
+      "drawCalls": 2,
+      "textures": 0,
+      "geometries": 0,
+      "postPasses": 0,
+      "estimatedBytes": 0,
+      "resizes": 1,
+      "compileReadyMs": 10.299999998882413
+    }
+  },
+  "limitations": "Owned-resource counters and actual canvas/RAF cleanup; not a driver heap or GPU memory readback."
+}

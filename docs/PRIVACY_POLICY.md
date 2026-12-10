@@ -8,7 +8,7 @@ PortalFX is a local-only Chrome Manifest V3 browser extension. All shader render
 
 - PortalFX has **no user accounts**, **no backend servers**, **no analytics**, and **no crash or usage telemetry**.
 - PortalFX makes **zero external network requests** at runtime. All scripts, shaders, WebGL libraries, fonts/SVG assets, and audio synthesizers are bundled locally inside the extension package.
-- PortalFX does **not** build a browsing history, sell or share browsing data, or transmit visited URLs. It processes the invoking tab's URL, exact origins and limited page structure locally to decide whether an effect is supported, to honor your site rules and to validate an explicitly requested link action.
+- PortalFX does **not** build a browsing history, sell or share browsing data, or transmit visited URLs. It processes the invoking tab's URL, exact origins and limited page structure locally to decide whether an effect is supported, to honor your site rules and to validate a requested link action, including eligible clicks on sites you approve for experimental left-click effects.
 
 ## 2. How Viewport Images Are Handled
 
@@ -19,11 +19,13 @@ When you explicitly trigger an effect (via the toolbar popup, keyboard shortcut,
 - Captured frames are **never** written to disk, `chrome.storage`, IndexedDB, DOM attributes, diagnostic logs, or any network endpoint.
 - You can disable viewport pixel capture at any time in PortalFX Studio by unchecking **Use page pixels**; effects then fall back cleanly to procedural rendering.
 
+Experimental **Left-click effects** never call the screenshot API. They use procedural graphics on individually approved sites, with a temporary click listener in the top document. Eligible link destinations are handled in memory only; paths are not stored. Turning the switch off removes future registrations and disarms existing listeners. Browser navigation itself makes the usual request to the destination website.
+
 ## 3. Data Stored Locally on Your Device
 
 PortalFX stores only the minimal settings and ephemeral coordination records needed inside Chrome's local extension storage APIs:
 
-- **`chrome.storage.local` (`preferences`):** Stores your enabled/paused switch, selected effect and visual parameters, quality tier, reduced-motion setting, sound opt-in/volume, saved JSON presets (up to 32), excluded site origins, and any exact origins you explicitly authorized for arrival effects. No screenshots or browsing history are stored here.
+- **`chrome.storage.local` (`preferences`):** Stores your enabled/paused switch, selected effect and visual parameters, quality tier, reduced-motion setting, sound opt-in/volume, saved JSON presets (up to 32), excluded site origins, the default-off left-click switch, and separate exact-origin approval lists for arrival and left-click effects. No screenshots or browsing history are stored here.
 - **`chrome.storage.session` (short-lived coordination state):** Stores non-pixel capture rate-limit timestamps (at least 600 ms between attempts), 10-second commit/handoff records and per-tab document receipts with a 10-minute lifetime. These records can include tab/document identifiers and a destination origin, but no screenshot or browsing-history list. Expiry is checked when records are used; stale records are pruned on worker startup and tab closure/replacement. No background expiry polling runs.
 
 ## 4. Browser Permissions Model
@@ -33,7 +35,7 @@ PortalFX requests only the minimum Chrome Manifest V3 permissions:
 - `activeTab` & `scripting`: Temporarily access and render only on the active non-restricted tab you explicitly invoke.
 - `storage`: Save your local preferences and ephemeral coordination state.
 - `contextMenus`: Provide the explicit **"PortalFX: open link in this tab"** context-menu item.
-- **Optional exact-origin host permissions:** Zero website host permissions are requested at install. Arrival effects on a destination origin are requested **only** when you submit an exact `http(s)` origin in Studio, and you can revoke any granted origin at any time.
+- **Optional exact-origin host permissions:** Zero website host permissions are requested at install. Arrival and experimental left-click access are requested **only** from a permission button you press in Studio or the popup for one exact `http(s)` origin. Their approval lists are independent. Removing one feature's approval preserves permission still used by the other; Chrome's site-access controls revoke the shared permission for both.
 
 ## 5. Protected Contexts
 
@@ -41,7 +43,7 @@ Incognito mode is disabled (`incognito: "not_allowed"`). PortalFX refuses browse
 
 ## 6. Control and Deletion
 
-You can disable effects globally, exclude exact origins, turn off page-pixel capture and sound, or remove each arrival grant in Studio. Exported presets are files you choose to create and manage yourself. Removing the extension removes its Chrome-managed settings and permissions; exported files are not deleted. Browser profile backups or operating-system memory management are outside the extension's control.
+You can disable effects globally, exclude exact origins, turn off page-pixel capture and sound, or remove arrival/left-click approvals in Studio. Left-click effects start off and require both the switch and source-site approval; exclusions and the master switch override them. Exported presets are files you choose to create and manage yourself. Removing the extension removes its Chrome-managed settings and permissions; exported files are not deleted. Browser profile backups or operating-system memory management are outside the extension's control.
 
 ## 7. Limited Use and Voluntary Feedback
 

@@ -3,6 +3,7 @@ import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { effects, type ActiveTabStatus, type EffectId, type Quality } from '@portalfx/contracts';
 import { Badge, Brand, Button, EffectThumbnail } from '@portalfx/ui';
+import { LeftClickSettings } from '../../components/LeftClickSettings';
 import { connectUiState, sendUiMessage, useExtensionState } from '../../browser/ui-state';
 
 function describeActiveTab(
@@ -58,7 +59,7 @@ function describeActiveTab(
 }
 
 export function Popup() {
-  const { preferences, activeTab, pending, error, update, setCurrentSiteExcluded } =
+  const { preferences, activeTab, pending, error, update, setCurrentSiteExcluded, refresh } =
     useExtensionState();
   const [notice, setNotice] = useState('');
   const playButton = useRef<HTMLButtonElement>(null);
@@ -170,7 +171,7 @@ export function Popup() {
 
       <div className="space-y-2 rounded-lg border border-border/70 bg-card/40 px-3 py-2">
         <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-medium">
-          <span>Enable explicit effects</span>
+          <span>Enable PortalFX</span>
           <input
             type="checkbox"
             checked={preferences.enabled}
@@ -196,6 +197,16 @@ export function Popup() {
           />
         </label>
       </div>
+
+      {activeTab?.origin && (
+        <LeftClickSettings
+          preferences={preferences}
+          pending={pending}
+          origin={activeTab.origin}
+          onUpdate={update}
+          onRefresh={refresh}
+        />
+      )}
 
       <div className="flex flex-wrap items-center gap-2">
         {activeTab?.origin && (

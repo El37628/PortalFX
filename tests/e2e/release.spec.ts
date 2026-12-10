@@ -27,8 +27,8 @@ test('release ZIP installs in a fresh Chrome profile with offline privacy, icons
   const harness = await launchExtension({ buildPath: temporary });
   try {
     expect(await harness.worker.evaluate(() => chrome.runtime.getManifest())).toMatchObject({
-      version: '0.1.0',
-      version_name: '0.1.0-beta.1',
+      version: '0.1.1',
+      version_name: '0.1.1-beta.1',
       icons: { '128': 'icons/128.png' },
     });
     expect(
@@ -83,13 +83,21 @@ test('actual 0.0.1 package upgrades in place to the candidate and preserves disa
     await rm(buildPath, { recursive: true });
     await extract(await candidateArchive(), buildPath);
     harness = await launchExtension({ buildPath, profilePath });
-    const updated = harness.worker;
-    await expect
-      .poll(() => updated.evaluate(() => chrome.runtime.getManifest().version))
-      .toBe('0.1.0');
-    expect(await updated.evaluate(() => chrome.runtime.id)).toBe(id);
+    // Unpacked file replacement alone can retain Chrome's cached worker code.
+    // Exercise Chrome's real reload lifecycle, as required by the install guide.
+    const manager = await harness.context.newPage();
+    await manager.goto('chrome://extensions');
+    const devMode = manager.locator('extensions-toolbar #devMode');
+    if ((await devMode.getAttribute('aria-pressed')) !== 'true') await devMode.click();
+    const replacement = harness.context.waitForEvent('serviceworker');
+    await manager.locator(`extensions-item[id="${id}"] #dev-reload-button`).click();
     const page = await harness.context.newPage();
     await page.goto(harness.optionsUrl);
+    const updated = await replacement;
+    await expect
+      .poll(() => updated.evaluate(() => chrome.runtime.getManifest().version))
+      .toBe('0.1.1');
+    expect(await updated.evaluate(() => chrome.runtime.id)).toBe(id);
     await expect(page.locator('#enabled')).toBeEnabled();
     await expect(page.locator('#enabled')).not.toBeChecked();
     // Trigger a normal settings write to verify the migrated profile persists.
@@ -99,7 +107,7 @@ test('actual 0.0.1 package upgrades in place to the candidate and preserves disa
         updated.evaluate(async () => (await chrome.storage.local.get('preferences')).preferences),
       )
       .toMatchObject({
-        schemaVersion: 3,
+        schemaVersion: 4,
         enabled: false,
         captureEnabled: false,
         defaultEffect: 'reality-shatter',

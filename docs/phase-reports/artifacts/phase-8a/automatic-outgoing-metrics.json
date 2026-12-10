@@ -1,0 +1,36 @@
+{
+  "scenario": "Native Chrome for Testing outgoing clicks on synthetic localhost fixtures",
+  "limitations": "Development software rendering. The host is mounted only after the first GPU frame; coordinator timing fields can remain zero when its playback watchdog wins. These do not certify physical hardware FPS.",
+  "measurements": [
+    {
+      "effectId": "black-hole",
+      "outcome": "navigation-requested",
+      "capture": "procedural",
+      "captureMs": 0,
+      "decodeMs": 0.09999999962747097,
+      "compileMs": 2.300000000745058,
+      "firstFrameMs": 20.200000001117587,
+      "elapsedMs": 504.59999999962747
+    },
+    {
+      "effectId": "dimensional-rift",
+      "outcome": "navigation-requested",
+      "capture": "procedural",
+      "captureMs": 0,
+      "decodeMs": 0,
+      "compileMs": 0,
+      "firstFrameMs": 0,
+      "elapsedMs": 588.4000000003725
+    },
+    {
+      "effectId": "reality-shatter",
+      "outcome": "navigation-requested",
+      "capture": "procedural",
+      "captureMs": 0,
+      "decodeMs": 0.2999999988824129,
+      "compileMs": 2.400000000372529,
+      "firstFrameMs": 24.600000001490116,
+      "elapsedMs": 372.09999999962747
+    }
+  ]
+}

@@ -210,20 +210,20 @@ Any post-commit state → COMPLETED / FAILED (never navigate again)
 
 ### 5.5 Experimental automatic outgoing mode (post-MVP gate)
 
-Do not implement global interception by default. If investigated, use optional broad permission with a separate explanation, per-site enablement, allow/deny rules and explicit user opt-in. Only consider trusted unmodified primary clicks on plain same-tab HTTP(S) anchors; skip events with `defaultPrevented`, modifiers, non-default targets, downloads, form controls, contenteditable, SPA/router handlers, `ping`, attribution, referrer-policy differences, shadow/iframe ambiguity and unknown site behavior. Event propagation order is not a reliable way to detect all JS routers; automatic support must be limited to proven cases rather than claiming semantic equivalence. Avoid `window.location` replacement of normal anchors when semantics differ. An arrival-only effect is the safe fallback. Never intercept payment, login, checkout, upload or submission actions. If correct semantics cannot be proven, keep automatic outgoing unshipped.
+Do not implement global interception by default. If investigated, use optional exact-origin host permission for screenshot-free rendering (broad screenshot access would require a separate gate) with a separate explanation, per-site enablement, allow/deny rules and explicit user opt-in. Only consider trusted unmodified primary clicks on plain same-tab HTTP(S) anchors; skip events with `defaultPrevented`, modifiers, non-default targets, downloads, form controls, contenteditable, SPA/router handlers, `ping`, attribution, referrer-policy differences, shadow/iframe ambiguity and unknown site behavior. Event propagation order is not a reliable way to detect all JS routers; automatic support must be limited to proven cases rather than claiming semantic equivalence. Avoid `window.location` replacement of normal anchors when semantics differ. An arrival-only effect is the safe fallback. Never intercept payment, login, checkout, upload or submission actions. If correct semantics cannot be proven, keep automatic outgoing unshipped.
 
 ### 5.6 Trigger support matrix
 
-| Trigger                                         | v1 behavior                                                |
-| ----------------------------------------------- | ---------------------------------------------------------- |
-| Explicit toolbar / shortcut effect              | Capture if permitted, animate in place, restore            |
-| Explicit link context menu                      | Outgoing CG, navigate once, optional approved-site arrival |
-| Native link click                               | Unchanged; optional arrival-only if new approved document  |
-| SPA route update                                | No outgoing effect; optional arrival experiment later      |
-| Reload / back / forward / typed URL             | Unchanged; arrival only where approved and not duplicated  |
-| New tab / tab switch / tab closure              | No universal transition; never block native UI             |
-| Restricted page / permission denied             | Skip, optionally show explanation in popup                 |
-| Fullscreen video, input focus, IME, hidden page | Skip or cancel effect                                      |
+| Trigger                                         | v1 behavior                                                                                |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Explicit toolbar / shortcut effect              | Capture if permitted, animate in place, restore                                            |
+| Explicit link context menu                      | Outgoing CG, navigate once, optional approved-site arrival                                 |
+| Native link click                               | Native by default; experimental Phase 8A procedural outgoing on approved source sites only |
+| SPA route update                                | No outgoing effect; optional arrival experiment later                                      |
+| Reload / back / forward / typed URL             | Unchanged; arrival only where approved and not duplicated                                  |
+| New tab / tab switch / tab closure              | No universal transition; never block native UI                                             |
+| Restricted page / permission denied             | Skip, optionally show explanation in popup                                                 |
+| Fullscreen video, input focus, IME, hidden page | Skip or cancel effect                                                                      |
 
 ## 6. Rendering engine specification
 
@@ -612,6 +612,22 @@ User requested local Phase 7 preparation on 10 December 2026 while physical/manu
 **Phase 7 status:** Local `0.1.0-beta.1` candidate prepared and verified: MIT, provisional naming, original icons/media, reproducible audited ZIP, 116 unit / 28 headless / 79 native tests, installation/persistent-profile upgrade/disable/uninstall coverage and release documentation complete. GitHub push/hosting, physical/manual Phase 6 sign-off, final publisher/name decisions, beta distribution and store review remain pending; Phase 7 itself is not marked complete. See [PROGRESS.md](PROGRESS.md) and [Phase 7 report](phase-reports/phase-7.md).
 
 **Exit gate:** beta artifact verified, release checklist signed off, no unlicensed assets or misleading claims, known issues documented. Public availability depends on store approval.
+
+### Phase 8A — Experimental left-click transitions (user-requested local scope)
+
+Requested on 10 December 2026 before public release. This bounded expansion adds a default-off left-click switch and exact-origin approvals. It does not waive Phase 6 manual gates or mark Phase 7/8 released. Automatic clicks cannot grant `activeTab`; this mode is **procedural and screenshot-free**, using existing optional host permissions only for individually approved source origins. No broad install-time access is added.
+
+Only trusted, unmodified primary clicks on ordinary same-tab HTTP(S) anchors qualify. Page-handled events, SPA/router links, same-document fragments, downloads, special referrer/target semantics, forms, shadow/frame ambiguity and sensitive contexts retain native behavior. A source-document owner bounds the delay to 700 ms, performs a single GET navigation, and rejects late worker commits. Escape, document changes and loss of focus cancel pending work. This cannot certify arbitrary site JavaScript semantics: keep experimental pending retail-site review.
+
+- [x] Add versioned default-off preferences, strict messages and independent origin approvals.
+- [x] Reuse the guarded GPU coordinator without capturing pixels; bind work to the clicked document.
+- [x] Add bounded, single-owner left-click handling, cancellation and fail-open navigation.
+- [x] Add popup/Studio enable, disable and site approval controls; preserve explicit and arrival behavior.
+- [x] Update support/privacy documentation and cover permission, navigation and lifecycle edges.
+- [x] Complete phase-end lint, types, units, built-output audits and browser validation; record actual evidence.
+- [ ] Complete manual retail-site compatibility review before treating automatic interception as production-ready.
+
+**Phase 8A status:** Local experimental implementation and automated validation passed: 119 units, 28 headless checks and 112 native Chrome checks (33 left-click cases), reproducible audited `0.1.1-beta.1` ZIP, existing renderer/resource gates preserved. Production retail-site compatibility and the existing physical/release gates remain open; full Phase 8 is not marked complete. See [Phase 8A report](phase-reports/phase-8a.md) and [PROGRESS.md](PROGRESS.md).
 
 ### Phase 8 — Post-release expansions (independently scoped)
 

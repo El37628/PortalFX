@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import type { Preferences, Quality, SettingsPatch } from '@portalfx/contracts';
 import { Badge, Button, Card, Input } from '@portalfx/ui';
+import { LeftClickSettings } from './LeftClickSettings';
 import { allowedUrl, exactOriginPattern } from '../browser/policy';
 
 export interface StudioSettingsPanelProps {
@@ -56,7 +57,8 @@ export function StudioSettingsPanel({
   const removeOrigin = async (origin: string) => {
     const pattern = exactOriginPattern(origin);
     await onAllowArrivalOrigin(origin, false);
-    if (pattern) await chrome.permissions.remove({ origins: [pattern] }).catch(() => undefined);
+    if (pattern && !preferences.leftClickOrigins.includes(origin))
+      await chrome.permissions.remove({ origins: [pattern] }).catch(() => undefined);
     setOriginStatus(`Removed arrival access for ${origin}.`);
   };
 
@@ -105,7 +107,7 @@ export function StudioSettingsPanel({
                 {preferences.enabled ? 'Explicit playback enabled' : 'Extension paused'}
               </div>
               <p className="text-xs text-muted-foreground">
-                Master switch for toolbar, command, context menu, and approved arrivals.
+                Master switch for explicit playback, approved arrivals and left-click effects.
               </p>
             </div>
             <input
@@ -242,6 +244,13 @@ export function StudioSettingsPanel({
         </div>
       </Card>
 
+      <LeftClickSettings
+        preferences={preferences}
+        pending={pending}
+        onUpdate={onUpdate}
+        onRefresh={onRefresh}
+      />
+
       <Card aria-labelledby="studio-actions-heading" className="space-y-3 p-5">
         <h2 id="studio-actions-heading" className="text-lg font-semibold tracking-tight">
           Action map &amp; browser guarantees
@@ -282,8 +291,9 @@ export function StudioSettingsPanel({
               <Badge variant="outline">Skipped cleanly</Badge>
             </div>
             <p className="mt-1 text-muted-foreground">
-              Ordinary clicks keep native behavior. Restricted pages and known sensitive contexts
-              are skipped; safety checks cannot identify every private page.
+              Without left-click opt-in, ordinary clicks keep native behavior. Restricted pages and
+              known sensitive contexts are skipped; safety checks cannot identify every private
+              page.
             </p>
           </div>
         </div>
@@ -300,7 +310,7 @@ export function StudioSettingsPanel({
           </h2>
           <p className="text-xs text-muted-foreground">
             Arrival permissions are requested strictly for the exact origin you submit. Exclusions
-            override playback and arrival on listed origins.
+            override all browser effects on listed origins.
           </p>
         </div>
 

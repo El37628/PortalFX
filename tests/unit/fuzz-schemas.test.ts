@@ -188,10 +188,10 @@ describe('schema and URL policy adversarial fuzzing', () => {
       const recovered = readPreferences(sample);
       expect(recovered.status).toBe('recovered');
       expect(recovered.value.enabled).toBe(false);
-      expect(recovered.value.schemaVersion).toBe(3);
+      expect(recovered.value.schemaVersion).toBe(4);
       expect(preferencesSchema.safeParse(recovered.value).success).toBe(true);
     }
-    expect(readPreferences({ schemaVersion: 4, enabled: true }).value.enabled).toBe(false);
+    expect(readPreferences({ schemaVersion: 5, enabled: true }).value.enabled).toBe(false);
     expect(readPreferences({ schemaVersion: 0, enabled: true }).value.enabled).toBe(false);
   });
 

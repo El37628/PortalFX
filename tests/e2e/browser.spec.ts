@@ -45,7 +45,7 @@ test('production extension loads with least privilege and recovers corrupt prefe
       worker.evaluate(async () => (await chrome.storage.local.get('preferences')).preferences),
     )
     .toMatchObject({
-      schemaVersion: 3,
+      schemaVersion: 4,
       enabled: true,
       arrivalOrigins: [],
       captureEnabled: true,

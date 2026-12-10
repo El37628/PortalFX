@@ -56,7 +56,7 @@ test('onboarding dismisses persistently and WebGL loads lazily only while visibl
     const stored = await worker.evaluate(
       async () => (await chrome.storage.local.get('preferences')).preferences,
     );
-    expect(stored).toMatchObject({ schemaVersion: 3, onboardingDismissed: true });
+    expect(stored).toMatchObject({ schemaVersion: 4, onboardingDismissed: true });
   } finally {
     await context.close();
   }
@@ -172,7 +172,7 @@ test('popup stays lightweight, keyboard-accessible, and updates settings cleanly
         worker.evaluate(async () => (await chrome.storage.local.get('preferences')).preferences),
       )
       .toMatchObject({
-        schemaVersion: 3,
+        schemaVersion: 4,
         defaultEffect: 'black-hole',
         quality: 'medium',
         sound: { enabled: true },

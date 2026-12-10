@@ -1,0 +1,457 @@
+import { expect, test, type Page, type Worker } from '@playwright/test';
+import { defaults } from '@portalfx/contracts';
+import {
+  launchExtension,
+  native,
+  nativeFocus,
+  nativeKeys,
+  type ExtensionHarness,
+} from './support/extension';
+
+interface Observations {
+  captures: number;
+  plays: { stage: string; pixels: boolean }[];
+  commits: number;
+  delayReads: boolean;
+  delayCommit: boolean;
+  delayRenderer: boolean;
+  checks: number;
+}
+async function instrument(worker: Worker) {
+  await worker.evaluate(() => {
+    const state: Observations = {
+      captures: 0,
+      plays: [],
+      commits: 0,
+      delayReads: false,
+      delayCommit: false,
+      delayRenderer: false,
+      checks: 0,
+    };
+    Object.defineProperty(globalThis, 'leftClickEvidence', { value: state });
+    const capture = chrome.tabs.captureVisibleTab.bind(chrome.tabs);
+    Object.defineProperty(chrome.tabs, 'captureVisibleTab', {
+      value: (...args: Parameters<typeof capture>) => {
+        state.captures++;
+        return capture(...args);
+      },
+    });
+    const send = chrome.tabs.sendMessage.bind(chrome.tabs);
+    Object.defineProperty(chrome.tabs, 'sendMessage', {
+      value: async (
+        tabId: number,
+        message: { type?: string; stage?: string; pixels?: string },
+        options?: chrome.tabs.MessageSendOptions,
+      ) => {
+        if (message.type === 'play')
+          state.plays.push({ stage: message.stage!, pixels: Boolean(message.pixels) });
+        if (message.type === 'left-click-check') state.checks++;
+        if (message.type === 'left-click-commit') {
+          state.commits++;
+          if (state.delayCommit) await new Promise((resolve) => setTimeout(resolve, 1100));
+        }
+        return send(tabId, message, options);
+      },
+    });
+    const get = chrome.storage.local.get.bind(chrome.storage.local);
+    Object.defineProperty(chrome.storage.local, 'get', {
+      value: async (keys: string) => {
+        if (state.delayReads) await new Promise((resolve) => setTimeout(resolve, 1500));
+        return get(keys);
+      },
+    });
+    const execute = chrome.scripting.executeScript.bind(chrome.scripting);
+    Object.defineProperty(chrome.scripting, 'executeScript', {
+      value: async (injection: chrome.scripting.ScriptInjection<unknown[], unknown>) => {
+        if (state.delayRenderer && injection.files?.includes('content-scripts/overlay.js'))
+          await new Promise((resolve) => setTimeout(resolve, 1100));
+        return execute(injection);
+      },
+    });
+  });
+}
+async function observations(worker: Worker) {
+  return worker.evaluate(
+    () => (globalThis as typeof globalThis & { leftClickEvidence: Observations }).leftClickEvidence,
+  );
+}
+async function setFault(worker: Worker, fault: 'delayReads' | 'delayCommit' | 'delayRenderer') {
+  await worker.evaluate((fault) => {
+    (globalThis as typeof globalThis & { leftClickEvidence: Observations }).leftClickEvidence[
+      fault
+    ] = true;
+  }, fault);
+}
+async function grant(h: ExtensionHarness, enabled = true) {
+  const studio = await h.context.newPage();
+  await studio.goto(h.optionsUrl);
+  await expect(studio.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
+  if (enabled) await studio.getByLabel('Enable left-click effects', { exact: true }).check();
+  await expect(studio.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
+  await nativeFocus(studio);
+  await studio
+    .getByRole('textbox', { name: 'Left-click origin', exact: true })
+    .fill('http://localhost:4173');
+  await studio.getByRole('button', { name: 'Allow left-click site', exact: true }).click();
+  await studio.waitForTimeout(1100);
+  nativeKeys('Tab', 'Return');
+  await expect(
+    studio.getByRole('status').filter({ hasText: 'Left-click site approved:' }),
+  ).toBeVisible();
+  return studio;
+}
+async function source(h: ExtensionHarness, path = '/') {
+  const page = await h.context.newPage();
+  await page.goto(`http://localhost:4173${path}`);
+  await nativeFocus(page);
+  // Await the isolated loader's real worker handshake, without synthesizing a click.
+  await page.waitForTimeout(150);
+  return page;
+}
+function countNavigation(page: Page) {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame())
+      requests.push(request.url());
+  });
+  return requests;
+}
+
+test.describe('experimental left-click mode in real Chrome with native permission prompts', () => {
+  test.skip(!native, 'Requires X11 and real Chrome host-permission approval; no mocked grants.');
+  let h: ExtensionHarness;
+  test.beforeEach(async () => {
+    h = await launchExtension();
+    await instrument(h.worker);
+  });
+  test.afterEach(async () => {
+    await h.context.close();
+  });
+
+  for (const effect of ['black-hole', 'dimensional-rift', 'reality-shatter'] as const) {
+    test(`${effect}: approved trusted left click runs a screenshot-free GPU outgoing effect and one GET`, async () => {
+      await grant(h);
+      await h.worker.evaluate((preferences) => chrome.storage.local.set({ preferences }), {
+        ...defaults,
+        leftClickEnabled: true,
+        leftClickOrigins: ['http://localhost:4173'],
+        defaultEffect: effect,
+      });
+      const page = await source(h);
+      const requests = countNavigation(page);
+      await page.locator('#ordinary').click({ noWaitAfter: true });
+      await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+      await expect(page).toHaveURL('http://localhost:4174/destination');
+      expect(requests).toEqual(['http://localhost:4174/destination']);
+      const state = await observations(h.worker);
+      expect(state.captures).toBe(0);
+      expect(state.plays).toEqual([{ stage: 'outgoing', pixels: false }]);
+      const result = await h.diagnostics();
+      expect(result.capture).toBe('procedural');
+      // The host is appended only after Playback.ready renders its first GPU frame.
+      // A coordinator timeout can leave final timing metrics at zero even then.
+      console.log('Automatic outgoing metrics:', effect, JSON.stringify(result));
+      expect(
+        JSON.stringify(await h.worker.evaluate(() => chrome.storage.session.get(null))),
+      ).not.toContain('data:image');
+    });
+  }
+
+  test('origin approval with switch off and switch on without an origin grant leave native navigation intact', async () => {
+    await grant(h, false);
+    const page = await source(h);
+    await page.locator('#ordinary').click();
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    await h.worker.evaluate((preferences) => chrome.storage.local.set({ preferences }), {
+      ...defaults,
+      leftClickEnabled: true,
+    });
+    await page.goto('http://localhost:4173');
+    await nativeFocus(page);
+    await page.locator('#ordinary').click();
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    expect((await observations(h.worker)).plays).toEqual([]);
+    expect(await h.worker.evaluate(() => chrome.scripting.getRegisteredContentScripts())).toEqual(
+      [],
+    );
+  });
+
+  test('declining the actual site prompt adds no grant or loader', async () => {
+    const studio = await h.context.newPage();
+    await studio.goto(h.optionsUrl);
+    await nativeFocus(studio);
+    await studio
+      .getByRole('textbox', { name: 'Left-click origin', exact: true })
+      .fill('http://localhost:4173');
+    await studio.getByRole('button', { name: 'Allow left-click site', exact: true }).click();
+    await studio.waitForTimeout(1100);
+    nativeKeys('Escape');
+    await expect(
+      studio.getByRole('status').filter({ hasText: 'Permission declined' }),
+    ).toBeVisible();
+    expect((await h.worker.evaluate(() => chrome.permissions.getAll())).origins ?? []).toEqual([]);
+    expect(await h.worker.evaluate(() => chrome.scripting.getRegisteredContentScripts())).toEqual(
+      [],
+    );
+  });
+
+  test('enabling and disabling on an already-open page needs no reload', async () => {
+    const page = await h.context.newPage();
+    await page.goto('http://localhost:4173');
+    const studio = await grant(h);
+    await nativeFocus(page);
+    await page.locator('#ordinary').click({ noWaitAfter: true });
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    await nativeFocus(studio);
+    await studio.getByLabel('Enable left-click effects', { exact: true }).uncheck();
+    await expect(studio.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
+    await page.goto('http://localhost:4173');
+    await nativeFocus(page);
+    const before = (await observations(h.worker)).plays.length;
+    await page.locator('#ordinary').click();
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    expect((await observations(h.worker)).plays).toHaveLength(before);
+    expect(await h.worker.evaluate(() => chrome.scripting.getRegisteredContentScripts())).toEqual(
+      [],
+    );
+  });
+
+  for (const scenario of [
+    'spa',
+    'hash',
+    'shadow',
+    'download',
+    'new-tab',
+    'ctrl',
+    'middle',
+    'sensitive',
+    'reduced-motion',
+    'synthetic',
+    'inline',
+    'ping',
+    'referrer',
+    'base-target',
+  ] as const) {
+    test(`keeps ${scenario} native without an outgoing render`, async () => {
+      await grant(h);
+      const page = await source(h, scenario === 'sensitive' ? '/sensitive-form' : '/');
+      if (scenario === 'reduced-motion') await page.emulateMedia({ reducedMotion: 'reduce' });
+      if (scenario === 'hash')
+        await page
+          .locator('#ordinary')
+          .evaluate((link) => link.setAttribute('href', '#native-anchor'));
+      if (scenario === 'inline')
+        await page.locator('#ordinary').evaluate((link) => link.setAttribute('onclick', 'void 0'));
+      if (scenario === 'ping')
+        await page.locator('#ordinary').evaluate((link) => link.setAttribute('ping', '/ping'));
+      if (scenario === 'referrer')
+        await page
+          .locator('#ordinary')
+          .evaluate((link) => link.setAttribute('referrerpolicy', 'no-referrer'));
+      if (scenario === 'new-tab')
+        await page.locator('#ordinary').evaluate((link) => link.setAttribute('target', '_blank'));
+      if (scenario === 'base-target')
+        await page.evaluate(() => {
+          const base = document.createElement('base');
+          base.target = '_blank';
+          document.head.append(base);
+        });
+      if (scenario === 'download')
+        await page.locator('#ordinary').evaluate((link) => {
+          link.setAttribute('href', '/download');
+          link.setAttribute('download', 'fixture.txt');
+        });
+      const link = page.locator(
+        scenario === 'spa' ? '#spa' : scenario === 'shadow' ? '#shadow a' : '#ordinary',
+      );
+      if (scenario === 'synthetic')
+        await link.evaluate((node) => (node as HTMLAnchorElement).click());
+      else
+        await link.click({
+          ...(scenario === 'ctrl' ? { modifiers: ['Control' as const] } : {}),
+          ...(scenario === 'middle' ? { button: 'middle' as const } : {}),
+        });
+      await page.waitForTimeout(850);
+      expect((await observations(h.worker)).plays).toEqual([]);
+      if (scenario === 'spa') await expect(page).toHaveURL('http://localhost:4173/spa-route');
+      if (scenario === 'hash') await expect(page).toHaveURL('http://localhost:4173/#native-anchor');
+      if (['new-tab', 'base-target', 'ctrl', 'middle'].includes(scenario)) {
+        expect(page.url()).toBe('http://localhost:4173/');
+        expect(
+          h.context.pages().some((tab) => tab.url() === 'http://localhost:4174/destination'),
+        ).toBe(true);
+      }
+    });
+  }
+
+  for (const fault of ['delayReads', 'delayRenderer', 'delayCommit'] as const) {
+    test(`${fault}: a stalled worker or late renderer/commit cannot strand or duplicate the GET`, async () => {
+      await grant(h);
+      const page = await source(h);
+      const requests = countNavigation(page);
+      await setFault(h.worker, fault);
+      const start = Date.now();
+      await page.locator('#ordinary').click({ noWaitAfter: true });
+      await expect(page).toHaveURL('http://localhost:4174/destination');
+      expect(Date.now() - start).toBeLessThan(1200);
+      await page.waitForTimeout(1600);
+      expect(requests).toEqual(['http://localhost:4174/destination']);
+      expect((await observations(h.worker)).captures).toBe(0);
+      await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+    });
+  }
+
+  for (const cancellation of [
+    'Escape',
+    'tab-switch',
+    'href-change',
+    'disable',
+    'revoke',
+    'exclude',
+  ] as const) {
+    test(`${cancellation} cancels or safely settles a pending click`, async () => {
+      await grant(h);
+      const page = await source(h);
+      await setFault(h.worker, 'delayRenderer');
+      const requests = countNavigation(page);
+      await page.locator('#ordinary').click({ noWaitAfter: true });
+      await expect.poll(async () => (await observations(h.worker)).checks).toBeGreaterThan(0);
+      if (cancellation === 'Escape') await page.keyboard.press('Escape');
+      if (cancellation === 'tab-switch') {
+        const other = await h.context.newPage();
+        await other.goto('about:blank');
+        await nativeFocus(other);
+      }
+      if (cancellation === 'href-change')
+        await page
+          .locator('#ordinary')
+          .evaluate((link) => link.setAttribute('href', 'http://localhost:4174/changed'));
+      if (cancellation === 'disable' || cancellation === 'exclude')
+        await h.worker.evaluate(
+          ({ defaults, cancellation }) =>
+            chrome.storage.local.set({
+              preferences: {
+                ...defaults,
+                leftClickEnabled: cancellation !== 'disable',
+                leftClickOrigins: ['http://localhost:4173'],
+                siteRules:
+                  cancellation === 'exclude'
+                    ? [{ origin: 'http://localhost:4173', excluded: true }]
+                    : [],
+              },
+            }),
+          { defaults, cancellation },
+        );
+      if (cancellation === 'revoke')
+        await h.worker.evaluate(() =>
+          chrome.permissions.remove({ origins: ['http://localhost:4173/*'] }),
+        );
+      await page.waitForTimeout(1800);
+      if (['disable', 'revoke', 'exclude'].includes(cancellation))
+        expect(requests).toEqual(['http://localhost:4174/destination']);
+      else {
+        expect(requests).toEqual([]);
+        expect(page.url()).toBe('http://localhost:4173/');
+      }
+      await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+      if (['disable', 'revoke', 'exclude'].includes(cancellation))
+        expect(
+          await h.worker.evaluate(() => chrome.scripting.getRegisteredContentScripts()),
+        ).toEqual([]);
+    });
+  }
+
+  test('an unowned request and commit cannot navigate', async () => {
+    await grant(h);
+    const page = await source(h);
+    const result = await h.worker.evaluate(async () => {
+      const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0]!;
+      return chrome.scripting.executeScript({
+        target: { tabId: tab.id! },
+        world: 'ISOLATED',
+        func: () =>
+          chrome.runtime.sendMessage({
+            v: 1,
+            type: 'left-click',
+            requestId: crypto.randomUUID(),
+            target: 'http://localhost:4174/destination',
+            createdAt: Date.now(),
+          }),
+      });
+    });
+    expect(result[0]?.result).toMatchObject({ ok: true });
+    await h.worker.evaluate(async () => {
+      const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0]!;
+      return chrome.tabs.sendMessage(
+        tab.id!,
+        {
+          v: 1,
+          type: 'left-click-commit',
+          requestId: crypto.randomUUID(),
+          target: 'http://localhost:4174/destination',
+        },
+        { frameId: 0 },
+      );
+    });
+    await page.waitForTimeout(850);
+    expect(page.url()).toBe('http://localhost:4173/');
+    expect((await observations(h.worker)).plays).toEqual([]);
+  });
+
+  test('actual worker termination releases the held GET exactly once', async () => {
+    await grant(h);
+    const page = await source(h);
+    const requests = countNavigation(page);
+    await setFault(h.worker, 'delayReads');
+    const cdp = await h.context.browser()!.newBrowserCDPSession();
+    const target = (await cdp.send('Target.getTargets')).targetInfos.find(
+      (item) => item.type === 'service_worker' && item.url === h.worker.url(),
+    );
+    await page.locator('#ordinary').click({ noWaitAfter: true });
+    await cdp.send('Target.closeTarget', { targetId: target!.targetId });
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    await page.waitForTimeout(900);
+    expect(requests).toEqual(['http://localhost:4174/destination']);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+    await cdp.detach();
+  });
+
+  test('permission is shared safely with arrivals and the master pause disarms both modes', async () => {
+    const studio = await grant(h);
+    await studio.locator('#origin').fill('http://localhost:4173');
+    await studio.getByRole('button', { name: 'Allow arrival', exact: true }).click();
+    await expect(studio.locator('#status')).toContainText('Arrival enabled');
+    await studio.getByRole('button', { name: 'Remove left-click site', exact: true }).click();
+    await expect
+      .poll(() => h.worker.evaluate(() => chrome.scripting.getRegisteredContentScripts()))
+      .toMatchObject([{ id: 'portalfx-arrival-v1' }]);
+    expect((await h.worker.evaluate(() => chrome.permissions.getAll())).origins).toContain(
+      'http://localhost:4173/*',
+    );
+    await studio.locator('#enabled').uncheck();
+    await expect
+      .poll(() => h.worker.evaluate(() => chrome.scripting.getRegisteredContentScripts()))
+      .toEqual([]);
+  });
+
+  test('BFCache, POST forms and unapproved destinations never replay an outgoing intent', async () => {
+    await grant(h);
+    const page = await source(h);
+    await page.locator('input[name="synthetic"]').fill('synthetic preserved value');
+    await page.getByRole('button', { name: 'Submit POST', exact: true }).click();
+    await expect(page).toHaveURL('http://localhost:4173/submit');
+    expect((await observations(h.worker)).plays).toEqual([]);
+    await page.goto('http://localhost:4174/destination');
+    await nativeFocus(page);
+    await page
+      .locator('#ordinary')
+      .evaluate((link) => link.setAttribute('href', 'http://localhost:4173/return'));
+    await page.locator('#ordinary').click();
+    await expect(page).toHaveURL('http://localhost:4173/return');
+    expect((await observations(h.worker)).plays).toEqual([]);
+    await page.goBack();
+    await page.waitForTimeout(850);
+    expect((await observations(h.worker)).plays).toEqual([]);
+  });
+});

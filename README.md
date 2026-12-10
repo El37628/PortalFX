@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/release/RELEASE_CHECKLIST.md"><img src="assets/readme/beta.svg" alt="Local beta candidate 0.1.0-beta.1" height="28" /></a>
+  <a href="docs/release/RELEASE_CHECKLIST.md"><img src="assets/readme/beta.svg" alt="Local beta candidate 0.1.1-beta.1" height="28" /></a>
   <a href="docs/permissions.md"><img src="assets/readme/chrome.svg" alt="Chrome Manifest V3" height="28" /></a>
   <a href="docs/ARCHITECTURE.md"><img src="assets/readme/webgl.svg" alt="Three.js and WebGL 2" height="28" /></a>
   <a href="docs/PRIVACY_POLICY.md"><img src="assets/readme/local.svg" alt="Local-only processing" height="28" /></a>
@@ -25,7 +25,7 @@
 </p>
 
 > [!NOTE]
-> **Local beta, not a published store release.** The `0.1.0-beta.1` candidate is verified locally. Physical GPU benchmarks and retail Chrome public-site sign-off remain pending. See the [release checklist](docs/release/RELEASE_CHECKLIST.md).
+> **Local beta, not a published store release.** Development now targets `0.1.1-beta.1` with experimental opt-in left-click effects; [Phase 8A](docs/phase-reports/phase-8a.md) records validation. The earlier `0.1.0-beta.1` candidate is verified locally. Physical GPU benchmarks and retail Chrome public-site sign-off remain pending. See the [release checklist](docs/release/RELEASE_CHECKLIST.md).
 
 <a id="effects"></a>
 
@@ -74,7 +74,7 @@ pnpm fixtures
 3. Open `http://localhost:4173`, then click **Play on this page** in the toolbar popup.
 4. Open **Studio** to explore all three effects, customize parameters and review capture/site controls.
 
-The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
+The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/portalfx-0.1.1-beta.1-chrome.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
 
 | Action                           | Trigger                                                                                     |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -82,15 +82,16 @@ The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/
 | **Direct playback**              | **Ctrl+Shift+Y**, or Command on macOS; resolve conflicts at `chrome://extensions/shortcuts` |
 | **Open a supported link**        | Link context menu → **PortalFX: open link in this tab**                                     |
 | **Cancel before a link commits** | **Escape**                                                                                  |
+| **Animate left-click links**     | Popup or Studio → **Left-click effects (experimental)** → approve each source site          |
 | **Enable optional arrival**      | Studio → grant access to one exact origin                                                   |
 
 ## <img src="assets/readme/icons/shield.svg" width="20" height="20" alt="" /> Your page stays on your device
 
 Explicit playback can process **one visible page frame in transient memory** when page pixels are enabled. Frames are never saved or uploaded by the extension. Turn off **Use page pixels** for procedural rendering, or exclude a site entirely.
 
-There are no accounts, servers, analytics or external runtime requests. Install-time permissions are limited to `activeTab`, `scripting`, `storage` and `contextMenus`. Optional arrival is screenshot-free and requires an exact-origin grant you can revoke.
+There are no accounts, servers, analytics or external runtime requests. Install-time permissions are limited to `activeTab`, `scripting`, `storage` and `contextMenus`. Optional arrival and experimental left-click effects are screenshot-free, with independent approvals and revocable exact-origin access.
 
-**Ordinary browsing stays native.** PortalFX does not animate every click, intercept SPA routes, replay forms or promise a seamless canvas across origins. Unsupported contexts skip safely. Sensitive-page checks cannot identify every private page; capture opt-out and exclusions remain available. Shadow DOM provides style isolation, not a privacy boundary.
+**Ordinary browsing stays native by default.** Enable experimental left-click effects and approve a site to animate its eligible same-tab links. Ctrl/Cmd-click, middle-click, downloads and page-handled links retain native behavior. Left-click effects use procedural graphics without screenshots. PortalFX does not replay forms or promise a seamless canvas across origins. Unsupported contexts skip safely. Sensitive-page checks cannot identify every private page; capture opt-out and exclusions remain available. Shadow DOM provides style isolation, not a privacy boundary.
 
 [Privacy policy](docs/PRIVACY_POLICY.md) · [Permissions and support matrix](docs/permissions.md) · [Known limitations](docs/release/KNOWN_ISSUES.md)
 

@@ -1,0 +1,186 @@
+import { defineContentScript } from 'wxt/utils/define-content-script';
+import {
+  clickRequestId,
+  clickedAnchor,
+  eligibleAnchor,
+  leftClickBudgetMs,
+} from '../browser/left-click';
+import { controllerKey, type ControllerWorld } from '../browser/controller';
+
+export default defineContentScript({
+  registration: 'runtime',
+  runAt: 'document_start',
+  main(ctx) {
+    if (window !== window.top) return;
+    const key = Symbol.for('portalfx.left-click.v1');
+    const world = globalThis as typeof globalThis & { [key]?: boolean };
+    if (world[key]) return;
+    world[key] = true;
+    let enabled = false,
+      respectReducedMotion = true,
+      refreshId = 0;
+    let pending:
+      | {
+          id: string;
+          href: string;
+          target: string;
+          anchor: HTMLAnchorElement;
+          timer: ReturnType<typeof setTimeout>;
+          expiresAt: number;
+        }
+      | undefined;
+    const stop = () => {
+      if (!pending) return;
+      clearTimeout(pending.timer);
+      pending = undefined;
+      (globalThis as ControllerWorld)[controllerKey]?.dispose();
+    };
+    const valid = () =>
+      Boolean(
+        pending &&
+        location.href === pending.href &&
+        document.hasFocus() &&
+        document.visibilityState === 'visible' &&
+        pending.anchor.href === pending.target &&
+        eligibleAnchor(pending.anchor, respectReducedMotion),
+      );
+    const navigate = () => {
+      if (!valid() || !pending) {
+        stop();
+        return false;
+      }
+      const target = pending.target;
+      stop(); // Settle before navigation; neither a timeout nor a late commit can repeat it.
+      location.assign(target);
+      return true;
+    };
+    const refresh = async () => {
+      const id = ++refreshId;
+      enabled = false;
+      // Disabling or changing configuration restores the intercepted GET when
+      // its source is still valid. Escape/blur/pagehide explicitly cancel it.
+      if (pending) navigate();
+      try {
+        const config: unknown = await chrome.runtime.sendMessage({
+          v: 1,
+          type: 'left-click-config',
+        });
+        if (
+          id !== refreshId ||
+          !config ||
+          typeof config !== 'object' ||
+          !('enabled' in config) ||
+          !('respectReducedMotion' in config)
+        )
+          return;
+        enabled = config.enabled === true;
+        respectReducedMotion = config.respectReducedMotion !== false;
+      } catch {
+        enabled = false;
+      }
+    };
+    const listener: Parameters<typeof chrome.runtime.onMessage.addListener>[0] = (
+      raw: unknown,
+      sender,
+      respond,
+    ) => {
+      if (
+        sender.id !== chrome.runtime.id ||
+        sender.tab ||
+        !raw ||
+        typeof raw !== 'object' ||
+        !('v' in raw) ||
+        raw.v !== 1 ||
+        !('type' in raw)
+      )
+        return;
+      if (raw.type === 'left-click-refresh') {
+        void refresh().then(() => respond({ ok: true }));
+        return true;
+      }
+      if (raw.type !== 'left-click-check' && raw.type !== 'left-click-commit') return;
+      if (
+        !pending ||
+        !('requestId' in raw) ||
+        raw.requestId !== pending.id ||
+        !('target' in raw) ||
+        raw.target !== pending.target ||
+        Date.now() >= pending.expiresAt ||
+        !valid()
+      ) {
+        respond({ ok: false });
+        return;
+      }
+      respond({ ok: raw.type === 'left-click-check' ? true : navigate() });
+    };
+    chrome.runtime.onMessage.addListener(listener);
+    ctx.addEventListener(window, 'click', (event) => {
+      // A second click cancels the held intent and keeps its own native action.
+      if (pending) {
+        stop();
+        return;
+      }
+      if (!enabled || !document.hasFocus()) return;
+      const anchor = clickedAnchor(event, respectReducedMotion);
+      if (!anchor) return;
+      const id = clickRequestId(),
+        createdAt = Date.now();
+      event.preventDefault();
+      pending = {
+        id,
+        href: location.href,
+        target: anchor.href,
+        anchor,
+        expiresAt: createdAt + leftClickBudgetMs,
+        timer: setTimeout(navigate, leftClickBudgetMs),
+      };
+      void chrome.runtime
+        .sendMessage({ v: 1, type: 'left-click', requestId: id, target: anchor.href, createdAt })
+        .then((response: unknown) => {
+          if (pending?.id !== id) return;
+          if (
+            response &&
+            typeof response === 'object' &&
+            'cancelled' in response &&
+            response.cancelled === true
+          )
+            stop();
+          else navigate();
+        })
+        .catch(() => {
+          if (pending?.id === id) navigate();
+        });
+    });
+    ctx.addEventListener(window, 'keydown', (event) => {
+      if (event.key === 'Escape') stop();
+    });
+    for (const type of [
+      'blur',
+      'pagehide',
+      'popstate',
+      'hashchange',
+      'scroll',
+      'resize',
+      'compositionstart',
+    ] as const)
+      ctx.addEventListener(window, type, stop);
+    ctx.addEventListener(matchMedia('(prefers-reduced-motion: reduce)'), 'change', () => {
+      if (respectReducedMotion) stop();
+    });
+    ctx.addEventListener(document, 'visibilitychange', () => {
+      if (document.visibilityState !== 'visible') stop();
+    });
+    ctx.addEventListener(window, 'pageshow', () => {
+      stop();
+      void refresh();
+    });
+    ctx.onInvalidated(() => {
+      if (pending) navigate();
+      enabled = false;
+      ++refreshId;
+      chrome.runtime.onMessage.removeListener(listener);
+      delete world[key];
+    });
+    void refresh();
+  },
+});

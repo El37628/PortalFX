@@ -1,0 +1,33 @@
+{
+  "version": "0.1.1-beta.1",
+  "unit": {
+    "files": 12,
+    "passed": 119
+  },
+  "headless": {
+    "startTime": "2026-12-10T03:20:17.145Z",
+    "duration": 73042.79,
+    "expected": 28,
+    "skipped": 84,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "native": {
+    "startTime": "2026-12-10T03:21:43.349Z",
+    "duration": 379553.87600000005,
+    "expected": 112,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "zip": {
+    "bytes": 557475,
+    "entries": 20,
+    "sha256": "b6e7cf45d3bded904e204a5698bb9676186b1524e229b3691a3260c6897a5b3e"
+  },
+  "manualPending": [
+    "Representative retail Chrome public-site compatibility",
+    "Physical reference-hardware GPU benchmarks",
+    "Existing Phase 7 release decisions and approval"
+  ]
+}

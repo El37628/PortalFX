@@ -25,7 +25,7 @@ test('Studio preserves migrated preferences, saves selection and can disable pix
         worker.evaluate(async () => (await chrome.storage.local.get('preferences')).preferences),
       )
       .toMatchObject({
-        schemaVersion: 3,
+        schemaVersion: 4,
         enabled: false,
         defaultEffect: 'black-hole',
         captureEnabled: false,
@@ -52,7 +52,7 @@ test('popup loads stored enabled state and exposes its local Studio action', asy
     const page = await context.newPage();
     await page.goto(worker.url().replace('/background.js', '/popup.html'));
     await expect(page.getByRole('button', { name: /Play on this page/ })).toBeEnabled();
-    await page.getByLabel('Enable explicit effects').uncheck();
+    await page.getByLabel('Enable PortalFX').uncheck();
     await expect(page.getByRole('button', { name: /Play on this page/ })).toBeDisabled();
     await expect(page.getByRole('button', { name: 'Open Studio' })).toBeVisible();
   } finally {

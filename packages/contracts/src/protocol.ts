@@ -21,6 +21,19 @@ export const probeSchema = z.strictObject({
   viewport: viewportSchema,
 });
 export const contentMessageSchema = z.discriminatedUnion('type', [
+  z.strictObject({ v: z.literal(1), type: z.literal('left-click-refresh') }),
+  z.strictObject({
+    v: z.literal(1),
+    type: z.literal('left-click-check'),
+    requestId: id,
+    target: url,
+  }),
+  z.strictObject({
+    v: z.literal(1),
+    type: z.literal('left-click-commit'),
+    requestId: id,
+    target: url,
+  }),
   z.strictObject({
     v: z.literal(1),
     type: z.literal('probe'),
@@ -69,6 +82,20 @@ export const resultSchema = z.strictObject({
   firstFrameMs: z.number().nonnegative(),
 });
 export const workerMessageSchema = z.discriminatedUnion('type', [
+  z.strictObject({ v: z.literal(1), type: z.literal('left-click-config') }),
+  z.strictObject({
+    v: z.literal(1),
+    type: z.literal('left-click'),
+    requestId: id,
+    target: url,
+    createdAt: z.number().int().positive(),
+  }),
+  z.strictObject({
+    v: z.literal(1),
+    type: z.literal('left-click-rule'),
+    origin: url,
+    enabled: z.boolean(),
+  }),
   z.strictObject({
     v: z.literal(1),
     type: z.literal('arrival'),

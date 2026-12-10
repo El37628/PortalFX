@@ -7,9 +7,9 @@ export default defineConfig({
   vite: () => ({ plugins: [tailwindcss()] }),
   manifest: {
     name: 'PortalFX — Cinematic page effects',
-    version_name: '0.1.0-beta.1',
+    version_name: '0.1.1-beta.1',
     description:
-      'Three local cinematic page effects. Play explicitly, open a link once, or enable a screenshot-free arrival reveal on chosen sites.',
+      'Local cinematic page effects. Explicit playback, approved arrivals, and experimental opt-in left-click transitions.',
     minimum_chrome_version: '120',
     permissions: ['activeTab', 'scripting', 'storage', 'contextMenus'],
     optional_host_permissions: ['http://*/*', 'https://*/*'],
