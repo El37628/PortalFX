@@ -116,12 +116,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 526,
+                  "duration": 575,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:24.338Z",
+                  "startTime": "2026-12-10T14:53:00.470Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -131,7 +131,7 @@
           ],
           "id": "fbeac1b2decfba2c3acd-8d6b203e958220efbb5a",
           "file": "browser.spec.ts",
-          "line": 25,
+          "line": 23,
           "column": 1
         },
         {
@@ -150,12 +150,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 624,
+                  "duration": 517,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:24.891Z",
+                  "startTime": "2026-12-10T14:53:01.072Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -165,7 +165,7 @@
           ],
           "id": "fbeac1b2decfba2c3acd-d111ad84da2faf3d9fe9",
           "file": "browser.spec.ts",
-          "line": 57,
+          "line": 50,
           "column": 1
         }
       ],
@@ -173,7 +173,7 @@
         {
           "title": "native Chromium UI (Linux X11 + xdotool)",
           "file": "browser.spec.ts",
-          "line": 73,
+          "line": 66,
           "column": 6,
           "specs": [
             {
@@ -189,7 +189,7 @@
                       "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
+                        "line": 67,
                         "column": 8
                       }
                     }
@@ -207,14 +207,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.525Z",
+                      "startTime": "2026-12-10T14:53:01.599Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
+                            "line": 67,
                             "column": 8
                           }
                         }
@@ -227,11 +227,11 @@
               ],
               "id": "fbeac1b2decfba2c3acd-a3299b8836dbe8d5521c",
               "file": "browser.spec.ts",
-              "line": 79,
+              "line": 72,
               "column": 3
             },
             {
-              "title": "real link context menu commits once across origins",
+              "title": "Escape cancels an in-place shortcut effect immediately",
               "ok": true,
               "tags": [],
               "tests": [
@@ -243,7 +243,7 @@
                       "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
+                        "line": 67,
                         "column": 8
                       }
                     }
@@ -261,14 +261,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.525Z",
+                      "startTime": "2026-12-10T14:53:01.599Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
+                            "line": 67,
                             "column": 8
                           }
                         }
@@ -279,63 +279,9 @@
                   "status": "skipped"
                 }
               ],
-              "id": "fbeac1b2decfba2c3acd-6995bf5d91b088f4beb9",
+              "id": "fbeac1b2decfba2c3acd-46f1bee2677a3ea503c7",
               "file": "browser.spec.ts",
-              "line": 100,
-              "column": 3
-            },
-            {
-              "title": "Escape cancels a context-menu link before commit",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.525Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "fbeac1b2decfba2c3acd-792242903639d4cdb666",
-              "file": "browser.spec.ts",
-              "line": 118,
+              "line": 93,
               "column": 3
             },
             {
@@ -351,7 +297,7 @@
                       "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
+                        "line": 67,
                         "column": 8
                       }
                     }
@@ -369,14 +315,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.526Z",
+                      "startTime": "2026-12-10T14:53:01.599Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
+                            "line": 67,
                             "column": 8
                           }
                         }
@@ -389,7 +335,7 @@
               ],
               "id": "fbeac1b2decfba2c3acd-51b0c61e0027235c2c3f",
               "file": "browser.spec.ts",
-              "line": 129,
+              "line": 105,
               "column": 3
             },
             {
@@ -405,7 +351,7 @@
                       "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
+                        "line": 67,
                         "column": 8
                       }
                     }
@@ -423,14 +369,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.526Z",
+                      "startTime": "2026-12-10T14:53:01.599Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
+                            "line": 67,
                             "column": 8
                           }
                         }
@@ -443,7 +389,7 @@
               ],
               "id": "fbeac1b2decfba2c3acd-a3112027feaada9e1ff1",
               "file": "browser.spec.ts",
-              "line": 153,
+              "line": 129,
               "column": 3
             },
             {
@@ -459,7 +405,7 @@
                       "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
+                        "line": 67,
                         "column": 8
                       }
                     }
@@ -477,14 +423,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.526Z",
+                      "startTime": "2026-12-10T14:53:01.599Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
+                            "line": 67,
                             "column": 8
                           }
                         }
@@ -497,223 +443,7 @@
               ],
               "id": "fbeac1b2decfba2c3acd-bef051c4707ec91a3775",
               "file": "browser.spec.ts",
-              "line": 175,
-              "column": 3
-            },
-            {
-              "title": "explicit redirect destination is requested once and does not strand an overlay",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.526Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "fbeac1b2decfba2c3acd-b3eeb807171fa85e9fa4",
-              "file": "browser.spec.ts",
-              "line": 214,
-              "column": 5
-            },
-            {
-              "title": "explicit slow destination is requested once and does not strand an overlay",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.526Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "fbeac1b2decfba2c3acd-48db890a90ad37f70423",
-              "file": "browser.spec.ts",
-              "line": 214,
-              "column": 5
-            },
-            {
-              "title": "explicit fail destination is requested once and does not strand an overlay",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.526Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "fbeac1b2decfba2c3acd-c19e408584704891350d",
-              "file": "browser.spec.ts",
-              "line": 214,
-              "column": 5
-            },
-            {
-              "title": "terminating the worker during outgoing playback never replays navigation",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                        "line": 74,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.526Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Run PORTALFX_NATIVE_UI=1 pnpm test:e2e with DISPLAY and xdotool; no mocked activeTab grants.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/browser.spec.ts",
-                            "line": 74,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "fbeac1b2decfba2c3acd-778c00cdf58f83547fb8",
-              "file": "browser.spec.ts",
-              "line": 268,
+              "line": 151,
               "column": 3
             }
           ]
@@ -749,12 +479,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2706,
+                      "duration": 2686,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:25.560Z",
+                      "startTime": "2026-12-10T14:53:01.620Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -783,12 +513,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3301,
+                      "duration": 3277,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:28.332Z",
+                      "startTime": "2026-12-10T14:53:04.370Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -817,12 +547,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2060,
+                      "duration": 2105,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:31.642Z",
+                      "startTime": "2026-12-10T14:53:09.556Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -851,12 +581,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 771,
+                      "duration": 809,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:33.713Z",
+                      "startTime": "2026-12-10T14:53:11.671Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -885,12 +615,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 19378,
+                      "duration": 19387,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:34.492Z",
+                      "startTime": "2026-12-10T14:53:12.489Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -942,7 +672,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:56.229Z",
+                      "startTime": "2026-12-10T14:53:31.887Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -991,12 +721,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 804,
+                  "duration": 840,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:56.236Z",
+                  "startTime": "2026-12-10T14:53:31.895Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1025,12 +755,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 416,
+                  "duration": 442,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:57.046Z",
+                  "startTime": "2026-12-10T14:53:32.741Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1059,12 +789,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 859,
+                  "duration": 811,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:57.468Z",
+                  "startTime": "2026-12-10T14:53:33.188Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1101,12 +831,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 329,
+                  "duration": 322,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:58.381Z",
+                  "startTime": "2026-12-10T14:53:34.048Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1135,12 +865,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 588,
+                  "duration": 630,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:58.715Z",
+                  "startTime": "2026-12-10T14:53:34.375Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1192,7 +922,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1246,7 +976,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1300,7 +1030,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1354,7 +1084,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1408,7 +1138,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1462,7 +1192,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1516,7 +1246,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1570,7 +1300,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1624,7 +1354,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1678,7 +1408,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.010Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1732,7 +1462,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1786,7 +1516,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1840,7 +1570,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1894,7 +1624,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1918,7 +1648,7 @@
               "column": 3
             },
             {
-              "title": "Escape during a context-menu capture cancels the link before commit",
+              "title": "Escape during a left-click capture cancels the link before commit",
               "ok": true,
               "tags": [],
               "tests": [
@@ -1948,7 +1678,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1966,7 +1696,7 @@
                   "status": "skipped"
                 }
               ],
-              "id": "4c8f7e420cc033ba00ea-6de2467cc5a4d2abce6e",
+              "id": "4c8f7e420cc033ba00ea-4161abd66060fb716192",
               "file": "integration.spec.ts",
               "line": 381,
               "column": 3
@@ -2002,7 +1732,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.308Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2022,7 +1752,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-afde70f2fef0d9e1fd84",
               "file": "integration.spec.ts",
-              "line": 394,
+              "line": 403,
               "column": 3
             },
             {
@@ -2056,7 +1786,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2076,7 +1806,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-e29ba54fa5b2051eaa83",
               "file": "integration.spec.ts",
-              "line": 417,
+              "line": 426,
               "column": 3
             },
             {
@@ -2110,7 +1840,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2130,7 +1860,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-a35978ce0bdbf30a80be",
               "file": "integration.spec.ts",
-              "line": 465,
+              "line": 474,
               "column": 3
             },
             {
@@ -2164,7 +1894,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2184,7 +1914,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-89082a0a32b75153eb5f",
               "file": "integration.spec.ts",
-              "line": 484,
+              "line": 493,
               "column": 3
             },
             {
@@ -2218,7 +1948,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2238,277 +1968,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-b08e493e4d2a16c25d5c",
               "file": "integration.spec.ts",
-              "line": 498,
-              "column": 3
-            },
-            {
-              "title": "download, new-tab, shadow and child-frame menu targets leave native browsing untouched",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "4c8f7e420cc033ba00ea-ff6f7d0e905696278b7c",
-              "file": "integration.spec.ts",
-              "line": 512,
-              "column": 3
-            },
-            {
-              "title": "a real mouse context menu on a plain anchor requests navigation once",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "4c8f7e420cc033ba00ea-2b1ef8fbf30abfffb9a0",
-              "file": "integration.spec.ts",
-              "line": 529,
-              "column": 3
-            },
-            {
-              "title": "commit storage failure never retries an explicit navigation",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "4c8f7e420cc033ba00ea-a34803731d8ffa4ecddf",
-              "file": "integration.spec.ts",
-              "line": 544,
-              "column": 5
-            },
-            {
-              "title": "ambiguous navigation failure never retries an explicit navigation",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "4c8f7e420cc033ba00ea-eb741881cdd7801dc6ed",
-              "file": "integration.spec.ts",
-              "line": 544,
-              "column": 5
-            },
-            {
-              "title": "a worker terminated after its commit marker never resumes an ambiguous navigation",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                      "location": {
-                        "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "",
-                  "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
-                          "location": {
-                            "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "4c8f7e420cc033ba00ea-9bb986d89858cd4a02a5",
-              "file": "integration.spec.ts",
-              "line": 586,
+              "line": 507,
               "column": 3
             },
             {
@@ -2542,7 +2002,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2562,7 +2022,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-b94f3c4b02940e284a59",
               "file": "integration.spec.ts",
-              "line": 619,
+              "line": 521,
               "column": 3
             },
             {
@@ -2596,7 +2056,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2616,7 +2076,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-490c092d1abff121e8f2",
               "file": "integration.spec.ts",
-              "line": 652,
+              "line": 554,
               "column": 3
             },
             {
@@ -2650,7 +2110,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2670,7 +2130,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-ee23a34daff1ce9cf40e",
               "file": "integration.spec.ts",
-              "line": 668,
+              "line": 572,
               "column": 3
             },
             {
@@ -2704,7 +2164,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2724,7 +2184,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-29637ea92ab1871bffdb",
               "file": "integration.spec.ts",
-              "line": 680,
+              "line": 584,
               "column": 3
             },
             {
@@ -2758,7 +2218,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2778,7 +2238,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-8f0d9b01b31190871979",
               "file": "integration.spec.ts",
-              "line": 701,
+              "line": 607,
               "column": 3
             },
             {
@@ -2812,7 +2272,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.309Z",
+                      "startTime": "2026-12-10T14:53:35.011Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2832,7 +2292,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-23091b978554393fccfd",
               "file": "integration.spec.ts",
-              "line": 722,
+              "line": 628,
               "column": 3
             }
           ]
@@ -2883,7 +2343,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.387Z",
+                      "startTime": "2026-12-10T14:53:35.075Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2937,7 +2397,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.389Z",
+                      "startTime": "2026-12-10T14:53:35.080Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2991,7 +2451,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.391Z",
+                      "startTime": "2026-12-10T14:53:35.082Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3045,7 +2505,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.395Z",
+                      "startTime": "2026-12-10T14:53:35.083Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3099,7 +2559,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.397Z",
+                      "startTime": "2026-12-10T14:53:35.088Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3153,7 +2613,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.399Z",
+                      "startTime": "2026-12-10T14:53:35.089Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3207,7 +2667,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.403Z",
+                      "startTime": "2026-12-10T14:53:35.091Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3261,7 +2721,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.405Z",
+                      "startTime": "2026-12-10T14:53:35.095Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3315,7 +2775,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.406Z",
+                      "startTime": "2026-12-10T14:53:35.097Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3369,7 +2829,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.412Z",
+                      "startTime": "2026-12-10T14:53:35.098Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3423,7 +2883,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.414Z",
+                      "startTime": "2026-12-10T14:53:35.100Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3477,7 +2937,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.415Z",
+                      "startTime": "2026-12-10T14:53:35.105Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3531,7 +2991,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.417Z",
+                      "startTime": "2026-12-10T14:53:35.107Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3585,7 +3045,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.421Z",
+                      "startTime": "2026-12-10T14:53:35.108Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3639,7 +3099,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.423Z",
+                      "startTime": "2026-12-10T14:53:35.114Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3693,7 +3153,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.425Z",
+                      "startTime": "2026-12-10T14:53:35.116Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3747,7 +3207,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.430Z",
+                      "startTime": "2026-12-10T14:53:35.118Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3801,7 +3261,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.432Z",
+                      "startTime": "2026-12-10T14:53:35.122Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3855,7 +3315,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.433Z",
+                      "startTime": "2026-12-10T14:53:35.124Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3909,7 +3369,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.435Z",
+                      "startTime": "2026-12-10T14:53:35.126Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3963,7 +3423,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.439Z",
+                      "startTime": "2026-12-10T14:53:35.128Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4017,7 +3477,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.441Z",
+                      "startTime": "2026-12-10T14:53:35.133Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4071,7 +3531,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.443Z",
+                      "startTime": "2026-12-10T14:53:35.135Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4125,7 +3585,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.448Z",
+                      "startTime": "2026-12-10T14:53:35.136Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4179,7 +3639,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.449Z",
+                      "startTime": "2026-12-10T14:53:35.141Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4233,7 +3693,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.451Z",
+                      "startTime": "2026-12-10T14:53:35.143Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4287,7 +3747,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.452Z",
+                      "startTime": "2026-12-10T14:53:35.145Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4341,7 +3801,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.458Z",
+                      "startTime": "2026-12-10T14:53:35.149Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4395,7 +3855,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.459Z",
+                      "startTime": "2026-12-10T14:53:35.151Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4449,7 +3909,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.461Z",
+                      "startTime": "2026-12-10T14:53:35.153Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4503,7 +3963,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.466Z",
+                      "startTime": "2026-12-10T14:53:35.154Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4557,7 +4017,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.467Z",
+                      "startTime": "2026-12-10T14:53:35.158Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4611,7 +4071,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.469Z",
+                      "startTime": "2026-12-10T14:53:35.160Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4665,7 +4125,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.474Z",
+                      "startTime": "2026-12-10T14:53:35.162Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4719,7 +4179,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.475Z",
+                      "startTime": "2026-12-10T14:53:35.167Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4773,7 +4233,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-10T13:59:59.477Z",
+                      "startTime": "2026-12-10T14:53:35.169Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -4822,12 +4282,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 185,
+                  "duration": 182,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:59.485Z",
+                  "startTime": "2026-12-10T14:53:35.173Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -4856,12 +4316,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2516,
+                  "duration": 2389,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T13:59:59.678Z",
+                  "startTime": "2026-12-10T14:53:35.361Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -4890,12 +4350,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1834,
+                  "duration": 1812,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:02.200Z",
+                  "startTime": "2026-12-10T14:53:37.757Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -4947,7 +4407,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.044Z",
+                  "startTime": "2026-12-10T14:53:42.138Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5001,7 +4461,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.046Z",
+                  "startTime": "2026-12-10T14:53:42.140Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5055,7 +4515,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.048Z",
+                  "startTime": "2026-12-10T14:53:42.143Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5109,7 +4569,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.051Z",
+                  "startTime": "2026-12-10T14:53:42.146Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5163,7 +4623,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.053Z",
+                  "startTime": "2026-12-10T14:53:42.148Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5217,7 +4677,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.054Z",
+                  "startTime": "2026-12-10T14:53:42.150Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5271,7 +4731,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.056Z",
+                  "startTime": "2026-12-10T14:53:42.151Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5325,7 +4785,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.061Z",
+                  "startTime": "2026-12-10T14:53:42.153Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5345,7 +4805,7 @@
           ],
           "id": "68f8d4a989b1e05cc468-5dd9c37d3fb9e6188229",
           "file": "phase-zero-gate.spec.ts",
-          "line": 197,
+          "line": 199,
           "column": 1
         }
       ]
@@ -5372,12 +4832,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1253,
+                  "duration": 1240,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:04.066Z",
+                  "startTime": "2026-12-10T14:53:42.162Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5406,12 +4866,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 643,
+                  "duration": 607,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:05.325Z",
+                  "startTime": "2026-12-10T14:53:43.408Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5421,7 +4881,7 @@
           ],
           "id": "471664fba461a5b7f3ed-b93d970e215e04258054",
           "file": "qa-hardening.spec.ts",
-          "line": 82,
+          "line": 81,
           "column": 1
         },
         {
@@ -5440,12 +4900,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2092,
+                  "duration": 1957,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:05.974Z",
+                  "startTime": "2026-12-10T14:53:44.020Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5455,7 +4915,7 @@
           ],
           "id": "471664fba461a5b7f3ed-b7c53547991c3dd8864d",
           "file": "qa-hardening.spec.ts",
-          "line": 125,
+          "line": 124,
           "column": 1
         }
       ]
@@ -5482,12 +4942,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 567,
+                  "duration": 531,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:08.078Z",
+                  "startTime": "2026-12-10T14:53:45.990Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5521,7 +4981,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:08.651Z",
+                  "startTime": "2026-12-10T14:53:46.526Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5531,7 +4991,7 @@
           ],
           "id": "7324964a6aa193ebd049-1b68cd5b02e7408afb5d",
           "file": "release.spec.ts",
-          "line": 52,
+          "line": 53,
           "column": 1
         },
         {
@@ -5547,7 +5007,7 @@
                   "description": "Native Chrome extension management UI is required; no management permission added.",
                   "location": {
                     "file": "/home/findteam/portalfx/tests/e2e/release.spec.ts",
-                    "line": 125,
+                    "line": 126,
                     "column": 8
                   }
                 }
@@ -5560,19 +5020,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 0,
+                  "duration": 1,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:09.887Z",
+                  "startTime": "2026-12-10T14:53:47.763Z",
                   "annotations": [
                     {
                       "type": "skip",
                       "description": "Native Chrome extension management UI is required; no management permission added.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/release.spec.ts",
-                        "line": 125,
+                        "line": 126,
                         "column": 8
                       }
                     }
@@ -5585,7 +5045,7 @@
           ],
           "id": "7324964a6aa193ebd049-cb3b4ca37088b756a4bc",
           "file": "release.spec.ts",
-          "line": 124,
+          "line": 125,
           "column": 1
         }
       ]
@@ -5612,12 +5072,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1077,
+                  "duration": 1053,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:09.900Z",
+                  "startTime": "2026-12-10T14:53:47.775Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5651,12 +5111,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 857,
+                  "duration": 842,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:10.986Z",
+                  "startTime": "2026-12-10T14:53:48.838Z",
                   "annotations": [
                     {
                       "type": "coverage",
@@ -5690,12 +5150,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 765,
+                  "duration": 732,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:11.851Z",
+                  "startTime": "2026-12-10T14:53:49.688Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5724,12 +5184,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1056,
+                  "duration": 1086,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:12.629Z",
+                  "startTime": "2026-12-10T14:53:50.427Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5758,12 +5218,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 20732,
+                  "duration": 20553,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:13.692Z",
+                  "startTime": "2026-12-10T14:53:51.521Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5800,12 +5260,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 880,
+                  "duration": 937,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:36.789Z",
+                  "startTime": "2026-12-10T14:54:12.089Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5834,12 +5294,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1139,
+                  "duration": 969,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:37.676Z",
+                  "startTime": "2026-12-10T14:54:13.032Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5868,12 +5328,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 624,
+                  "duration": 676,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T14:00:38.821Z",
+                  "startTime": "2026-12-10T14:54:14.006Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5891,10 +5351,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-10T13:59:23.769Z",
-    "duration": 71054.75499999999,
+    "startTime": "2026-12-10T14:52:59.835Z",
+    "duration": 70455.962,
     "expected": 28,
-    "skipped": 87,
+    "skipped": 77,
     "unexpected": 0,
     "flaky": 0
   }

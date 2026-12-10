@@ -378,12 +378,21 @@ test.describe('production native browser integration', () => {
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
     await expect(page.getByRole('dialog')).toContainText('Synthetic native popover');
   });
-  test('Escape during a context-menu capture cancels the link before commit', async () => {
-    const { context, worker, navigateWithMenu, diagnostics } = harness;
+  test('Escape during a left-click capture cancels the link before commit', async () => {
+    const { context, worker, grantLeftClick, diagnostics } = harness;
+    const settings = await context.newPage();
+    await grantLeftClick(settings, 'http://localhost:4173');
+    await settings.getByRole('button', { name: 'Allow left-click snapshots', exact: true }).click();
+    await settings.waitForTimeout(1100);
+    nativeKeys('Tab', 'Return');
+    await expect(
+      settings.getByRole('status').filter({ hasText: 'Left-click page snapshots enabled.' }),
+    ).toBeVisible();
     const page = await context.newPage();
     await page.goto('http://localhost:4173');
+    await nativeFocus(page);
     await changeDelays(worker, 400);
-    await navigateWithMenu(page);
+    await page.locator('#ordinary').click({ noWaitAfter: true });
     await capturing(worker);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(750);
@@ -509,113 +518,6 @@ test.describe('production native browser integration', () => {
     expect(await worker.evaluate(() => chrome.scripting.getRegisteredContentScripts())).toEqual([]);
   });
 
-  test('download, new-tab, shadow and child-frame menu targets leave native browsing untouched', async () => {
-    const { context, worker, navigateWithMenu } = harness;
-    const page = await context.newPage();
-    await page.goto('http://localhost:4173/framed');
-    for (const link of [
-      page.locator('a[download]'),
-      page.locator('a[target="_blank"]'),
-      page.locator('#shadow a'),
-      page.frameLocator('iframe').locator('#ordinary'),
-    ]) {
-      await navigateWithMenu(page, link);
-      await page.waitForTimeout(850);
-      expect(page.url()).toBe('http://localhost:4173/framed');
-      await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
-    }
-    expect((await counters(worker)).captures).toBe(0);
-  });
-  test('a real mouse context menu on a plain anchor requests navigation once', async () => {
-    const { context, navigateWithMenu } = harness;
-    const page = await context.newPage();
-    await page.goto('http://localhost:4173');
-    let destinations = 0;
-    page.on('request', (request) => {
-      if (request.isNavigationRequest() && request.url() === 'http://localhost:4174/destination')
-        destinations++;
-    });
-    await navigateWithMenu(page, '#ordinary', true);
-    await expect(page).toHaveURL('http://localhost:4174/destination');
-    expect(destinations).toBe(1);
-  });
-
-  for (const fault of ['commit storage', 'ambiguous navigation']) {
-    test(`${fault} failure never retries an explicit navigation`, async () => {
-      const { context, worker, navigateWithMenu } = harness;
-      const page = await context.newPage();
-      await page.goto('http://localhost:4173');
-      await worker.evaluate((fault) => {
-        const root = globalThis as typeof globalThis & { phase4Navigations?: number };
-        root.phase4Navigations = 0;
-        const update = chrome.tabs.update.bind(chrome.tabs);
-        Object.defineProperty(chrome.tabs, 'update', {
-          value: async (tabId: number, changes: chrome.tabs.UpdateProperties) => {
-            root.phase4Navigations!++;
-            const result = await update(tabId, changes);
-            if (fault === 'ambiguous navigation')
-              throw new Error('Injected lost acknowledgement after real navigation');
-            return result;
-          },
-        });
-        if (fault === 'commit storage') {
-          const set = chrome.storage.session.set.bind(chrome.storage.session);
-          Object.defineProperty(chrome.storage.session, 'set', {
-            value: async (items: Record<string, unknown>) => {
-              if (Object.keys(items).some((key) => key.startsWith('commit:')))
-                throw new Error('Injected commit write failure');
-              return set(items);
-            },
-          });
-        }
-      }, fault);
-      await navigateWithMenu(page);
-      await page.waitForTimeout(850);
-      if (fault === 'ambiguous navigation')
-        await expect(page).toHaveURL('http://localhost:4174/destination');
-      await page.waitForTimeout(850);
-      await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
-      expect(
-        await worker.evaluate(
-          () => (globalThis as typeof globalThis & { phase4Navigations: number }).phase4Navigations,
-        ),
-      ).toBe(fault === 'commit storage' ? 0 : 1);
-      if (fault === 'commit storage') expect(page.url()).toBe('http://localhost:4173/');
-    });
-  }
-  test('a worker terminated after its commit marker never resumes an ambiguous navigation', async () => {
-    const { context, worker, navigateWithMenu, optionsUrl } = harness;
-    const page = await context.newPage();
-    await page.goto('http://localhost:4173');
-    await worker.evaluate(() => {
-      Object.defineProperty(chrome.tabs, 'update', { value: () => new Promise(() => undefined) }); // Inject a lost API response before any navigation.
-    });
-    const cdp = await context.browser()!.newBrowserCDPSession();
-    const target = (await cdp.send('Target.getTargets')).targetInfos.find(
-      (item) => item.type === 'service_worker' && item.url === worker.url(),
-    );
-    expect(target).toBeDefined();
-    await navigateWithMenu(page);
-    await expect
-      .poll(() =>
-        worker.evaluate(async () =>
-          Object.keys(await chrome.storage.session.get(null)).some((key) =>
-            key.startsWith('commit:'),
-          ),
-        ),
-      )
-      .toBe(true);
-    await cdp.send('Target.closeTarget', { targetId: target!.targetId });
-    await page.waitForTimeout(850);
-    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
-    const settings = await context.newPage();
-    await settings.goto(optionsUrl);
-    await expect(settings.locator('#enabled')).toBeChecked();
-    await page.waitForTimeout(300);
-    expect(page.url()).toBe('http://localhost:4173/');
-    await cdp.detach();
-  });
-
   test('arrival is screenshot-free, once per document, and revocation removes registration', async () => {
     const { context, worker, grantArrival } = harness;
     const settings = await context.newPage();
@@ -650,13 +552,15 @@ test.describe('production native browser integration', () => {
   });
 
   test('arrival skips a redirect that mismatches its handoff ticket', async () => {
-    const { context, worker, grantArrival, navigateWithMenu } = harness;
+    const { context, worker, grantArrival, grantLeftClick } = harness;
     const settings = await context.newPage();
     await grantArrival(settings, 'http://localhost:4174');
+    await grantLeftClick(settings, 'http://localhost:4173');
     const page = await context.newPage();
     await observeMounts(page);
     await page.goto('http://localhost:4173');
-    await navigateWithMenu(page, 'a[href="/redirect"]');
+    await page.waitForTimeout(150);
+    await page.locator('a[href="/redirect"]').click({ noWaitAfter: true });
     await expect(page).toHaveURL('http://localhost:4174/destination');
     await page.waitForTimeout(600);
     expect(await mounts(page)).toBe(0);
@@ -678,16 +582,18 @@ test.describe('production native browser integration', () => {
     expect((await counters(worker)).captures).toBe(0);
   });
   test('a real slow destination expires its handoff ticket without a late reveal', async () => {
-    const { context, worker, grantArrival, navigateWithMenu } = harness;
+    const { context, worker, grantArrival, grantLeftClick } = harness;
     const settings = await context.newPage();
     await grantArrival(settings, 'http://localhost:4174');
+    await grantLeftClick(settings, 'http://localhost:4173');
     const page = await context.newPage();
     await observeMounts(page);
     await page.goto('http://localhost:4173');
+    await page.waitForTimeout(150);
     await page.locator('#ordinary').evaluate((anchor) => {
       (anchor as HTMLAnchorElement).href = 'http://localhost:4174/slow-ticket';
     });
-    await navigateWithMenu(page);
+    await page.locator('#ordinary').click({ noWaitAfter: true });
     await expect(page).toHaveURL('http://localhost:4174/slow-ticket', { timeout: 15000 });
     await page.waitForTimeout(600);
     expect(await mounts(page)).toBe(0);

@@ -1,6 +1,6 @@
 # PortalFX Privacy Policy
 
-Effective date: 10 December 2026. Local pre-release candidate (`0.1.3-beta.1`); public Chrome Web Store release pending.
+Effective date: 10 December 2026. Version `1.0.0` local release candidate; public Chrome Web Store release pending.
 
 PortalFX is a local-only Chrome Manifest V3 browser extension. All shader rendering, page visual effects, sound synthesis, and customization controls run entirely on your device.
 
@@ -12,7 +12,7 @@ PortalFX is a local-only Chrome Manifest V3 browser extension. All shader render
 
 ## 2. How Viewport Images Are Handled
 
-When you explicitly trigger an effect (via the toolbar popup, keyboard shortcut, or link context menu), PortalFX may capture a single frame of your active visible tab using Chrome's `chrome.tabs.captureVisibleTab` API if you enabled **Use page pixels** (`captureEnabled`):
+When you explicitly trigger an effect via **Play on this page** in the toolbar popup or your keyboard shortcut, PortalFX may capture a single frame of your active visible tab using Chrome's `chrome.tabs.captureVisibleTab` API if you enabled **Use page pixels** (`captureEnabled`):
 
 - The image stays strictly in transient volatile memory inside that single effect session so WebGL can deform or fracture the visible viewport.
 - Captured frames are released immediately when the effect finishes, cancels (e.g., on `Escape`, tab switch, resize, scroll, or focus loss), or encounters an error.
@@ -36,7 +36,6 @@ PortalFX requests only the minimum Chrome Manifest V3 permissions:
 
 - `activeTab` & `scripting`: Temporarily access and inject bundled controller/renderer code only into the eligible top document, reusing active document instances rather than re-loading WebGL libraries repeatedly.
 - `storage`: Save your local preferences and ephemeral coordination state.
-- `contextMenus`: Provide the explicit **"PortalFX: open link in this tab"** context-menu item.
 - **Optional host permissions (`http://*/*`, `https://*/*`, `<all_urls>`):** Zero website host permissions are requested at install. Exact-origin arrival and left-click access are requested only from explicit buttons in Studio or the popup for one `http(s)` origin. Optional `<all_urls>` access is requested only when you explicitly turn on **All websites & URL path changes** or **Allow left-click snapshots**. Feature approval lists remain independent; removing one preserves permission still needed by the other, and Chrome's site-access controls or **Revoke all-sites permission** revoke optional access immediately.
 
 ## 5. Protected Contexts

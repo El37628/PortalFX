@@ -89,10 +89,10 @@ export function StudioOnboarding({ dismissed, onDismiss, onJumpTo }: StudioOnboa
               <span className="font-mono text-[11px] tabular-nums text-primary/80">03</span>
             </div>
             <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Open a supported web page and click Play in the toolbar popup, press Ctrl+Shift+Y
-              (Command on macOS), or use the link context menu. Explicit playback can process one
-              visible page image locally in memory. Turn off Use page pixels in settings to use
-              procedural rendering instead.
+              Open a supported web page and click Play on this page in the toolbar popup, press
+              Ctrl+Shift+Y (Command on macOS), or enable optional left-click &amp; URL-path
+              transitions. Explicit playback can process one visible page image locally in memory.
+              Turn off Use page pixels in settings to use procedural rendering instead.
             </p>
           </div>
         </li>

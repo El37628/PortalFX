@@ -19,7 +19,6 @@ import {
 import { CaptureGate, deadline, type Session } from '../browser/safety';
 import { arrivalTicketMatches, arrivalTtlMs, freshArrival } from '../browser/arrival-policy';
 
-const menuId = 'portalfx-open-here';
 const leaseSchema = z.strictObject({ lastAt: z.number().finite(), until: z.number().finite() });
 const ackSchema = z.strictObject({ ok: z.literal(true) });
 
@@ -476,25 +475,6 @@ export default defineBackground(() => {
         activeRouteTransitions.delete(tab.id);
     }
   };
-  const ensureMenu = async () => {
-    const config = {
-      title: 'PortalFX: open link in this tab',
-      contexts: ['link' as const],
-      documentUrlPatterns: ['http://*/*', 'https://*/*'],
-      targetUrlPatterns: ['http://*/*', 'https://*/*'],
-    } satisfies Omit<chrome.contextMenus.CreateProperties, 'id'>;
-    try {
-      await chrome.contextMenus.update(menuId, config);
-    } catch {
-      await chrome.contextMenus.removeAll();
-      await new Promise<void>((resolve, reject) => {
-        chrome.contextMenus.create({ id: menuId, ...config }, () => {
-          if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
-          else resolve();
-        });
-      });
-    }
-  };
   const reconcile = async () => {
     await ready;
     const preferences = await readPreferences();
@@ -736,20 +716,7 @@ export default defineBackground(() => {
           lastResult = { outcome: 'failed' };
         });
   });
-  chrome.contextMenus.onClicked.addListener((info, tab) => {
-    if (
-      info.menuItemId === menuId &&
-      tab &&
-      info.linkUrl &&
-      !info.editable &&
-      (info.frameId === undefined || info.frameId === 0)
-    )
-      void invoke(tab, info.linkUrl).catch(() => {
-        lastResult = { outcome: 'failed' };
-      });
-  });
   const start = () => {
-    void ensureMenu().catch(() => undefined);
     void queueReconcile().catch(() => undefined);
   };
   chrome.runtime.onInstalled.addListener(start);
@@ -974,13 +941,36 @@ export default defineBackground(() => {
       } else if (message.type === 'play-current') {
         if (!isPopup) return { ok: false };
         const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
-        if (!tab || tab.id === undefined) return { ok: false };
-        const invocationEpoch = epochFor(tab.id);
-        setTimeout(() => {
-          void invoke(tab, undefined, invocationEpoch).catch(() => {
-            lastResult = { outcome: 'failed' };
-          });
-        }, 110);
+        if (!tab || tab.id === undefined || tab.incognito || !allowedUrl(tab.url))
+          return { ok: false };
+        const expectedTabId = tab.id;
+        const expectedWindowId = tab.windowId;
+        const expectedUrl = tab.url!;
+        void (async () => {
+          const deadlineAt = Date.now() + 500;
+          while (Date.now() < deadlineAt) {
+            const [popups, win] = await Promise.all([
+              chrome.runtime.getContexts({ contextTypes: [chrome.runtime.ContextType.POPUP] }),
+              chrome.windows.get(expectedWindowId),
+            ]);
+            if (popups.length === 0 && win.focused === true) break;
+            await new Promise((resolve) => setTimeout(resolve, 25));
+          }
+          await new Promise((resolve) => setTimeout(resolve, 40));
+          const freshTab = await chrome.tabs.get(expectedTabId);
+          if (
+            !freshTab ||
+            freshTab.id === undefined ||
+            !freshTab.active ||
+            freshTab.windowId !== expectedWindowId ||
+            freshTab.url !== expectedUrl
+          )
+            return;
+          const freshEpoch = epochFor(freshTab.id);
+          await invoke(freshTab, undefined, freshEpoch);
+        })().catch(() => {
+          lastResult = { outcome: 'failed' };
+        });
       } else if (message.type === 'arrival-rule' || message.type === 'left-click-rule') {
         const pattern = exactOriginPattern(message.origin);
         if (

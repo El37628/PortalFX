@@ -32,7 +32,6 @@ test('zero unwanted network requests, zero broad permissions, zero idle RAFs, an
     expect(installedPerms.origins ?? []).toEqual([]);
     expect([...(installedPerms.permissions ?? [])].sort()).toEqual([
       'activeTab',
-      'contextMenus',
       'scripting',
       'storage',
     ]);

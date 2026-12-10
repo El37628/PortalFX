@@ -297,12 +297,12 @@ export function StudioSettingsPanel({
           </div>
           <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
             <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
-              <span>Link context menu</span>
-              <Badge variant="default">Outgoing</Badge>
+              <span>Left-click &amp; URL routes</span>
+              <Badge variant="outline">Opt-in</Badge>
             </div>
             <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Use the separate PortalFX action on a supported, focused link to request one same-tab
-              navigation after the outgoing effect.
+              Opt in via the popup or Studio to animate eligible left-click links and origin +
+              pathname route or Back-button transitions.
             </p>
           </div>
           <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">

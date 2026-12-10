@@ -1,10 +1,16 @@
 # Changelog
 
+## 1.0.0 — 10 December 2026 — local release candidate
+
+Version bumped from `0.1.3-beta.1` to `1.0.0` with no `-beta` `version_name` suffix, regenerating `portalfx-1.0.0-chrome.zip`, `site/privacy.html`, `apps/extension/public/privacy.html`, and store assets under `assets/release/1.0.0/`. Public Chrome Web Store submission and manual retail/GPU sign-off remain pending.
+
 ## 0.1.3-beta.1 — 10 December 2026 — local pre-release candidate
 
 This pre-release candidate is prepared locally after UI refinement, transition hardening, and Store doc alignment. It has not been submitted to or approved by the Chrome Web Store.
 
 - Redesigned Cinematic Dark Studio workbench and extension popup (`@portalfx/ui`, Studio components, Popup) with asymmetric effect rail + live preview stage layout, layered `@layer base` styling, custom optical SVG portal mark and upgraded effect artwork, aligned selects/toolbar, tabular telemetry readouts, and strict lightweight chunk budgets.
+- Fixed popup **Play on this page** failing to trigger on desktop Chrome due to `windows.onFocusChanged` epoch invalidation during popup closure; background now awaits popup close and window focus return before reading the current tab epoch.
+- Removed the redundant **"PortalFX: open link in this tab"** context-menu item and the `contextMenus` manifest permission (`permissions` trimmed to `activeTab`, `scripting`, `storage`).
 - Fixed duplicate `THREE.WARNING: Multiple instances of Three.js being imported.` across repeated SPA/document transitions by probing active `controllerDocs` before injecting `controller.js` and caching `playOverlay` via `rendererKey` (`overlay.js` injected at most once per active document).
 - Added opt-in `<all_urls>` support for **All websites & URL path changes** and **Allow left-click snapshots**, automatic `origin + pathname` SPA/DOM route and Back/Forward transitions (ignoring query-parameter-only and `#hash` updates), relaxed clickable wrapper/base-href anchor checks, tuned transition durations (`>= 510 ms`), and `110 ms` popup-close capture settle timing.
 - Updated `docs/PRIVACY_POLICY.md` (bundled `privacy.html` & `site/privacy.html`), `docs/permissions.md`, `docs/INSTALLATION.md`, Store disclosures/listing drafts, release media under `assets/release/0.1.3-beta.1/`, and release checklist.

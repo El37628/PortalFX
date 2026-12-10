@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/release/RELEASE_CHECKLIST.md"><img src="assets/readme/beta.svg" alt="Local pre-release candidate 0.1.3-beta.1" height="28" /></a>
+  <a href="docs/release/RELEASE_CHECKLIST.md"><img src="assets/readme/beta.svg" alt="Local release candidate 1.0.0" height="28" /></a>
   <a href="docs/permissions.md"><img src="assets/readme/chrome.svg" alt="Chrome Manifest V3" height="28" /></a>
   <a href="docs/ARCHITECTURE.md"><img src="assets/readme/webgl.svg" alt="Three.js and WebGL 2" height="28" /></a>
   <a href="docs/PRIVACY_POLICY.md"><img src="assets/readme/local.svg" alt="Local-only processing" height="28" /></a>
@@ -19,22 +19,22 @@
 <p align="center">
   <a href="#get-started">Get started</a> ·
   <a href="#effects">Explore the effects</a> ·
-  <a href="assets/release/0.1.3-beta.1/explicit-handoff.webm">Watch the demo ↗</a> ·
+  <a href="assets/release/1.0.0/explicit-handoff.webm">Watch the demo ↗</a> ·
   <a href="docs/INSTALLATION.md">Installation guide</a> ·
   <a href="docs/PROGRESS.md">Project status</a>
 </p>
 
 > [!NOTE]
-> **Local pre-release (`0.1.3-beta.1`), not a published store release.** Includes the redesigned Cinematic Dark Studio & popup UI, single-instance Three.js controller/renderer caching per document, and optional experimental left-click / URL-path / Back-button transitions across non-excluded sites. Physical GPU benchmarks and retail Chrome public-site sign-off remain pending. See the [release checklist](docs/release/RELEASE_CHECKLIST.md).
+> **Local release candidate (`1.0.0`), not a published store release.** Includes the redesigned Cinematic Dark Studio & popup UI, single-instance Three.js controller/renderer caching per document, and optional experimental left-click / URL-path / Back-button transitions across non-excluded sites. Physical GPU benchmarks and retail Chrome public-site sign-off remain pending. See the [release checklist](docs/release/RELEASE_CHECKLIST.md).
 
 <a id="effects"></a>
 
 ## <img src="assets/readme/icons/sparkles.svg" width="20" height="20" alt="" /> Three ways to bend reality
 
-|                                                           <img src="assets/readme/icons/hole.svg" width="20" height="20" alt="" /> Black Hole                                                            |                                                                <img src="assets/readme/icons/rift.svg" width="20" height="20" alt="" /> Dimensional Rift                                                                 |                                                                <img src="assets/readme/icons/shatter.svg" width="20" height="20" alt="" /> Reality Shatter                                                                 |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <a href="assets/release/0.1.3-beta.1/02-black-hole.png"><img src="assets/release/0.1.3-beta.1/02-black-hole.png" alt="Black Hole bending the synthetic page around its luminous core" width="260" /></a> | <a href="assets/release/0.1.3-beta.1/03-dimensional-rift.png"><img src="assets/release/0.1.3-beta.1/03-dimensional-rift.png" alt="Dimensional Rift opening a charged seam through the synthetic page" width="260" /></a> | <a href="assets/release/0.1.3-beta.1/04-reality-shatter.png"><img src="assets/release/0.1.3-beta.1/04-reality-shatter.png" alt="Reality Shatter separating the synthetic page into irregular fragments" width="260" /></a> |
-|                                                                  Gravitational lensing, spiraling light and a luminous accretion disk.                                                                   |                                                                             A spatial tear with a refracted boundary and an energetic core.                                                                              |                                                                          Image-mapped fragments with depth, crystalline edges and outward motion.                                                                          |
+|                                                    <img src="assets/readme/icons/hole.svg" width="20" height="20" alt="" /> Black Hole                                                     |                                                         <img src="assets/readme/icons/rift.svg" width="20" height="20" alt="" /> Dimensional Rift                                                          |                                                         <img src="assets/readme/icons/shatter.svg" width="20" height="20" alt="" /> Reality Shatter                                                          |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <a href="assets/release/1.0.0/02-black-hole.png"><img src="assets/release/1.0.0/02-black-hole.png" alt="Black Hole bending the synthetic page around its luminous core" width="260" /></a> | <a href="assets/release/1.0.0/03-dimensional-rift.png"><img src="assets/release/1.0.0/03-dimensional-rift.png" alt="Dimensional Rift opening a charged seam through the synthetic page" width="260" /></a> | <a href="assets/release/1.0.0/04-reality-shatter.png"><img src="assets/release/1.0.0/04-reality-shatter.png" alt="Reality Shatter separating the synthetic page into irregular fragments" width="260" /></a> |
+|                                                           Gravitational lensing, spiraling light and a luminous accretion disk.                                                            |                                                                      A spatial tear with a refracted boundary and an energetic core.                                                                       |                                                                   Image-mapped fragments with depth, crystalline edges and outward motion.                                                                   |
 
 <p align="center"><sub>Actual built Studio previews on original synthetic artwork. Click an image for the full view. These are paused previews, not hardware performance claims.</sub></p>
 
@@ -42,7 +42,7 @@
 
 |                                                                                                      | What you can do                                                                                 |
 | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **<img src="assets/readme/icons/play.svg" width="20" height="20" alt="" /> Play intentionally**      | Use the toolbar popup, a keyboard shortcut, or PortalFX’s separate action on a supported link.  |
+| **<img src="assets/readme/icons/play.svg" width="20" height="20" alt="" /> Play intentionally**      | Use **Play on this page** in the toolbar popup or the `Ctrl+Shift+Y` keyboard shortcut.         |
 | **<img src="assets/readme/icons/controls.svg" width="20" height="20" alt="" /> Customize in Studio** | Preview synthetic artwork, adjust parameters, scrub the timeline and save local presets.        |
 | **<img src="assets/readme/icons/swap.svg" width="20" height="20" alt="" /> Share a preset**          | Import or export bounded JSON. No account or server is required.                                |
 | **<img src="assets/readme/icons/shield.svg" width="20" height="20" alt="" /> Keep control**          | Exclude sites, disable page-pixel capture, respect reduced motion or turn effects off globally. |
@@ -51,7 +51,7 @@
 <details>
 <summary><strong><img src="assets/readme/icons/window.svg" width="20" height="20" alt="" /> See the Studio workspace</strong></summary>
 
-![PortalFX Studio gallery and synthetic preview workspace](assets/release/0.1.3-beta.1/01-studio.png)
+![PortalFX Studio gallery and synthetic preview workspace](assets/release/1.0.0/01-studio.png)
 
 The live Three.js preview loads when you launch it. Studio supports stage selection, aspect ratios, source resolutions, pause/replay, seeking, parameter controls and local presets. Hidden-tab disposal keeps previews from running in the background.
 
@@ -74,22 +74,21 @@ pnpm fixtures
 3. Open `http://localhost:4173`, then click **Play on this page** in the toolbar popup.
 4. Open **Studio** to explore all three effects, customize parameters and review capture/site controls.
 
-The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/portalfx-0.1.3-beta.1-chrome.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
+The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/portalfx-1.0.0-chrome.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
 
-| Action                           | Trigger                                                                                         |
-| -------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **Play on this page**            | Toolbar popup → **Play on this page**                                                           |
-| **Direct playback**              | **Ctrl+Shift+Y**, or Command on macOS; resolve conflicts at `chrome://extensions/shortcuts`     |
-| **Open a supported link**        | Link context menu → **PortalFX: open link in this tab**                                         |
-| **Cancel before a link commits** | **Escape**                                                                                      |
-| **Animate left-click & routes**  | Popup or Studio → approve a site, or turn on **All websites & URL path changes** (`<all_urls>`) |
-| **Enable optional arrival**      | Studio → grant access to one exact origin                                                       |
+| Action                          | Trigger                                                                                         |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Play on this page**           | Toolbar popup → **Play on this page**                                                           |
+| **Direct playback**             | **Ctrl+Shift+Y**, or Command on macOS; resolve conflicts at `chrome://extensions/shortcuts`     |
+| **Cancel mid-effect / hold**    | **Escape**                                                                                      |
+| **Animate left-click & routes** | Popup or Studio → approve a site, or turn on **All websites & URL path changes** (`<all_urls>`) |
+| **Enable optional arrival**     | Studio → grant access to one exact origin                                                       |
 
 ## <img src="assets/readme/icons/shield.svg" width="20" height="20" alt="" /> Your page stays on your device
 
 Explicit playback (and optional **Allow left-click snapshots**) can process **one visible page frame in transient memory** when **Use page pixels** is enabled. Frames are never saved or uploaded by the extension. Turn off **Use page pixels** or **Allow left-click snapshots** for procedural rendering, or exclude a site via **Skip this site**.
 
-There are no accounts, servers, analytics or external runtime requests. Install-time permissions are limited to `activeTab`, `scripting`, `storage` and `contextMenus`. Optional arrival, per-site left-click, and opt-in `<all_urls>` left-click/route transitions remain revocable anytime.
+There are no accounts, servers, analytics or external runtime requests. Install-time permissions are limited to `activeTab`, `scripting` and `storage`. Optional arrival, per-site left-click, and opt-in `<all_urls>` left-click/route transitions remain revocable anytime.
 
 **Ordinary browsing stays native by default.** Opt in to experimental left-click / URL-path mode to animate eligible same-tab links, `origin + pathname` route updates (ignoring query/hash changes), and Back/Forward navigation. Ctrl/Cmd-click, middle-click, downloads, forms and page-prevented events retain native behavior. PortalFX does not promise a seamless canvas across origins. Unsupported contexts skip safely. Sensitive-page checks cannot identify every private page; capture opt-out and exclusions remain available. Shadow DOM provides style isolation, not a privacy boundary.
 

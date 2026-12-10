@@ -17,12 +17,7 @@ const entries = readZipEntries(zipBuffer);
 assert.ok(entries.has('manifest.json'), 'ZIP missing manifest.json');
 const manifest = JSON.parse(entries.get('manifest.json').toString('utf8'));
 assert.equal(manifest.manifest_version, 3);
-assert.deepEqual([...manifest.permissions].sort(), [
-  'activeTab',
-  'contextMenus',
-  'scripting',
-  'storage',
-]);
+assert.deepEqual([...manifest.permissions].sort(), ['activeTab', 'scripting', 'storage']);
 assert.ok(!manifest.host_permissions?.length, 'ZIP manifest has forbidden host_permissions');
 assert.ok(!manifest.content_scripts?.length, 'ZIP manifest has static content_scripts');
 assert.ok(!manifest.web_accessible_resources?.length, 'ZIP manifest has web_accessible_resources');

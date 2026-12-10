@@ -1,15 +1,15 @@
 {
   "node": "v22.20.0",
   "frozenOfflineInstall": true,
-  "zipSha256": "9c36bd3eb6734b2a5f1cbf190600832314acc8fa54b7666ef3c99985120a81c9",
+  "zipSha256": "9035ceb4d665c04017f8cfc2ab06825fb5be711f0c70b7bce4397d367d5a2888",
   "outputs": {
     "apps/extension/.output/chrome-mv3": {
       "assets/LeftClickSettings-Dy4byXGj.css": "d3b86918db7ef647ee062f4a8156676be45be59d27fd982db16191919937e69c",
-      "background.js": "a001e15fecbab88a22d33b0ce848ed39f33564eb62b3e4f82717c003362fbe50",
+      "background.js": "622bde939c88be2b5b8074fc7b0c43d073702f70afb0b5927f0c98aa035cb0f0",
       "chunks/LeftClickSettings-CBlGNjTs.js": "5b3eeb38cee2539328e1144c2eec8821a0c23e536b8fae3e83edae127d29079e",
-      "chunks/options-0-EO7q7v.js": "9c19c6190aa2f0ed7655ecda4e9827509ae1e8de12b1eeb8084459ef36f05ca4",
+      "chunks/options-CyPNKMDN.js": "f897358c4375549400ce819696a6b87f3c7ca0d3651c20260981738340f50bf5",
       "chunks/popup-5I6G6Zpc.js": "f1fa23a3827674495deee0b5d87f935863f1384c63f02bce9838fd5d58876be7",
-      "chunks/studio-preview-CHGwR29_.js": "d6ec07b5e85c4ffefa6e9bc34e129c82e687db1e0fcbf5adbd6b95e11b82d3d2",
+      "chunks/studio-preview-B9m-4mWL.js": "1586d0e4ad61ca0a685c2a86ad2bc295b4cabc5f166607984e2b8f9b1b10ab98",
       "content-scripts/arrival.js": "4295654e0836cbfdd6e514028c4c3f229121ac0f6c2e029e7ed5720709148542",
       "content-scripts/controller.js": "1cbd93e0bfa248a78eb0c25b616fd9f83dbc58d8ba7aca5839a9453d42f5d43c",
       "content-scripts/left-click.js": "ea7324694d41666fe1a093a251c6b650f7d7b296af97b54942ce83e8665ae9e0",
@@ -19,10 +19,10 @@
       "icons/32.png": "efebd64d617e2d3610e68ff6cf5ccdf477c36f1c12d8a4228e05891f767c163b",
       "icons/48.png": "c6d94b225a820d80aefae599d1a6b14b4649b732afb969192886867362a56fcf",
       "LICENSE.txt": "209d55a8c9134314e08a4b72bd946af96540e8844841a0cf6278e8cce9341563",
-      "manifest.json": "54d0e1edb64250436f6825d1d226f005b28f1de300e3d958f4e28aa0aa271430",
-      "options.html": "cfcf558cbf25242ef149b8abc13df185cd9510912ef86312594caf4b81beea0e",
+      "manifest.json": "2ca90796fd8264d6e317e93c401595d727172605f19fce6f5b55a76cad1c3de8",
+      "options.html": "594295384e107420701599e331a502f35b1c2fe39595c7523e530f7dfb6fdf5f",
       "popup.html": "292c3a03fa16337e5691da8229008248a648384a5a515ee467270ab7ef215cad",
-      "privacy.html": "bec563adf47c7cdfa2b33d70df705f854e3cf262061cc604c7f0533e4443c38e",
+      "privacy.html": "c4167de7fb24321442eb88767402aa1355886c3538354b4125732f55b45f55c1",
       "THIRD_PARTY_NOTICES.txt": "fc2ed3a637ef94dd21de25ace2eaaf945a3be2155a7d6295d290f26ff8cf53c5"
     },
     "apps/playground/dist": {

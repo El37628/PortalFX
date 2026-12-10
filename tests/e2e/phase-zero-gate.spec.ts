@@ -175,11 +175,13 @@ test('records a synthetic outgoing/navigation/approved-arrival handoff', async (
   const options = await context.newPage();
   let page;
   try {
+    await harness.grantLeftClick(options, 'http://localhost:4173');
     await harness.grantArrival(options, 'http://localhost:4174');
     page = await context.newPage();
     await page.goto('http://localhost:4173');
+    await nativeFocus(page);
     await page.waitForTimeout(400);
-    await harness.navigateWithMenu(page);
+    await page.locator('#ordinary').click({ noWaitAfter: true });
     await expect(page).toHaveURL('http://localhost:4174/destination');
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
     await page.waitForTimeout(650);

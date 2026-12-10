@@ -1,6 +1,6 @@
-# Release sign-off — 0.1.3-beta.1
+# Release sign-off — 1.0.0
 
-Status: **local pre-release candidate prepared and verified; manual smoke test, policy hosting, and Chrome Web Store submission pending**.
+Status: **local release candidate prepared and verified; manual smoke test, policy hosting, and Chrome Web Store submission pending**.
 
 ## Prepared locally
 
@@ -8,11 +8,11 @@ Status: **local pre-release candidate prepared and verified; manual smoke test, 
 - [x] Apply owner-selected MIT license and keep dependency/asset provenance notices (`16` production dependencies audited).
 - [x] Implement versioned original icons, synchronized bundled (`privacy.html`) and publishable (`site/privacy.html`) privacy policies covering optional `<all_urls>` left-click/route transitions, and aligned Store listing/disclosure drafts.
 - [x] Implement deterministic ZIP packaging, exact-build archive audit, and repeatable clean-build archive hashes.
-- [x] Prepare installation/update/removal instructions, known issues, changelog, store copy/disclosures, permissions matrix, and voluntary feedback guide for `0.1.3-beta.1`.
+- [x] Prepare installation/update/removal instructions, known issues, changelog, store copy/disclosures, permissions matrix, and voluntary feedback guide for `1.0.0`.
 - [x] Prepare static `site/` directory (`site/privacy.html`, `site/index.html`, `.nojekyll`) ready for manual Netlify or GitHub Pages HTTPS deployment; no push or hosting upload performed.
-- [x] Run consolidated `0.1.3-beta.1` verification including actual ZIP installation, upgrade, disable/uninstall, Studio/Popup redesign, and left-click/route E2E coverage (`120` unit / `28` headless / `115` native Chrome tests passed with `0` failed, `0` skipped, `0` flaky in the native run).
-- [x] Generate and visually inspect five built `0.1.3-beta.1` Studio screenshots, two promotional images, and the unretimed synthetic native demo under `assets/release/0.1.3-beta.1/`.
-- [x] Record candidate hash, sizes, and automated audit outcomes in `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/0.1.3-beta.1/provenance.json`.
+- [x] Run consolidated `1.0.0` verification including actual ZIP installation, upgrade, disable/uninstall, Studio/Popup redesign, popup focus handoff, and left-click/route E2E coverage (`120` unit / `28` headless / `105` native Chrome tests passed with `0` failed, `0` skipped, `0` flaky in the native run).
+- [x] Generate and visually inspect five built `1.0.0` Studio screenshots, two promotional images, and the unretimed synthetic native demo under `assets/release/1.0.0/`.
+- [x] Record candidate hash, sizes, and automated audit outcomes in `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/1.0.0/provenance.json`.
 
 ## Required external/manual sign-off
 
@@ -27,9 +27,9 @@ Status: **local pre-release candidate prepared and verified; manual smoke test, 
 
 ## Evidence record
 
-Candidate ZIP: `apps/extension/.output/portalfx-0.1.3-beta.1-chrome.zip` — `562,865` bytes, `20` entries; exact build audit and independent unzip check passed.
+Candidate ZIP: `apps/extension/.output/portalfx-1.0.0-chrome.zip` — `562,695` bytes, `20` entries; exact build audit and independent unzip check passed.
 
-SHA-256: `9c36bd3eb6734b2a5f1cbf190600832314acc8fa54b7666ef3c99985120a81c9`. Clean frozen build reproduced this ZIP. Actual test counts: `120` unit (`12` files) / `28` headless (`87` native skipped) / `115` native (`0` failed, `0` skipped, `0` flaky) passed. See `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/0.1.3-beta.1/provenance.json`.
+SHA-256: `9035ceb4d665c04017f8cfc2ab06825fb5be711f0c70b7bce4397d367d5a2888`. Clean frozen build reproduced this ZIP. Actual test counts: `120` unit (`12` files) / `28` headless (`77` native skipped) / `105` native (`0` failed, `0` skipped, `0` flaky) passed. See `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/1.0.0/provenance.json`.
 
 Publisher/support/privacy URL/store ID: pending owner configuration and manual Netlify/Pages upload.
 

@@ -9,7 +9,7 @@ const manifest = JSON.parse(await readFile(path.join(output, 'manifest.json'), '
 assert.equal(manifest.manifest_version, 3);
 const metadata = JSON.parse(await readFile('apps/extension/package.json', 'utf8'));
 assert.equal(manifest.version, metadata.version);
-assert.equal(manifest.version_name, `${metadata.version}-beta.1`);
+assert.equal(manifest.version_name, undefined);
 for (const size of [16, 32, 48, 128]) {
   assert.equal(manifest.icons?.[size], `icons/${size}.png`);
   const icon = PNG.sync.read(await readFile(path.join(output, manifest.icons[size])));
@@ -20,12 +20,7 @@ assert.equal(
   await readFile(path.join(output, 'LICENSE.txt'), 'utf8'),
   await readFile('LICENSE', 'utf8'),
 );
-assert.deepEqual([...manifest.permissions].sort(), [
-  'activeTab',
-  'contextMenus',
-  'scripting',
-  'storage',
-]);
+assert.deepEqual([...manifest.permissions].sort(), ['activeTab', 'scripting', 'storage']);
 assert.ok(!manifest.host_permissions?.length, 'No install-time host access');
 assert.ok(
   !manifest.content_scripts?.length,
