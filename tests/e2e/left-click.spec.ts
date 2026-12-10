@@ -16,6 +16,7 @@ interface Observations {
   delayCommit: boolean;
   delayRenderer: boolean;
   checks: number;
+  overlayInjects: number;
 }
 async function instrument(worker: Worker) {
   await worker.evaluate(() => {
@@ -27,6 +28,7 @@ async function instrument(worker: Worker) {
       delayCommit: false,
       delayRenderer: false,
       checks: 0,
+      overlayInjects: 0,
     };
     Object.defineProperty(globalThis, 'leftClickEvidence', { value: state });
     const capture = chrome.tabs.captureVisibleTab.bind(chrome.tabs);
@@ -63,8 +65,10 @@ async function instrument(worker: Worker) {
     const execute = chrome.scripting.executeScript.bind(chrome.scripting);
     Object.defineProperty(chrome.scripting, 'executeScript', {
       value: async (injection: chrome.scripting.ScriptInjection<unknown[], unknown>) => {
-        if (state.delayRenderer && injection.files?.includes('content-scripts/overlay.js'))
-          await new Promise((resolve) => setTimeout(resolve, 1100));
+        if (injection.files?.includes('content-scripts/overlay.js')) {
+          state.overlayInjects++;
+          if (state.delayRenderer) await new Promise((resolve) => setTimeout(resolve, 1100));
+        }
         return execute(injection);
       },
     });
@@ -604,6 +608,7 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
     await expect(page).toHaveURL('http://localhost:4174/destination');
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+    expect((await observations(h.worker)).overlayInjects).toBe(1);
 
     // Browser Back button (history / BFCache restore) should also trigger arrival transition.
     await page.goBack();
@@ -613,6 +618,7 @@ test.describe('experimental left-click mode in real Chrome with native permissio
 
     const finalObs = await observations(h.worker);
     expect(finalObs.captures).toBe(1);
+    expect(finalObs.overlayInjects).toBeLessThanOrEqual(2);
     expect(finalObs.plays).toEqual([
       { stage: 'arrival', pixels: false },
       { stage: 'arrival', pixels: false },

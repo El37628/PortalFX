@@ -1,7 +1,12 @@
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { contentMessageSchema } from '../browser/protocol';
 import { pageEligible, viewport, viewportUnchanged } from '../browser/page-guard';
-import { controllerKey, type ControllerWorld, type PageController } from '../browser/controller';
+import {
+  controllerKey,
+  rendererKey,
+  type ControllerWorld,
+  type PageController,
+} from '../browser/controller';
 
 // No renderer here: protect the document during capture and async injection.
 export default defineContentScript({
@@ -50,7 +55,11 @@ export default defineContentScript({
           })
           .catch(() => undefined);
     };
-    const controller: PageController = { dispose: () => stop(false) };
+    const previousRender = world[rendererKey];
+    const controller: PageController = {
+      ...(previousRender ? { render: previousRender } : {}),
+      dispose: () => stop(false),
+    };
     world[controllerKey] = controller;
     let arrivalPlayed = false;
     const listener: Parameters<typeof chrome.runtime.onMessage.addListener>[0] = (
@@ -84,7 +93,12 @@ export default defineContentScript({
                 !current.abort.signal.aborted &&
                 current.expiresAt > Date.now()
               : !current)
-            ? { ok: true, href: location.href, viewport: viewport() }
+            ? {
+                ok: true,
+                href: location.href,
+                viewport: viewport(),
+                renderer: Boolean(controller.render ?? world[rendererKey]),
+              }
             : { ok: false },
         );
       } else if (message.type === 'begin') {
@@ -166,6 +180,8 @@ export default defineContentScript({
         respond({ ok: true });
       } else if (message.type === 'play') {
         const owner = current;
+        const render = controller.render ?? world[rendererKey];
+        if (render && !controller.render) controller.render = render;
         if (
           !owner ||
           owner.id !== message.sessionId ||
@@ -177,7 +193,7 @@ export default defineContentScript({
           (!message.routeChange && !viewportUnchanged(owner.expected)) ||
           (message.stage === 'arrival' &&
             ((!message.routeChange && arrivalPlayed) || message.pixels)) ||
-          !controller.render
+          !render
         ) {
           delete message.pixels;
           respond({ outcome: 'cancelled', decodeMs: 0, compileMs: 0, firstFrameMs: 0 });
@@ -186,8 +202,7 @@ export default defineContentScript({
         owner.played = true;
         owner.renderAbort = new AbortController();
         if (message.stage === 'arrival' && !message.routeChange) arrivalPlayed = true;
-        void controller
-          .render(message, owner.renderAbort.signal)
+        void render(message, owner.renderAbort.signal)
           .then((result) => {
             if (result.outcome === 'cancelled' && !owner.renderStopped && current === owner)
               stop(true);
@@ -216,7 +231,7 @@ export default defineContentScript({
       suspended = true;
       stop(false);
       chrome.runtime.onMessage.removeListener(listener);
-      delete world[controllerKey];
+      if (world[controllerKey] === controller) delete world[controllerKey];
     });
   },
 });

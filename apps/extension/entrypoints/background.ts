@@ -32,6 +32,7 @@ export default defineBackground(() => {
   };
   let lastResult: unknown = { outcome: 'idle' };
   const arrivalRuns = new Map<number, { documentId: string; sessionId: string }>();
+  const controllerDocs = new Map<number, string>();
   const handledOutgoings = new Map<number, { route?: string; at: number }>();
   const tabRoutes = new Map<number, string>();
   const pendingReloadRoutes = new Map<number, string>();
@@ -115,6 +116,39 @@ export default defineBackground(() => {
     const top = injected.find((frame) => frame.frameId === 0);
     if (documentId && top?.documentId !== documentId) throw new Error('Stale document');
     return top?.documentId;
+  };
+  const ensureControllerProbe = async (
+    tabId: number,
+    explicitDocumentId: string | undefined,
+    respectReducedMotion: boolean,
+    target?: string,
+    injectDeadlineMs?: number,
+  ) => {
+    const probeMsg = {
+      v: 1 as const,
+      type: 'probe' as const,
+      respectReducedMotion,
+      ...(target ? { target } : {}),
+    };
+    const knownDocId = explicitDocumentId ?? controllerDocs.get(tabId);
+    if (knownDocId) {
+      const existing = await send({ tabId, documentId: knownDocId }, probeMsg).catch(
+        () => undefined,
+      );
+      if (existing !== undefined) {
+        controllerDocs.set(tabId, knownDocId);
+        return { documentId: knownDocId, rawProbe: existing };
+      }
+    }
+    const injectPromise = inject(tabId, 'controller', explicitDocumentId);
+    const documentId =
+      injectDeadlineMs !== undefined
+        ? await deadline(injectPromise, injectDeadlineMs)
+        : await injectPromise;
+    if (!documentId) return undefined;
+    controllerDocs.set(tabId, documentId);
+    const rawProbe = await send({ tabId, documentId }, probeMsg);
+    return { documentId, rawProbe };
   };
   const gate = new CaptureGate({
     async read() {
@@ -222,31 +256,27 @@ export default defineBackground(() => {
           )))
       )
         return;
-      const documentId = await inject(
-        invocation.tabId,
-        'controller',
-        invocation.leftClick?.documentId,
-      );
-      if (!documentId || invocation.epoch !== epochFor(invocation.tabId)) return;
       const target = invocation.leftClick ? undefined : invocation.target;
-      const parsed = probeSchema.safeParse(
-        await send(
-          { tabId: invocation.tabId, documentId },
-          {
-            v: 1,
-            type: 'probe',
-            respectReducedMotion: preferences.respectReducedMotion,
-            ...(target ? { target } : {}),
-          },
-        ),
+      const probed = await ensureControllerProbe(
+        invocation.tabId,
+        invocation.leftClick?.documentId,
+        preferences.respectReducedMotion,
+        target,
       );
+      if (!probed || invocation.epoch !== epochFor(invocation.tabId)) return;
+      const parsed = probeSchema.safeParse(probed.rawProbe);
       if (
         !parsed.success ||
         parsed.data.href !== invocation.href ||
         invocation.epoch !== epochFor(invocation.tabId)
       )
         return;
-      return { ...invocation, documentId, viewport: parsed.data.viewport };
+      return {
+        ...invocation,
+        documentId: probed.documentId,
+        viewport: parsed.data.viewport,
+        ...(parsed.data.renderer ? { hasRenderer: true } : {}),
+      };
     },
     async begin(source, sessionId, expiresAt) {
       const target = source.leftClick ? undefined : source.target;
@@ -290,13 +320,15 @@ export default defineBackground(() => {
         if (!(await valid(source, sessionId)) || Date.now() >= expiresAt)
           throw new Error('Stale playback');
         if (Date.now() >= prepareExpiresAt) throw new Error('Capture/prepare deadline');
-        await deadline(
-          inject(source.tabId, 'overlay', source.documentId),
-          Math.max(0, Math.min(prepareExpiresAt, expiresAt) - Date.now()),
-        );
-        if (!(await valid(source, sessionId)) || Date.now() >= expiresAt)
-          throw new Error('Stale playback');
-        if (Date.now() >= prepareExpiresAt) throw new Error('Capture/prepare deadline');
+        if (!source.hasRenderer) {
+          await deadline(
+            inject(source.tabId, 'overlay', source.documentId),
+            Math.max(0, Math.min(prepareExpiresAt, expiresAt) - Date.now()),
+          );
+          if (!(await valid(source, sessionId)) || Date.now() >= expiresAt)
+            throw new Error('Stale playback');
+          if (Date.now() >= prepareExpiresAt) throw new Error('Capture/prepare deadline');
+        }
         const preferences = await readPreferences(),
           effectId = preferences.defaultEffect;
         const params = preferences.effectParameters[effectId];
@@ -613,17 +645,15 @@ export default defineBackground(() => {
         );
       };
       if (!(await stillValid())) return { ok: false };
-      await deadline(
-        inject(tabId, 'controller', documentId),
+      const probed = await ensureControllerProbe(
+        tabId,
+        documentId,
+        preferences.respectReducedMotion,
+        undefined,
         Math.max(0, prepareExpiresAt - Date.now()),
       );
-      const probe = probeSchema.safeParse(
-        await send(identity, {
-          v: 1,
-          type: 'probe',
-          respectReducedMotion: preferences.respectReducedMotion,
-        }),
-      );
+      if (!probed) return { ok: false };
+      const probe = probeSchema.safeParse(probed.rawProbe);
       if (!probe.success || probe.data.href !== href || !(await stillValid())) return { ok: false };
       if (
         !ackSchema.safeParse(
@@ -639,10 +669,11 @@ export default defineBackground(() => {
       )
         return { ok: false };
       if (Date.now() >= prepareExpiresAt) return { ok: false };
-      await deadline(
-        inject(tabId, 'overlay', documentId),
-        Math.max(0, prepareExpiresAt - Date.now()),
-      );
+      if (!probe.data.renderer)
+        await deadline(
+          inject(tabId, 'overlay', documentId),
+          Math.max(0, prepareExpiresAt - Date.now()),
+        );
       if (!(await stillValid())) return { ok: false };
       const effectId = arrivalTicketMatches(ticket, origin)
         ? ticket.effectId
@@ -738,6 +769,7 @@ export default defineBackground(() => {
   chrome.tabs.onRemoved.addListener((tabId) => {
     invalidateTab(tabId);
     epochs.delete(tabId);
+    controllerDocs.delete(tabId);
     tabRoutes.delete(tabId);
     pendingReloadRoutes.delete(tabId);
     activeRouteTransitions.delete(tabId);
@@ -808,6 +840,7 @@ export default defineBackground(() => {
   chrome.tabs.onReplaced.addListener((added, removed) => {
     invalidateTab(removed);
     epochs.delete(removed);
+    controllerDocs.delete(removed);
     tabRoutes.delete(removed);
     pendingReloadRoutes.delete(removed);
     activeRouteTransitions.delete(removed);

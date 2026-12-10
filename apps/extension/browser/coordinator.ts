@@ -11,6 +11,7 @@ export interface Source {
   epoch: number;
   target?: string;
   routeChange?: boolean;
+  hasRenderer?: boolean;
   leftClick?: { requestId: string; documentId: string; createdAt: number };
 }
 export interface Invocation {
@@ -20,6 +21,7 @@ export interface Invocation {
   epoch: number;
   target?: string;
   routeChange?: boolean;
+  hasRenderer?: boolean;
   leftClick?: { requestId: string; documentId: string; createdAt: number };
 }
 export interface CoordinatorPorts {

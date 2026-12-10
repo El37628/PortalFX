@@ -7,4 +7,8 @@ export interface PageController {
   dispose(): void;
 }
 export const controllerKey = Symbol.for('portalfx.document-controller.v1');
-export type ControllerWorld = typeof globalThis & { [controllerKey]?: PageController };
+export const rendererKey = Symbol.for('portalfx.document-renderer.v1');
+export type ControllerWorld = typeof globalThis & {
+  [controllerKey]?: PageController;
+  [rendererKey]?: PageController['render'];
+};

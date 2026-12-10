@@ -19,6 +19,7 @@ export const probeSchema = z.strictObject({
   ok: z.literal(true),
   href: url,
   viewport: viewportSchema,
+  renderer: z.boolean().optional(),
 });
 export const contentMessageSchema = z.discriminatedUnion('type', [
   z.strictObject({ v: z.literal(1), type: z.literal('left-click-refresh') }),
