@@ -12,7 +12,7 @@ export default defineConfig({
       'Local cinematic page effects. Explicit playback, approved arrivals, and experimental opt-in left-click transitions.',
     minimum_chrome_version: '120',
     permissions: ['activeTab', 'scripting', 'storage', 'contextMenus'],
-    optional_host_permissions: ['http://*/*', 'https://*/*'],
+    optional_host_permissions: ['http://*/*', 'https://*/*', '<all_urls>'],
     incognito: 'not_allowed',
     icons: { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' },
     action: {

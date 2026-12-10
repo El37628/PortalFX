@@ -201,6 +201,7 @@ export default defineBackground(() => {
         invocation.leftClick?.documentId,
       );
       if (!documentId || invocation.epoch !== epochFor(invocation.tabId)) return;
+      const target = invocation.leftClick ? undefined : invocation.target;
       const parsed = probeSchema.safeParse(
         await send(
           { tabId: invocation.tabId, documentId },
@@ -208,7 +209,7 @@ export default defineBackground(() => {
             v: 1,
             type: 'probe',
             respectReducedMotion: preferences.respectReducedMotion,
-            ...(invocation.target ? { target: invocation.target } : {}),
+            ...(target ? { target } : {}),
           },
         ),
       );
@@ -221,7 +222,7 @@ export default defineBackground(() => {
       return { ...invocation, documentId, viewport: parsed.data.viewport };
     },
     async begin(source, sessionId, expiresAt) {
-      const target = source.target;
+      const target = source.leftClick ? undefined : source.target;
       const preferences = await readPreferences();
       return ackSchema.safeParse(
         await send(source, {
@@ -237,7 +238,15 @@ export default defineBackground(() => {
     },
     valid,
     async capture(source, sessionId) {
-      if (source.leftClick || !(await readPreferences()).captureEnabled) return;
+      if (!(await readPreferences()).captureEnabled) return;
+      if (source.leftClick) {
+        const { leftClickSnapshots } = await chrome.storage.local.get('leftClickSnapshots');
+        if (
+          leftClickSnapshots !== true ||
+          !(await chrome.permissions.contains({ origins: ['<all_urls>'] }))
+        )
+          return;
+      }
       return gate.capture(async () => {
         if (
           !(await valid(source, sessionId)) ||

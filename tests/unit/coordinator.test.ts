@@ -73,7 +73,7 @@ describe('explicit browser sessions (mocked ports, not Chrome feasibility)', () 
     );
     expect(ports.navigate).toHaveBeenCalledOnce();
   });
-  it('automatic links use no capture port and commit through the same navigation owner once', async () => {
+  it('automatic links capture snapshot when allowed and fall back to procedural cleanly', async () => {
     const { ports, coordinator } = setup();
     const automatic = {
       ...invocation,
@@ -84,10 +84,18 @@ describe('explicit browser sessions (mocked ports, not Chrome feasibility)', () 
       },
     };
     ports.prepare.mockResolvedValue({ ...source, ...automatic });
-    expect((await coordinator.run(automatic)).capture).toBe('procedural');
-    expect(ports.capture).not.toHaveBeenCalled();
-    expect(ports.play.mock.calls[0]?.[2]).toBeUndefined();
+    const snapshotResult = await coordinator.run(automatic);
+    expect(snapshotResult.capture).toBe('snapshot');
+    expect(ports.capture).toHaveBeenCalledOnce();
+    expect(ports.play.mock.calls[0]?.[2]).toBe('private image');
+    expect(JSON.stringify(snapshotResult)).not.toContain('private image');
     expect(ports.navigate).toHaveBeenCalledOnce();
+
+    ports.capture.mockResolvedValueOnce(undefined);
+    const proceduralResult = await coordinator.run(automatic);
+    expect(proceduralResult.capture).toBe('procedural');
+    expect(ports.play.mock.calls[1]?.[2]).toBeUndefined();
+    expect(ports.navigate).toHaveBeenCalledTimes(2);
   });
   it('never navigates for in-place play', async () => {
     const { ports, coordinator } = setup();

@@ -39,8 +39,7 @@ export function eligibleAnchor(anchor: HTMLAnchorElement, respectReducedMotion: 
     !anchor.closest(
       '[contenteditable], [onclick], [role="button"], [role="tab"], [data-portalfx-skip]',
     ) &&
-    !document.querySelector('base[href]') &&
-    pageEligible(anchor.href, respectReducedMotion),
+    pageEligible(undefined, respectReducedMotion),
   );
 }
 

@@ -454,4 +454,73 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     await page.waitForTimeout(850);
     expect((await observations(h.worker)).plays).toEqual([]);
   });
+
+  test('clicks on child spans with base[href], duplicate target=_blank links and non-focusing mousedown still transition', async () => {
+    await grant(h);
+    const page = await source(h);
+    const requests = countNavigation(page);
+    await page.evaluate(() => {
+      const base = document.createElement('base');
+      base.href = 'http://localhost:4173/';
+      document.head.append(base);
+      const link = document.querySelector<HTMLAnchorElement>('#ordinary')!;
+      link.innerHTML = '<span id="inner-span">Nested link label</span>';
+      document
+        .querySelector('#inner-span')!
+        .addEventListener('mousedown', (event) => event.preventDefault());
+      const duplicate = document.createElement('a');
+      duplicate.href = 'http://localhost:4174/destination';
+      duplicate.target = '_blank';
+      duplicate.textContent = 'Open copy in new tab';
+      document.body.append(duplicate);
+    });
+    await page.locator('#inner-span').click({ noWaitAfter: true });
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    expect(requests).toEqual(['http://localhost:4174/destination']);
+    const result = await h.diagnostics();
+    expect(result.outcome).toBe('navigation-requested');
+    expect(result.capture).toBe('procedural');
+  });
+
+  test('optional left-click snapshots capture real pixels when allowed and revert to procedural when disabled', async () => {
+    const studio = await grant(h);
+    await studio.getByRole('button', { name: 'Allow left-click snapshots', exact: true }).click();
+    await studio.waitForTimeout(1100);
+    nativeKeys('Tab', 'Return');
+    await expect(
+      studio.getByRole('status').filter({ hasText: 'Left-click page snapshots enabled.' }),
+    ).toBeVisible();
+
+    const page = await source(h);
+    const requests = countNavigation(page);
+    await page.locator('#ordinary').click({ noWaitAfter: true });
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    expect(requests).toEqual(['http://localhost:4174/destination']);
+    const afterGrant = await observations(h.worker);
+    expect(afterGrant.captures).toBe(1);
+    expect(afterGrant.plays).toEqual([{ stage: 'outgoing', pixels: true }]);
+    const snapshotResult = await h.diagnostics();
+    expect(snapshotResult.outcome).toBe('navigation-requested');
+    expect(snapshotResult.capture).toBe('snapshot');
+
+    await studio.bringToFront();
+    await studio.getByRole('button', { name: 'Disable left-click snapshots', exact: true }).click();
+    await expect(
+      studio.getByRole('status').filter({ hasText: 'Left-click snapshots disabled.' }),
+    ).toBeVisible();
+
+    const fallbackPage = await source(h);
+    await fallbackPage.locator('#ordinary').click({ noWaitAfter: true });
+    await expect(fallbackPage.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(fallbackPage).toHaveURL('http://localhost:4174/destination');
+    const afterDisable = await observations(h.worker);
+    expect(afterDisable.captures).toBe(1);
+    expect(afterDisable.plays).toEqual([
+      { stage: 'outgoing', pixels: true },
+      { stage: 'outgoing', pixels: false },
+    ]);
+    expect((await h.diagnostics()).capture).toBe('procedural');
+  });
 });

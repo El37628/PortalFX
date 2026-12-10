@@ -145,7 +145,7 @@ export class Coordinator {
       session.move('capturing');
       const captureStart = this.now();
       const captureBudget = Math.max(0, 250 - (this.now() - started));
-      if (captureBudget > 0 && !invocation.leftClick) {
+      if (captureBudget > 0) {
         try {
           pixels = await deadline(this.ports.capture(source, session.id), captureBudget);
         } catch {
@@ -161,17 +161,17 @@ export class Coordinator {
       session.move('preparing');
       try {
         session.move('outgoing');
+        const reserveMs = invocation.target ? 100 : 20;
+        const maxPlayMs = invocation.target ? 500 : 950;
         const playback = this.ports.play(
           source,
           session.id,
           pixels,
           Boolean(invocation.target),
           expiresAt,
-          Math.floor(Date.now() + Math.max(0, 250 - (this.now() - started))),
+          Math.floor(Date.now() + Math.max(0, Math.min(250, remaining() - reserveMs))),
         );
         pixels = undefined;
-        const reserveMs = invocation.target ? 100 : 20;
-        const maxPlayMs = invocation.target ? 500 : 950;
         const played = await deadline(playback, Math.min(maxPlayMs, remaining() - reserveMs));
         result.decodeMs = played.decodeMs;
         result.compileMs = played.compileMs;

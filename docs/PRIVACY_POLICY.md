@@ -19,7 +19,7 @@ When you explicitly trigger an effect (via the toolbar popup, keyboard shortcut,
 - Captured frames are **never** written to disk, `chrome.storage`, IndexedDB, DOM attributes, diagnostic logs, or any network endpoint.
 - You can disable viewport pixel capture at any time in PortalFX Studio by unchecking **Use page pixels**; effects then fall back cleanly to procedural rendering.
 
-Experimental **Left-click effects** never call the screenshot API. They use procedural graphics on individually approved sites, with a temporary click listener in the top document. Eligible link destinations are handled in memory only; paths are not stored. Turning the switch off removes future registrations and disarms existing listeners. Browser navigation itself makes the usual request to the destination website.
+Experimental **Left-click effects** run procedural graphics on individually approved sites by default unless you also grant the optional **Allow left-click snapshots** (`<all_urls>`) permission in the popup or Studio and keep **Use page pixels** enabled. When granted, a temporary single-session snapshot is captured only for eligible outgoing link clicks on approved sites and follows the same zero-storage, immediate-disposal rules above; disabling it immediately restores screenshot-free procedural transitions. Eligible link destinations are handled in memory only; paths are not stored. Turning the switch off removes future registrations and disarms existing listeners. Browser navigation itself makes the usual request to the destination website.
 
 ## 3. Data Stored Locally on Your Device
 
@@ -35,7 +35,7 @@ PortalFX requests only the minimum Chrome Manifest V3 permissions:
 - `activeTab` & `scripting`: Temporarily access and render only on the active non-restricted tab you explicitly invoke.
 - `storage`: Save your local preferences and ephemeral coordination state.
 - `contextMenus`: Provide the explicit **"PortalFX: open link in this tab"** context-menu item.
-- **Optional exact-origin host permissions:** Zero website host permissions are requested at install. Arrival and experimental left-click access are requested **only** from a permission button you press in Studio or the popup for one exact `http(s)` origin. Their approval lists are independent. Removing one feature's approval preserves permission still used by the other; Chrome's site-access controls revoke the shared permission for both.
+- **Optional host permissions:** Zero website host permissions are requested at install. Arrival and experimental left-click access are requested **only** from a permission button you press in Studio or the popup for one exact `http(s)` origin. Optional `<all_urls>` snapshot access for left-click effects is likewise requested only when you explicitly click **Allow left-click snapshots**. Their approval lists are independent. Removing one feature's approval preserves permission still used by the other; Chrome's site-access controls revoke the shared permission.
 
 ## 5. Protected Contexts
 

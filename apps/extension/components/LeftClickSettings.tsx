@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Preferences, SettingsPatch } from '@portalfx/contracts';
 import { Button, Input } from '@portalfx/ui';
 import { allowedUrl, exactOriginPattern } from '../browser/policy';
@@ -20,6 +20,82 @@ export function LeftClickSettings({
   const [input, setInput] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [snapshotPermission, setSnapshotPermission] = useState(false);
+  const [snapshotPreference, setSnapshotPreference] = useState(false);
+  useEffect(() => {
+    const syncSnapshotState = () => {
+      void chrome.permissions
+        .contains({ origins: ['<all_urls>'] })
+        .then((allowed) => setSnapshotPermission(allowed))
+        .catch(() => setSnapshotPermission(false));
+      void chrome.storage.local
+        .get('leftClickSnapshots')
+        .then((stored) => setSnapshotPreference(stored['leftClickSnapshots'] === true))
+        .catch(() => setSnapshotPreference(false));
+    };
+    syncSnapshotState();
+    const onStorageChange = (
+      changes: Record<string, chrome.storage.StorageChange>,
+      area: string,
+    ) => {
+      if (area === 'local' && changes['leftClickSnapshots'])
+        setSnapshotPreference(changes['leftClickSnapshots'].newValue === true);
+    };
+    chrome.permissions.onAdded.addListener(syncSnapshotState);
+    chrome.permissions.onRemoved.addListener(syncSnapshotState);
+    chrome.storage.onChanged.addListener(onStorageChange);
+    return () => {
+      chrome.permissions.onAdded.removeListener(syncSnapshotState);
+      chrome.permissions.onRemoved.removeListener(syncSnapshotState);
+      chrome.storage.onChanged.removeListener(onStorageChange);
+    };
+  }, []);
+  const snapshotAllowed = snapshotPermission && snapshotPreference;
+  const toggleSnapshots = async () => {
+    setBusy(true);
+    try {
+      if (snapshotAllowed) {
+        await chrome.storage.local.set({ leftClickSnapshots: false });
+        setSnapshotPreference(false);
+        if (preferences.leftClickOrigins.length === 0 && preferences.arrivalOrigins.length === 0) {
+          await chrome.permissions.remove({ origins: ['<all_urls>'] });
+          setSnapshotPermission(false);
+        }
+        setNotice('Left-click snapshots disabled. Procedural transitions remain active.');
+      } else {
+        const granted =
+          snapshotPermission || (await chrome.permissions.request({ origins: ['<all_urls>'] }));
+        setSnapshotPermission(granted);
+        if (granted) {
+          await chrome.storage.local.set({ leftClickSnapshots: true });
+          setSnapshotPreference(true);
+        }
+        setNotice(
+          granted
+            ? 'Left-click page snapshots enabled.'
+            : 'Snapshot permission declined. Left-click transitions will use procedural mode.',
+        );
+      }
+    } catch {
+      setNotice('Could not update left-click snapshot permission. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const revokeAllUrls = async () => {
+    setBusy(true);
+    try {
+      await chrome.storage.local.set({ leftClickSnapshots: false });
+      await chrome.permissions.remove({ origins: ['<all_urls>'] });
+      setSnapshotPreference(false);
+      setSnapshotPermission(false);
+      setNotice('All-sites permission removed. Re-approve individual sites as needed.');
+    } catch {
+      setNotice('Could not revoke all-sites permission. Check Chrome site access.');
+    } finally {
+      setBusy(false);
+    }
+  };
   const updateOrigin = async (raw: string, enabled: boolean) => {
     const url = allowedUrl(raw.trim());
     const pattern = url && exactOriginPattern(url.origin);
@@ -67,9 +143,32 @@ export function LeftClickSettings({
         />
       </label>
       <p className="text-[11px] leading-relaxed text-muted-foreground">
-        On approved sites, animate ordinary same-tab links before opening them. No screenshots.
-        Modified clicks, downloads and page-handled links keep native behavior. Escape cancels.
+        {snapshotAllowed
+          ? 'On approved sites, captures a visible snapshot of ordinary same-tab links before opening them. Escape cancels.'
+          : 'On approved sites, animate ordinary same-tab links before opening them. Uses procedural mode unless left-click snapshots are allowed. Escape cancels.'}
       </p>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="w-full"
+        disabled={pending || busy}
+        onClick={() => void toggleSnapshots()}
+      >
+        {snapshotAllowed ? 'Disable left-click snapshots' : 'Allow left-click snapshots'}
+      </Button>
+      {snapshotPermission && !snapshotPreference && (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="w-full text-[11px]"
+          disabled={pending || busy}
+          onClick={() => void revokeAllUrls()}
+        >
+          Revoke all-sites permission
+        </Button>
+      )}
       {origin ? (
         <Button
           type="button"
