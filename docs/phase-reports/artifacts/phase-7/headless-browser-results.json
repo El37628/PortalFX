@@ -61,6 +61,7 @@
           "channel": "chromium",
           "launchOptions": {
             "headless": true,
+            "executablePath": "/home/findteam/.cache/portalfx/chrome-for-testing-159.0.8154.59/chrome-linux64/chrome",
             "args": []
           }
         },
@@ -115,12 +116,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 481,
+                  "duration": 526,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:35:33.663Z",
+                  "startTime": "2026-12-10T13:59:24.338Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -149,12 +150,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 622,
+                  "duration": 624,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:35:34.172Z",
+                  "startTime": "2026-12-10T13:59:24.891Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -206,7 +207,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.804Z",
+                      "startTime": "2026-12-10T13:59:25.525Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -260,7 +261,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.804Z",
+                      "startTime": "2026-12-10T13:59:25.525Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -314,7 +315,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.804Z",
+                      "startTime": "2026-12-10T13:59:25.525Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -368,7 +369,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.804Z",
+                      "startTime": "2026-12-10T13:59:25.526Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -422,7 +423,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.804Z",
+                      "startTime": "2026-12-10T13:59:25.526Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -476,7 +477,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.804Z",
+                      "startTime": "2026-12-10T13:59:25.526Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -530,7 +531,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.805Z",
+                      "startTime": "2026-12-10T13:59:25.526Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -584,7 +585,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.805Z",
+                      "startTime": "2026-12-10T13:59:25.526Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -638,7 +639,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.805Z",
+                      "startTime": "2026-12-10T13:59:25.526Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -692,7 +693,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.805Z",
+                      "startTime": "2026-12-10T13:59:25.526Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -748,12 +749,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2821,
+                      "duration": 2706,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:34.811Z",
+                      "startTime": "2026-12-10T13:59:25.560Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -782,12 +783,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3580,
+                      "duration": 3301,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:37.702Z",
+                      "startTime": "2026-12-10T13:59:28.332Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -816,12 +817,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2098,
+                      "duration": 2060,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:41.293Z",
+                      "startTime": "2026-12-10T13:59:31.642Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -850,12 +851,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 815,
+                      "duration": 771,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:43.401Z",
+                      "startTime": "2026-12-10T13:59:33.713Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -884,12 +885,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 20274,
+                      "duration": 19378,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:35:44.227Z",
+                      "startTime": "2026-12-10T13:59:34.492Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -941,7 +942,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:04.510Z",
+                      "startTime": "2026-12-10T13:59:56.229Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -990,12 +991,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 970,
+                  "duration": 804,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:04.514Z",
+                  "startTime": "2026-12-10T13:59:56.236Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1024,12 +1025,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 593,
+                  "duration": 416,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:05.491Z",
+                  "startTime": "2026-12-10T13:59:57.046Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1058,12 +1059,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 946,
+                  "duration": 859,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:06.090Z",
+                  "startTime": "2026-12-10T13:59:57.468Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1100,12 +1101,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 480,
+                  "duration": 329,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:07.093Z",
+                  "startTime": "2026-12-10T13:59:58.381Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1134,12 +1135,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 803,
+                  "duration": 588,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:07.578Z",
+                  "startTime": "2026-12-10T13:59:58.715Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1191,7 +1192,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.388Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1245,7 +1246,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1299,7 +1300,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1353,7 +1354,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1407,7 +1408,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1461,7 +1462,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1515,7 +1516,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1569,7 +1570,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1623,7 +1624,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1677,7 +1678,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1731,7 +1732,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1785,7 +1786,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1839,7 +1840,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1893,7 +1894,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1947,7 +1948,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2001,7 +2002,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.308Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2055,7 +2056,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2109,7 +2110,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2163,7 +2164,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2217,7 +2218,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2271,7 +2272,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2325,7 +2326,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2379,7 +2380,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2433,7 +2434,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2487,7 +2488,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2541,7 +2542,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2595,7 +2596,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2649,7 +2650,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2703,7 +2704,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2757,7 +2758,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2811,7 +2812,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T23:36:08.389Z",
+                      "startTime": "2026-12-10T13:59:59.309Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -2832,6 +2833,1967 @@
               "id": "4c8f7e420cc033ba00ea-23091b978554393fccfd",
               "file": "integration.spec.ts",
               "line": 722,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "left-click.spec.ts",
+      "file": "left-click.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "experimental left-click mode in real Chrome with native permission prompts",
+          "file": "left-click.spec.ts",
+          "line": 124,
+          "column": 6,
+          "specs": [
+            {
+              "title": "black-hole: approved trusted left click runs a screenshot-free GPU outgoing effect and one GET",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.387Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-d6e0965d62bce48a9de8",
+              "file": "left-click.spec.ts",
+              "line": 136,
+              "column": 5
+            },
+            {
+              "title": "dimensional-rift: approved trusted left click runs a screenshot-free GPU outgoing effect and one GET",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.389Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-ac5fb76d657315376c64",
+              "file": "left-click.spec.ts",
+              "line": 136,
+              "column": 5
+            },
+            {
+              "title": "reality-shatter: approved trusted left click runs a screenshot-free GPU outgoing effect and one GET",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.391Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-34e9258e4c2d2cd7d6fd",
+              "file": "left-click.spec.ts",
+              "line": 136,
+              "column": 5
+            },
+            {
+              "title": "origin approval with switch off and switch on without an origin grant leave native navigation intact",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.395Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-c6e3cc5166ade5050190",
+              "file": "left-click.spec.ts",
+              "line": 164,
+              "column": 3
+            },
+            {
+              "title": "declining the actual site prompt adds no grant or loader",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.397Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-1c21193c30f36ae15f38",
+              "file": "left-click.spec.ts",
+              "line": 183,
+              "column": 3
+            },
+            {
+              "title": "enabling and disabling on an already-open page needs no reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.399Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-6439eef8563dd6791e68",
+              "file": "left-click.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "keeps spa native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.403Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-8d7eaf51a937f1604c0c",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps hash native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.405Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-f537ddbcbdfd3b84c367",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps shadow native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.406Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-7fc44c09374844d19c67",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps download native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.412Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-061c3ea4679227066cb5",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps new-tab native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.414Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-ec1d25de314425009e8b",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps ctrl native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.415Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-dfec82225b7ee927dcf5",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps middle native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.417Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-4523f9e34c5c734e89ac",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps sensitive native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.421Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-bebdd25415a61ab8a04d",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps reduced-motion native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.423Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-f0d19736d29e999b2090",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps synthetic native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.425Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-3cf53c6b6381802590e9",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps inline native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.430Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-9c64bcc10e67b6d71920",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps ping native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.432Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-844a5ea6f66ffb0e21c1",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps referrer native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.433Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-c0c36ce1907d30881c89",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "keeps base-target native without an outgoing render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.435Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-41b6826a95c14d750ef9",
+              "file": "left-click.spec.ts",
+              "line": 240,
+              "column": 5
+            },
+            {
+              "title": "delayReads: a stalled worker or late renderer/commit cannot strand or duplicate the GET",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.439Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-3d1a26d417bf7f073c59",
+              "file": "left-click.spec.ts",
+              "line": 293,
+              "column": 5
+            },
+            {
+              "title": "delayRenderer: a stalled worker or late renderer/commit cannot strand or duplicate the GET",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.441Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-8ac5242d87bf4d0c0a5b",
+              "file": "left-click.spec.ts",
+              "line": 293,
+              "column": 5
+            },
+            {
+              "title": "delayCommit: a stalled worker or late renderer/commit cannot strand or duplicate the GET",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.443Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-477b6932f7394a22400b",
+              "file": "left-click.spec.ts",
+              "line": 293,
+              "column": 5
+            },
+            {
+              "title": "Escape cancels or safely settles a pending click",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.448Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-055aa0f353dbdecf0dbb",
+              "file": "left-click.spec.ts",
+              "line": 317,
+              "column": 5
+            },
+            {
+              "title": "tab-switch cancels or safely settles a pending click",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.449Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-ab8add273bcb0f897202",
+              "file": "left-click.spec.ts",
+              "line": 317,
+              "column": 5
+            },
+            {
+              "title": "href-change cancels or safely settles a pending click",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.451Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-5a264f1fdd59d4fbbdc3",
+              "file": "left-click.spec.ts",
+              "line": 317,
+              "column": 5
+            },
+            {
+              "title": "disable cancels or safely settles a pending click",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.452Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-ca3f43e67102da9ec154",
+              "file": "left-click.spec.ts",
+              "line": 317,
+              "column": 5
+            },
+            {
+              "title": "revoke cancels or safely settles a pending click",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.458Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-2150a4865357c3f48859",
+              "file": "left-click.spec.ts",
+              "line": 317,
+              "column": 5
+            },
+            {
+              "title": "exclude cancels or safely settles a pending click",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.459Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-d0a03e0e5ad1ba648de4",
+              "file": "left-click.spec.ts",
+              "line": 317,
+              "column": 5
+            },
+            {
+              "title": "an unowned request and commit cannot navigate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.461Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-be07aab8eac409fad9e5",
+              "file": "left-click.spec.ts",
+              "line": 369,
+              "column": 3
+            },
+            {
+              "title": "actual worker termination releases the held GET exactly once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.466Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-3e4545aedee17d5b79db",
+              "file": "left-click.spec.ts",
+              "line": 406,
+              "column": 3
+            },
+            {
+              "title": "permission is shared safely with arrivals and the master pause disarms both modes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.467Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-2f06733fcce51314057f",
+              "file": "left-click.spec.ts",
+              "line": 424,
+              "column": 3
+            },
+            {
+              "title": "BFCache, POST forms and unapproved destinations never replay an outgoing intent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.469Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-555d527288a001ed31e4",
+              "file": "left-click.spec.ts",
+              "line": 442,
+              "column": 3
+            },
+            {
+              "title": "clicks on child spans with base[href], duplicate target=_blank links and non-focusing mousedown still transition",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.474Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-fa3e6f7a5e215a76769c",
+              "file": "left-click.spec.ts",
+              "line": 462,
+              "column": 3
+            },
+            {
+              "title": "optional left-click snapshots capture real pixels when allowed and revert to procedural when disabled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.475Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-89b2ed466bb81e400f67",
+              "file": "left-click.spec.ts",
+              "line": 490,
+              "column": 3
+            },
+            {
+              "title": "all-websites mode animates unlisted origins and partial-DOM URL path changes while ignoring query params",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                      "location": {
+                        "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                        "line": 125,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T13:59:59.477Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
+                          "location": {
+                            "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
+                            "line": 125,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aeb36caa3a6d735adc58-a9e89cd79642bc3f8b30",
+              "file": "left-click.spec.ts",
+              "line": 531,
               "column": 3
             }
           ]
@@ -2860,12 +4822,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 197,
+                  "duration": 185,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:08.392Z",
+                  "startTime": "2026-12-10T13:59:59.485Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2894,12 +4856,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2494,
+                  "duration": 2516,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:08.597Z",
+                  "startTime": "2026-12-10T13:59:59.678Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2928,12 +4890,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2063,
+                  "duration": 1834,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:11.099Z",
+                  "startTime": "2026-12-10T14:00:02.200Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -2985,7 +4947,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.171Z",
+                  "startTime": "2026-12-10T14:00:04.044Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -3039,7 +5001,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.171Z",
+                  "startTime": "2026-12-10T14:00:04.046Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -3093,7 +5055,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.171Z",
+                  "startTime": "2026-12-10T14:00:04.048Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -3147,7 +5109,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.171Z",
+                  "startTime": "2026-12-10T14:00:04.051Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -3201,7 +5163,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.171Z",
+                  "startTime": "2026-12-10T14:00:04.053Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -3255,7 +5217,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.171Z",
+                  "startTime": "2026-12-10T14:00:04.054Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -3309,7 +5271,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.171Z",
+                  "startTime": "2026-12-10T14:00:04.056Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -3363,7 +5325,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.171Z",
+                  "startTime": "2026-12-10T14:00:04.061Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -3410,12 +5372,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1235,
+                  "duration": 1253,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:13.175Z",
+                  "startTime": "2026-12-10T14:00:04.066Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3444,12 +5406,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 766,
+                  "duration": 643,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:14.417Z",
+                  "startTime": "2026-12-10T14:00:05.325Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3478,12 +5440,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2217,
+                  "duration": 2092,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:15.190Z",
+                  "startTime": "2026-12-10T14:00:05.974Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3520,12 +5482,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 479,
+                  "duration": 567,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:17.418Z",
+                  "startTime": "2026-12-10T14:00:08.078Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3554,12 +5516,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 668,
+                  "duration": 1231,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:17.903Z",
+                  "startTime": "2026-12-10T14:00:08.651Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3585,7 +5547,7 @@
                   "description": "Native Chrome extension management UI is required; no management permission added.",
                   "location": {
                     "file": "/home/findteam/portalfx/tests/e2e/release.spec.ts",
-                    "line": 117,
+                    "line": 125,
                     "column": 8
                   }
                 }
@@ -3598,19 +5560,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 1,
+                  "duration": 0,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:18.576Z",
+                  "startTime": "2026-12-10T14:00:09.887Z",
                   "annotations": [
                     {
                       "type": "skip",
                       "description": "Native Chrome extension management UI is required; no management permission added.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/release.spec.ts",
-                        "line": 117,
+                        "line": 125,
                         "column": 8
                       }
                     }
@@ -3623,7 +5585,7 @@
           ],
           "id": "7324964a6aa193ebd049-cb3b4ca37088b756a4bc",
           "file": "release.spec.ts",
-          "line": 116,
+          "line": 124,
           "column": 1
         }
       ]
@@ -3650,12 +5612,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1050,
+                  "duration": 1077,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:18.589Z",
+                  "startTime": "2026-12-10T14:00:09.900Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3689,12 +5651,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 891,
+                  "duration": 857,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:19.648Z",
+                  "startTime": "2026-12-10T14:00:10.986Z",
                   "annotations": [
                     {
                       "type": "coverage",
@@ -3728,12 +5690,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 735,
+                  "duration": 765,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:20.547Z",
+                  "startTime": "2026-12-10T14:00:11.851Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3762,12 +5724,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1175,
+                  "duration": 1056,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:21.292Z",
+                  "startTime": "2026-12-10T14:00:12.629Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3796,12 +5758,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 21061,
+                  "duration": 20732,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:22.477Z",
+                  "startTime": "2026-12-10T14:00:13.692Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3838,12 +5800,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1027,
+                  "duration": 880,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:43.554Z",
+                  "startTime": "2026-12-10T14:00:36.789Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3872,12 +5834,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 990,
+                  "duration": 1139,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:44.587Z",
+                  "startTime": "2026-12-10T14:00:37.676Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3906,12 +5868,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 790,
+                  "duration": 624,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T23:36:45.582Z",
+                  "startTime": "2026-12-10T14:00:38.821Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -3929,10 +5891,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-09T23:35:32.106Z",
-    "duration": 74413.14099999999,
+    "startTime": "2026-12-10T13:59:23.769Z",
+    "duration": 71054.75499999999,
     "expected": 28,
-    "skipped": 51,
+    "skipped": 87,
     "unexpected": 0,
     "flaky": 0
   }

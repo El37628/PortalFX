@@ -1,6 +1,6 @@
 # Install and update the local beta
 
-PortalFX `0.1.1-beta.1` is a local candidate. Public distribution is pending the release checklist. Chrome for Testing fixture automation is separate from a retail Chrome installation check.
+PortalFX `0.1.3-beta.1` is a local pre-release candidate. Public distribution is pending the release checklist. Chrome for Testing fixture automation is separate from a retail Chrome installation check.
 
 ## Build
 
@@ -11,16 +11,16 @@ pnpm install --frozen-lockfile
 pnpm package:extension
 ```
 
-This produces `apps/extension/.output/portalfx-0.1.1-beta.1-chrome.zip` and its `.sha256` sidecar. The ZIP is built from the audited production directory with fixed dates, sorted filenames and fixed permissions. It contains no source maps, remote runtime code, capture files or private keys.
+This produces `apps/extension/.output/portalfx-0.1.3-beta.1-chrome.zip` and its `.sha256` sidecar. The ZIP is built from the audited production directory with fixed dates, sorted filenames and fixed permissions. It contains no source maps, remote runtime code, capture files or private keys.
 
 ## Load unpacked in a clean desktop profile
 
 1. Create a separate Chrome profile for the beta. Extract the ZIP into a stable directory you will keep for future updates. Developers can load `apps/extension/.output/chrome-mv3` directly.
 2. Open `chrome://extensions`, turn on Developer mode and choose Load unpacked. Select the extracted directory containing `manifest.json`.
-3. Confirm the displayed version and icon. Pin PortalFX if desired. No website origin grant is required to install.
+3. Confirm version `0.1.3` (`0.1.3-beta.1`), crisp icon, and clear Errors badge. Pin PortalFX if desired. No website origin grant is required to install.
 4. Open Studio from the toolbar popup. Preview the synthetic artwork, select an effect, review Use page pixels, reduced motion and sound settings.
 5. Open a supported HTTP(S) page. Explicitly click Play in the popup or use the separate Play shortcut, normally Ctrl+Shift+Y (Command on macOS). Assign conflicting shortcuts at `chrome://extensions/shortcuts`.
-6. For the link action, use PortalFX's separate context-menu item on a focused ordinary top-document link. Escape before commit cancels it. Ordinary links, forms and browser navigation remain native.
+6. For the link action, use PortalFX's separate context-menu item on a focused ordinary top-document link. Escape before commit cancels it. Ordinary links, forms and browser navigation remain native unless experimental left-click mode is enabled.
 7. Optional arrival requires your exact-origin grant in Studio. It renders procedurally without capturing the destination. Removing the grant unregisters that origin.
 
 Unpacked loading does not require a GitHub push or a store account. It does not provide automatic store updates. Chrome may show development-mode warnings; do not disable browser protections or enterprise policies to remove them.
@@ -41,9 +41,9 @@ The Studio enabled switch stops effects while keeping your configuration. Turnin
 
 - No effect: check enabled/site rules, focus, reduced motion, restricted contexts and Chrome-assigned shortcuts. Inspect the local diagnostics in Studio. A safe skip is intentional when identity or timing cannot be established.
 - Capture unavailable: use procedural rendering or disable Use page pixels. Do not grant broad access to try to bypass a restriction.
-- Arrival absent: verify the exact origin was granted and not excluded. Redirect mismatches, expired tickets and BFCache restoration can intentionally skip it.
+- Arrival absent: verify the exact origin was granted (or **All websites & URL path changes** is active) and not excluded. Redirect mismatches, expired tickets, and query-only URL changes intentionally skip it.
 - Jank: start with Auto/Low, keep sound off unless wanted, or disable effects. Hardware performance remains unverified until the physical matrix is recorded.
 
 See [permissions and support matrix](permissions.md), [known limitations](release/KNOWN_ISSUES.md) and [release checklist](release/RELEASE_CHECKLIST.md).
 
-Experimental left-click mode is off by default, including after upgrades. In the popup or Studio, enable **Left-click effects (experimental)** and approve individual source sites. See [permissions and limitations](permissions.md).
+Experimental left-click mode starts off by default until enabled. In the popup or Studio, enable **Left-click effects (experimental)** (with exact-origin approvals in Studio) or turn on **All websites & URL path changes** / **Allow left-click snapshots** to authorize `<all_urls>` across non-excluded sites. See [permissions and limitations](permissions.md).

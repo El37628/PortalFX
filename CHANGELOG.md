@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3-beta.1 — 10 December 2026 — local pre-release candidate
+
+This pre-release candidate is prepared locally after UI refinement, transition hardening, and Store doc alignment. It has not been submitted to or approved by the Chrome Web Store.
+
+- Redesigned Cinematic Dark Studio workbench and extension popup (`@portalfx/ui`, Studio components, Popup) with asymmetric effect rail + live preview stage layout, layered `@layer base` styling, custom optical SVG portal mark and upgraded effect artwork, aligned selects/toolbar, tabular telemetry readouts, and strict lightweight chunk budgets.
+- Fixed duplicate `THREE.WARNING: Multiple instances of Three.js being imported.` across repeated SPA/document transitions by probing active `controllerDocs` before injecting `controller.js` and caching `playOverlay` via `rendererKey` (`overlay.js` injected at most once per active document).
+- Added opt-in `<all_urls>` support for **All websites & URL path changes** and **Allow left-click snapshots**, automatic `origin + pathname` SPA/DOM route and Back/Forward transitions (ignoring query-parameter-only and `#hash` updates), relaxed clickable wrapper/base-href anchor checks, tuned transition durations (`>= 510 ms`), and `110 ms` popup-close capture settle timing.
+- Updated `docs/PRIVACY_POLICY.md` (bundled `privacy.html` & `site/privacy.html`), `docs/permissions.md`, `docs/INSTALLATION.md`, Store disclosures/listing drafts, release media under `assets/release/0.1.3-beta.1/`, and release checklist.
+
 ## 0.1.0-beta.1 — 10 December 2026 — local candidate
 
 This candidate is prepared locally. It has not been publicly released or approved by the Chrome Web Store.

@@ -1,6 +1,6 @@
 # Store listing draft — publisher review pending
 
-Working name approved for local preparation: PortalFX. MIT selected by the owner on 10 December 2026. This is copy for a future listing, not a submitted or approved listing.
+Working name approved for local preparation: PortalFX. MIT selected by the owner on 10 December 2026. This is draft copy for `0.1.3-beta.1`, not a submitted or approved Chrome Web Store listing.
 
 ## Product copy
 
@@ -8,21 +8,21 @@ Title: **PortalFX — Cinematic page effects**
 
 Short description:
 
-> Three cinematic page effects, rendered locally. Play explicitly, customize in Studio, and control optional site arrivals.
+> Three cinematic WebGL page effects, rendered locally. Play explicitly, tune in Studio, and opt into link & route transitions.
 
 Full description:
 
-Bring a little cinema to a page when you choose. PortalFX renders three original effects on your device: Black Hole bends a page around a luminous core, Dimensional Rift opens a charged seam, and Reality Shatter separates the image into irregular glass-like fragments.
+Bring a touch of cinema to your browser on your terms. PortalFX renders three original Three.js/WebGL2 effects directly on your device: Black Hole warps the frame around a luminous core, Dimensional Rift tears open a charged prism seam, and Reality Shatter fractures the viewport into flying glass shards.
 
-Open the toolbar popup and choose Play, use your assigned shortcut, or select PortalFX's separate action on a supported ordinary link. Studio lets you preview synthetic artwork, adjust the effects, save local presets and import or export bounded preset JSON. Optional arrival reveals work only on origins you explicitly approve.
+Trigger effects cleanly when you choose: open the compact toolbar popup and click Play on this page, press your keyboard shortcut (Ctrl+Shift+Y / Cmd+Shift+Y), or right-click an eligible link to run PortalFX: open link in this tab. Inside the PortalFX Studio workbench you can preview synthetic scenes live, fine-tune shader parameters, inspect frame timings and estimated VRAM usage, manage local presets, and import/export schema-checked JSON files.
 
-Page-pixel mode processes one visible frame locally in memory during an explicit effect. Frames are never uploaded or saved by the extension. Turn off Use page pixels for procedural rendering, exclude individual sites, or disable effects globally. Sound is off until you opt in; reduced motion is respected by default.
+Need automatic transitions while browsing? PortalFX starts with zero website host permissions on install. You can selectively approve individual origins for procedural arrivals or left-click transitions, or explicitly turn on All websites & URL path changes (and optional transient left-click snapshots) to animate eligible same-tab links, SPA/DOM pathname updates, and Back/Forward navigation while leaving query-only changes native. Escape cancels immediately.
 
-PortalFX does not animate every click or browser navigation. It leaves ordinary links, SPA routes, forms and browser controls native, and safely skips unsupported or sensitive contexts. Performance varies by device; quality may step down within its memory budget. This beta has no account, server, background telemetry or external runtime code.
+Page-pixel mode processes one visible viewport frame in volatile memory only and disposes it immediately when the effect finishes or cancels—frames are never saved or uploaded. Disable Use page pixels anytime for procedural graphics, skip any domain with Skip this site, or opt in to local synthesized sound cues. PortalFX leaves modified/middle clicks, downloads, forms, incognito windows, and protected/sensitive contexts native. No accounts, servers, analytics, or external runtime code.
 
 ## Media supplied locally
 
-Run `PORTALFX_EVIDENCE_PHASE=phase-7 pnpm assets:store` after the phase-end native suite. Outputs are under `assets/release/0.1.0-beta.1/`: five direct Studio screenshots, two original icon-based promotional images and an unretimed native synthetic handoff video. `provenance.json` identifies every file and hash. Inspect all images before uploading; none demonstrates hardware FPS or public-site compatibility. The extension ZIP contains 16/32/48/128px icons. Store screenshots are 1280×800; promotional artwork is 440×280 / 1400×560. [Current image guidance](https://developer.chrome.com/docs/webstore/images).
+Run `PORTALFX_EVIDENCE_PHASE=phase-7 pnpm assets:store` after the phase-end native suite. Outputs are under `assets/release/0.1.3-beta.1/`: five direct built `0.1.3-beta.1` Studio screenshots, two original vector-derived promotional images, and an unretimed native synthetic handoff video. `provenance.json` identifies every file and hash. Inspect all images before uploading; none demonstrates physical GPU FPS or retail public-site compatibility. The extension ZIP contains 16/32/48/128px icons. Store screenshots are 1280×800; promotional artwork is 440×280 / 1400×560. [Current image guidance](https://developer.chrome.com/docs/webstore/images).
 
 The demo remains a local WebM. A store video URL requires the publisher to upload it to a supported video host separately; no upload has been performed.
 
@@ -34,8 +34,8 @@ Exact-name searches found existing projects including [PortalFx on SourceForge](
 
 - Publisher/legal identity and support contact.
 - Final display name after availability/rights review.
-- Verified HTTPS privacy-policy URL (the generated page is prepared in `site/privacy.html`).
-- Store-assigned item ID/public key and reviewer instructions tied to the actual uploaded ZIP hash.
-- Release-gate sign-off and intended beta audience/visibility.
+- Verified HTTPS privacy-policy URL (e.g., publishing `site/privacy.html` after reviewing `docs/PRIVACY_POLICY.md`).
+- Store-assigned item ID/public key and reviewer instructions covering optional `<all_urls>` toggles, tied to the exact uploaded ZIP hash.
+- Release-gate sign-off (physical GPU + retail Chrome smoke tests) and intended beta audience/visibility.
 
 The [disclosure worksheet](STORE_DISCLOSURES.md) and [release checklist](RELEASE_CHECKLIST.md) must agree with the uploaded build. Publishing proceeds through the [Chrome Developer Dashboard](https://developer.chrome.com/docs/webstore/publish), not a GitHub push alone.

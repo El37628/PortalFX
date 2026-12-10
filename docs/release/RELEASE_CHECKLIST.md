@@ -1,25 +1,25 @@
-# Release sign-off — 0.1.0-beta.1
+# Release sign-off — 0.1.3-beta.1
 
-Status: **local candidate prepared and verified; not approved for public release**. The user requested Phase 7 preparation while the last physical/manual Phase 6 gates remain pending. This permits local, reversible release work, not bypassing those gates or publishing.
+Status: **local pre-release candidate prepared and verified; manual smoke test, policy hosting, and Chrome Web Store submission pending**.
 
 ## Prepared locally
 
 - [x] Keep PortalFX provisional and record preliminary name collisions; final naming remains below.
-- [x] Apply owner-selected MIT license and keep dependency/asset provenance notices.
-- [x] Implement versioned original icons, bundled/publishable privacy page and truthful capture/shortcut copy.
-- [x] Implement deterministic ZIP packaging, exact-build archive audit and repeatable archive hashes.
-- [x] Prepare installation/update/removal instructions, known issues, changelog, store copy/disclosures and voluntary feedback process.
-- [x] Prepare manual-only GitHub Pages handoff; no push or hosting action performed.
-- [x] Run the consolidated phase-end checks and actual ZIP installation/upgrade/disable/uninstall coverage (116 unit / 28 headless / 79 native Chrome tests passed).
-- [x] Generate and visually inspect five actual Studio screenshots, two promotional images and the unretimed synthetic native demo.
-- [x] Record actual candidate hash, sizes and results in the Phase 7 report and progress record.
+- [x] Apply owner-selected MIT license and keep dependency/asset provenance notices (`16` production dependencies audited).
+- [x] Implement versioned original icons, synchronized bundled (`privacy.html`) and publishable (`site/privacy.html`) privacy policies covering optional `<all_urls>` left-click/route transitions, and aligned Store listing/disclosure drafts.
+- [x] Implement deterministic ZIP packaging, exact-build archive audit, and repeatable clean-build archive hashes.
+- [x] Prepare installation/update/removal instructions, known issues, changelog, store copy/disclosures, permissions matrix, and voluntary feedback guide for `0.1.3-beta.1`.
+- [x] Prepare static `site/` directory (`site/privacy.html`, `site/index.html`, `.nojekyll`) ready for manual Netlify or GitHub Pages HTTPS deployment; no push or hosting upload performed.
+- [x] Run consolidated `0.1.3-beta.1` verification including actual ZIP installation, upgrade, disable/uninstall, Studio/Popup redesign, and left-click/route E2E coverage (`120` unit / `28` headless / `115` native Chrome tests passed with `0` failed, `0` skipped, `0` flaky in the native run).
+- [x] Generate and visually inspect five built `0.1.3-beta.1` Studio screenshots, two promotional images, and the unretimed synthetic native demo under `assets/release/0.1.3-beta.1/`.
+- [x] Record candidate hash, sizes, and automated audit outcomes in `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/0.1.3-beta.1/provenance.json`.
 
 ## Required external/manual sign-off
 
 - [ ] Physical reference GPU/high-DPI benchmark and capture/prepare calibration: named device, driver, browser, renderer, tier, first/warm sample counts and targets/outcomes. No SwiftShader certification.
-- [ ] Clean-profile retail Chrome installation and representative public-site smoke checks. Record tested sites/actions/unsupported cases, including normal native links/forms/history after effects are disabled.
+- [ ] Clean-profile retail Chrome installation and representative public-site smoke checks (ordinary links, SPA routes, Back/Forward, query-param filtering, snapshot toggle, Escape cancellation, forms, normal browsing after disable, zero `THREE.WARNING` or console errors in `chrome://extensions`).
 - [ ] Final product name after store/registry/rights checks; publisher decision recorded.
-- [ ] Publisher identity, support contact and a verified public HTTPS privacy URL; live disclosures reviewed against the candidate.
+- [ ] Upload `site/` manually (e.g. Netlify / GitHub Pages), confirm HTTP 200 HTTPS URL for `/privacy.html`, record publisher identity and support contact, and verify live Chrome Web Store disclosures match `docs/release/STORE_DISCLOSURES.md` and `docs/PRIVACY_POLICY.md`.
 - [ ] Store item/public key/ID and update behavior reviewed for that real item.
 - [ ] Owner approves the exact ZIP hash and intended beta audience after all above gates pass.
 - [ ] Small beta distributed; voluntary feedback collected and triaged; follow-up defaults justified by evidence.
@@ -27,11 +27,11 @@ Status: **local candidate prepared and verified; not approved for public release
 
 ## Evidence record
 
-Candidate ZIP: `apps/extension/.output/portalfx-0.1.0-beta.1-chrome.zip` — 551,626 bytes, 19 entries; exact build audit and independent unzip check passed.
+Candidate ZIP: `apps/extension/.output/portalfx-0.1.3-beta.1-chrome.zip` — `562,865` bytes, `20` entries; exact build audit and independent unzip check passed.
 
-SHA-256: `20baccd2f431bd3a8914fd40bb5fae0d141911fe14c4cef1beb1d21f4050c22e`. Clean frozen build reproduced this ZIP. Actual test counts: 116 unit / 28 headless / 79 native passed. See `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/0.1.0-beta.1/provenance.json`.
+SHA-256: `9c36bd3eb6734b2a5f1cbf190600832314acc8fa54b7666ef3c99985120a81c9`. Clean frozen build reproduced this ZIP. Actual test counts: `120` unit (`12` files) / `28` headless (`87` native skipped) / `115` native (`0` failed, `0` skipped, `0` flaky) passed. See `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/0.1.3-beta.1/provenance.json`.
 
-Publisher/support/privacy URL/store ID: pending owner configuration.
+Publisher/support/privacy URL/store ID: pending owner configuration and manual Netlify/Pages upload.
 
 Hardware/public-site sign-off and reviewer/date: pending physical execution.
 

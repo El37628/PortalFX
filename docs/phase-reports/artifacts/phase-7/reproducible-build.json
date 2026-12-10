@@ -1,7 +1,7 @@
 {
   "node": "v22.20.0",
   "frozenOfflineInstall": true,
-  "zipSha256": "f4f64ee17108738486f0872a484c83d4d5462aff0f69b558be5abc6f3fe47d7f",
+  "zipSha256": "9c36bd3eb6734b2a5f1cbf190600832314acc8fa54b7666ef3c99985120a81c9",
   "outputs": {
     "apps/extension/.output/chrome-mv3": {
       "assets/LeftClickSettings-Dy4byXGj.css": "d3b86918db7ef647ee062f4a8156676be45be59d27fd982db16191919937e69c",
@@ -22,7 +22,7 @@
       "manifest.json": "54d0e1edb64250436f6825d1d226f005b28f1de300e3d958f4e28aa0aa271430",
       "options.html": "cfcf558cbf25242ef149b8abc13df185cd9510912ef86312594caf4b81beea0e",
       "popup.html": "292c3a03fa16337e5691da8229008248a648384a5a515ee467270ab7ef215cad",
-      "privacy.html": "e93f4a95ea12eae3fa1745b929d6b0a0fca35f70d2f31b90845da43a28dcd644",
+      "privacy.html": "bec563adf47c7cdfa2b33d70df705f854e3cf262061cc604c7f0533e4443c38e",
       "THIRD_PARTY_NOTICES.txt": "fc2ed3a637ef94dd21de25ace2eaaf945a3be2155a7d6295d290f26ff8cf53c5"
     },
     "apps/playground/dist": {

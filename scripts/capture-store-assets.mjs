@@ -9,8 +9,11 @@ import { phaseArtifacts } from './evidence.mjs';
 const { version } = await releaseInfo();
 const directory = path.resolve(`assets/release/${version}`);
 await mkdir(directory, { recursive: true });
+const chromePath = process.env.PORTALFX_CHROME_PATH;
 const context = await chromium.launchPersistentContext('', {
-  channel: 'chromium',
+  ...(chromePath
+    ? { executablePath: chromePath, ignoreDefaultArgs: ['--disable-extensions'] }
+    : { channel: 'chromium' }),
   headless: true,
   viewport: { width: 1280, height: 800 },
   args: [
