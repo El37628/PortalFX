@@ -101,3 +101,9 @@ Use: reload the unpacked extension in `chrome://extensions`, open the popup or S
 11 December 2026. Fixed an early cancellation in the local 1.1.0 build when a Chrome URL update followed the document's route notification. Back and Forward on a different pathname now share one procedural destination reveal with subsequent query updates. The existing opt-in, permissions and navigation behavior apply.
 
 The previous build reached the Back URL without starting the effect in the new regression. Phase-end validation passed 121 unit tests and 28 headless tests. The first full native run passed 105 tests and caught one duplicate shortcut diagnostics regression, which was corrected. All six targeted native checks on the final build passed, including two runs of the Back regression. The final ZIP audit and clean offline reproducibility check passed. Retail-site and physical GPU gates remain open. [Phase 8B report](phase-reports/phase-8b.md).
+
+## Phase 8C — Back navigation follow-up
+
+11 December 2026. The previous build reproduced a missing reveal on in-app Back between views that shared a pathname and differed in query parameters. The existing opt-in now distinguishes a committed history traversal from an ordinary query edit. It waits for the destination document and deduplicates the browser and document signals. Filter edits, hash-only navigation and entries with the same path and query do not start effects.
+
+Local maintenance checks passed: 121 unit tests, 28 headless browser cases (81 native-only skips) and 12 focused native Chrome cases. The native fixtures used Chrome's actual Back and Forward shortcuts, an in-app Back button, and both real document reload and BFCache restore. The clean offline build matched the audited local ZIP. Retail public-site and physical GPU gates remain open. [Phase 8C report](phase-reports/phase-8c.md).

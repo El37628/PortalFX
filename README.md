@@ -90,7 +90,7 @@ Explicit playback (and optional **Allow left-click snapshots**) can process **on
 
 There are no accounts, servers, analytics or external runtime requests. Install-time permissions are limited to `activeTab`, `scripting` and `storage`. Optional arrival, per-site left-click, and opt-in `<all_urls>` left-click/route transitions remain revocable anytime.
 
-**Ordinary browsing stays native by default.** Opt in to experimental left-click / URL-path mode to animate eligible same-tab links, `origin + pathname` route updates (ignoring query/hash changes), and Back/Forward navigation. Ctrl/Cmd-click, middle-click, downloads, forms and page-prevented events retain native behavior. PortalFX does not promise a seamless canvas across origins. Unsupported contexts skip safely. Sensitive-page checks cannot identify every private page; capture opt-out and exclusions remain available. Shadow DOM provides style isolation, not a privacy boundary.
+**Ordinary browsing stays native by default.** Opt in to experimental left-click / URL-path mode to animate eligible same-tab links, `origin + pathname` route updates and Back/Forward navigation, including history entries with different queries. Ctrl/Cmd-click, middle-click, downloads, forms and page-prevented events retain native behavior. PortalFX does not promise a seamless canvas across origins. Unsupported contexts skip safely. Sensitive-page checks cannot identify every private page; capture opt-out and exclusions remain available. Shadow DOM provides style isolation, not a privacy boundary.
 
 [Privacy policy](docs/PRIVACY_POLICY.md) · [Permissions and support matrix](docs/permissions.md) · [Known limitations](docs/release/KNOWN_ISSUES.md)
 

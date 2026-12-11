@@ -28,6 +28,7 @@ export default defineContentScript({
           expected: ReturnType<typeof viewport>;
           target?: string;
           route?: string;
+          queryTraversal?: true;
           respectReducedMotion: boolean;
           expiresAt: number;
           played: boolean;
@@ -99,7 +100,8 @@ export default defineContentScript({
               ? current !== undefined &&
                 message.sessionId === current.id &&
                 !current.abort.signal.aborted &&
-                (!current.route || routeKey(location.href) === current.route) &&
+                (!current.route ||
+                  routeKey(location.href, current.queryTraversal) === current.route) &&
                 current.expiresAt > Date.now()
               : !current)
             ? {
@@ -113,7 +115,7 @@ export default defineContentScript({
       } else if (message.type === 'begin') {
         const respectReducedMotion = message.respectReducedMotion ?? true;
         const currentVp = viewport();
-        const route = routeKey(message.routeHref);
+        const route = routeKey(message.routeHref, message.queryTraversal);
         const geometryOk = route
           ? currentVp.width === message.viewport.width &&
             currentVp.height === message.viewport.height &&
@@ -127,7 +129,8 @@ export default defineContentScript({
           message.expiresAt <= Date.now() ||
           message.expiresAt > Date.now() + 1500 ||
           !pageEligible(message.target, respectReducedMotion) ||
-          (message.routeHref !== undefined && (!route || routeKey(location.href) !== route)) ||
+          (message.routeHref !== undefined &&
+            (!route || routeKey(location.href, message.queryTraversal) !== route)) ||
           !geometryOk
         ) {
           respond({ ok: false });
@@ -148,6 +151,7 @@ export default defineContentScript({
           expected: message.viewport,
           ...(message.target ? { target: message.target } : {}),
           ...(route ? { route } : {}),
+          ...(message.queryTraversal ? { queryTraversal: true as const } : {}),
           respectReducedMotion,
           expiresAt: message.expiresAt,
           played: false,
@@ -210,7 +214,7 @@ export default defineContentScript({
           owner.expiresAt <= Date.now() ||
           !pageEligible(owner.target, message.respectReducedMotion ?? owner.respectReducedMotion) ||
           (owner.route
-            ? routeKey(location.href) !== owner.route
+            ? routeKey(location.href, owner.queryTraversal) !== owner.route
             : !viewportUnchanged(owner.expected)) ||
           (message.stage === 'arrival' &&
             ((!message.routeChange && arrivalPlayed) || message.pixels)) ||

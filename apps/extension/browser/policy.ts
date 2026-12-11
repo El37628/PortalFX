@@ -37,10 +37,12 @@ export function allowedUrl(raw: string | undefined): URL | undefined {
   }
 }
 
-// Filter and hash changes are outside the URL-path effect's scope.
-export function routeKey(raw: string | undefined): string | undefined {
+// Include search only when comparing a committed history traversal.
+export function routeKey(raw: string | undefined, includeSearch = false): string | undefined {
   const url = allowedUrl(raw);
-  return url ? `${url.origin}${url.pathname.replace(/\/+$/, '')}` : undefined;
+  return url
+    ? `${url.origin}${url.pathname.replace(/\/+$/, '')}${includeSearch ? url.search : ''}`
+    : undefined;
 }
 
 export function exactOriginPattern(raw: string): string | undefined {

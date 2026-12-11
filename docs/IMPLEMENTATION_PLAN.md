@@ -638,6 +638,15 @@ Local 1.1.0 maintenance (11 December 2026). Fix notification ordering for the ex
 
 **Phase 8B status:** Local route reliability checks passed. The final native rerun passed all six targeted cases, including repeated Back/Forward and the rapid shortcut regression. See [Phase 8B](phase-reports/phase-8b.md). The Phase 8 production compatibility gate remains open.
 
+### Phase 8C — Back navigation follow-up
+
+Add coverage for Chrome's Back command and in-app traversal between history entries with the same pathname. Treat committed Back/Forward changes to the query as navigation in the existing opt-in mode. Regular query edits and hash-only changes still skip effects. Prepare a reveal after the destination has been restored and keep the browser's native history operation.
+
+- [x] Detect committed history traversals, handle destination readiness and deduplicate browser signals.
+- [x] Verify the built extension with native Chrome Back, Forward, in-app Back, and full-document history restoration.
+
+**Phase 8C status:** Local maintenance validation passed with 121 unit cases, 28 headless cases and 12 focused native cases. Public-site compatibility remains open. See [Phase 8C](phase-reports/phase-8c.md).
+
 ### Phase 8 — Post-release expansions (independently scoped)
 
 - [ ] Investigate optional automatic outgoing mode only if Phase 0/4 evidence supports it, privacy review is passed and user feedback justifies access. Ship behind explicit opt-in or keep experimental.

@@ -21,7 +21,7 @@ export default defineContentScript({
       respectReducedMotion = true,
       allSites = false,
       refreshId = 0,
-      lastRoute = routeKey(location.href),
+      lastHref = location.href,
       backForwardNotified = false;
     let pending:
       | {
@@ -58,18 +58,60 @@ export default defineContentScript({
       location.assign(target);
       return true;
     };
-    const notifyRoute = (
-      reason: 'bfcache' | 'popstate' | 'back-forward' | 'navigation',
-      force = false,
-    ) => {
-      const next = routeKey(location.href);
-      if (!force && next === lastRoute) return;
-      lastRoute = next;
+    type RouteReason = 'bfcache' | 'popstate' | 'back-forward' | 'navigation';
+    let routeNotice:
+      | {
+          href: string;
+          reason: RouteReason;
+          queryTraversal: boolean;
+          expiresAt: number;
+        }
+      | undefined;
+    let routeTimer: number | undefined;
+    const scheduleRouteNotice = () => {
+      if (!routeNotice || routeTimer !== undefined) return;
+      // History updates can precede the site's popstate handler and scroll
+      // restoration. Report the destination after that browser task finishes.
+      routeTimer = window.setTimeout(() => {
+        routeTimer = undefined;
+        const notice = routeNotice;
+        if (!notice) return;
+        if (Date.now() >= notice.expiresAt || routeKey(notice.href) !== routeKey(location.href)) {
+          routeNotice = undefined;
+          return;
+        }
+        if (
+          !enabled ||
+          !allSites ||
+          document.readyState === 'loading' ||
+          document.visibilityState !== 'visible'
+        )
+          return;
+        routeNotice = undefined;
+        void chrome.runtime
+          .sendMessage({
+            v: 1,
+            type: 'route-notify',
+            reason: notice.reason,
+            href: location.href,
+            ...(notice.queryTraversal ? { queryTraversal: true } : {}),
+          })
+          .catch(() => undefined);
+      }, 0);
+    };
+    const notifyRoute = (reason: RouteReason, force = false) => {
+      const href = location.href;
+      const next = routeKey(href);
+      const previous = routeKey(lastHref);
+      const queryTraversal =
+        reason === 'popstate' &&
+        next === previous &&
+        routeKey(href, true) !== routeKey(lastHref, true);
+      lastHref = href;
+      if (!next || (!force && next === previous && !queryTraversal)) return;
       stop();
-      if (!next || !enabled || !allSites || document.visibilityState !== 'visible') return;
-      void chrome.runtime
-        .sendMessage({ v: 1, type: 'route-notify', reason, href: location.href })
-        .catch(() => undefined);
+      routeNotice = { href, reason, queryTraversal, expiresAt: Date.now() + 500 };
+      scheduleRouteNotice();
     };
     const refresh = async () => {
       const id = ++refreshId;
@@ -98,12 +140,10 @@ export default defineContentScript({
             PerformanceNavigationTiming | undefined;
           if (navEntry?.type === 'back_forward') {
             backForwardNotified = true;
-            const fireBackForward = () => notifyRoute('back-forward', true);
-            if (document.readyState === 'loading')
-              ctx.addEventListener(document, 'DOMContentLoaded', fireBackForward, { once: true });
-            else fireBackForward();
+            if (!routeNotice) notifyRoute('back-forward', true);
           }
         }
+        scheduleRouteNotice();
       } catch {
         enabled = false;
         allSites = false;
@@ -182,18 +222,19 @@ export default defineContentScript({
         });
     });
     ctx.addEventListener(window, 'keydown', (event) => {
-      if (event.key === 'Escape') stop();
+      if (event.key === 'Escape') {
+        stop();
+        routeNotice = undefined;
+      }
     });
-    for (const type of [
-      'blur',
-      'pagehide',
-      'hashchange',
-      'scroll',
-      'resize',
-      'compositionstart',
-    ] as const)
+    for (const type of ['blur', 'hashchange', 'scroll', 'resize', 'compositionstart'] as const)
       ctx.addEventListener(window, type, stop);
-    ctx.addEventListener(window, 'popstate', () => {
+    ctx.addEventListener(window, 'pagehide', () => {
+      stop();
+      routeNotice = undefined;
+    });
+    ctx.addEventListener(window, 'popstate', (event) => {
+      if (!event.isTrusted) return;
       stop();
       notifyRoute('popstate');
     });
@@ -212,6 +253,7 @@ export default defineContentScript({
     navigationApi?.addEventListener(
       'currententrychange',
       (event) => {
+        if (!event.isTrusted) return;
         notifyRoute(event.navigationType === 'traverse' ? 'popstate' : 'navigation');
       },
       { signal: navListeners.signal },
@@ -219,24 +261,25 @@ export default defineContentScript({
     ctx.addEventListener(matchMedia('(prefers-reduced-motion: reduce)'), 'change', () => {
       if (respectReducedMotion) stop();
     });
+    ctx.addEventListener(document, 'DOMContentLoaded', scheduleRouteNotice, { once: true });
     ctx.addEventListener(document, 'visibilitychange', () => {
-      if (document.visibilityState !== 'visible') stop();
+      if (document.visibilityState === 'visible') scheduleRouteNotice();
+      else stop();
     });
     ctx.addEventListener(window, 'pageshow', (event) => {
       stop();
-      lastRoute = routeKey(location.href);
       if (event.persisted) {
         backForwardNotified = true;
-        if (enabled && allSites) notifyRoute('bfcache', true);
-        else void refresh().then(() => notifyRoute('bfcache', true));
-      } else {
-        void refresh();
+        notifyRoute('bfcache', true);
       }
+      void refresh();
     });
     ctx.onInvalidated(() => {
       if (pending) navigate();
       enabled = false;
       ++refreshId;
+      routeNotice = undefined;
+      clearTimeout(routeTimer);
       navListeners.abort();
       chrome.runtime.onMessage.removeListener(listener);
       delete world[key];

@@ -42,6 +42,8 @@ export default defineBackground(() => {
       epoch: number;
       documentId?: string;
       inProgress: boolean;
+      started: boolean;
+      queryRoute?: string;
     }
   >();
   const currentRouteTransition = (tabId: number) => {
@@ -103,11 +105,13 @@ export default defineBackground(() => {
     tabId: number,
     windowId: number,
     allowPendingRoute?: string,
+    queryTraversal = false,
   ): Promise<boolean> => {
     const [tab, window] = await Promise.all([chrome.tabs.get(tabId), chrome.windows.get(windowId)]);
     const pendingOk =
       !tab.pendingUrl ||
-      (allowPendingRoute !== undefined && routeKey(tab.pendingUrl) === allowPendingRoute);
+      (allowPendingRoute !== undefined &&
+        routeKey(tab.pendingUrl, queryTraversal) === allowPendingRoute);
     return (
       tab.active &&
       tab.windowId === windowId &&
@@ -206,14 +210,16 @@ export default defineBackground(() => {
     ).success;
   const valid = async (source: Source, sessionId: string) => {
     const preferences = await readPreferences();
-    const allowPendingRoute = source.routeChange ? routeKey(source.href) : undefined;
+    const allowPendingRoute = source.routeChange
+      ? routeKey(source.href, source.queryTraversal)
+      : undefined;
     if (
       source.epoch !== epochFor(source.tabId) ||
       !preferences.enabled ||
       (source.routeChange && !preferences.leftClickEnabled) ||
       isExcluded(source.href, preferences) ||
       !allowedUrl(source.href) ||
-      !(await focused(source.tabId, source.windowId, allowPendingRoute))
+      !(await focused(source.tabId, source.windowId, allowPendingRoute, source.queryTraversal))
     )
       return false;
     if (
@@ -225,7 +231,7 @@ export default defineBackground(() => {
       return false;
     const tab = await chrome.tabs.get(source.tabId);
     const hrefMatches = source.routeChange
-      ? routeKey(tab.url) === routeKey(source.href)
+      ? routeKey(tab.url, source.queryTraversal) === routeKey(source.href, source.queryTraversal)
       : tab.url === source.href;
     if (!hrefMatches || (!source.leftClick && !source.routeChange && tab.status === 'loading'))
       return false;
@@ -240,7 +246,8 @@ export default defineBackground(() => {
     return (
       checked.success &&
       (source.routeChange
-        ? routeKey(checked.data.href) === routeKey(source.href)
+        ? routeKey(checked.data.href, source.queryTraversal) ===
+          routeKey(source.href, source.queryTraversal)
         : checked.data.href === source.href) &&
       (source.routeChange
         ? source.viewport.width === checked.data.viewport.width &&
@@ -255,13 +262,20 @@ export default defineBackground(() => {
     async prepare(invocation) {
       await ready;
       const preferences = await readPreferences();
-      const allowPendingRoute = invocation.routeChange ? routeKey(invocation.href) : undefined;
+      const allowPendingRoute = invocation.routeChange
+        ? routeKey(invocation.href, invocation.queryTraversal)
+        : undefined;
       if (
         !preferences.enabled ||
         isExcluded(invocation.href, preferences) ||
         !allowedUrl(invocation.href) ||
         invocation.epoch !== epochFor(invocation.tabId) ||
-        !(await focused(invocation.tabId, invocation.windowId, allowPendingRoute))
+        !(await focused(
+          invocation.tabId,
+          invocation.windowId,
+          allowPendingRoute,
+          invocation.queryTraversal,
+        ))
       )
         return;
       if (
@@ -287,11 +301,15 @@ export default defineBackground(() => {
       if (
         !parsed.success ||
         (invocation.routeChange
-          ? routeKey(parsed.data.href) !== routeKey(invocation.href)
+          ? routeKey(parsed.data.href, invocation.queryTraversal) !==
+            routeKey(invocation.href, invocation.queryTraversal)
           : parsed.data.href !== invocation.href) ||
         invocation.epoch !== epochFor(invocation.tabId)
       )
         return;
+      const transition = invocation.routeChange && currentRouteTransition(invocation.tabId);
+      if (transition && transition.epoch === invocation.epoch)
+        transition.documentId = probed.documentId;
       return {
         ...invocation,
         documentId: probed.documentId,
@@ -311,6 +329,7 @@ export default defineBackground(() => {
           viewport: source.viewport,
           respectReducedMotion: preferences.respectReducedMotion,
           ...(source.routeChange ? { routeHref: source.href } : {}),
+          ...(source.queryTraversal ? { queryTraversal: true } : {}),
           ...(target ? { target } : {}),
         }),
       ).success;
@@ -458,6 +477,7 @@ export default defineBackground(() => {
     expectedEpoch = tab.id === undefined ? -1 : epochFor(tab.id),
     routeChange = false,
     routeDocumentId?: string,
+    queryTraversal = false,
   ) => {
     if (
       tab.id === undefined ||
@@ -475,6 +495,7 @@ export default defineBackground(() => {
       epoch: expectedEpoch,
       ...(routeChange ? { routeChange: true } : {}),
       ...(routeDocumentId ? { routeDocumentId } : {}),
+      ...(queryTraversal ? { queryTraversal: true } : {}),
       ...(target ? { target } : {}),
     };
     lastResult = await coordinator.run(invocation);
@@ -483,6 +504,7 @@ export default defineBackground(() => {
     tab: chrome.tabs.Tab,
     href: string | undefined = tab.url,
     documentId?: string,
+    queryTraversal = false,
   ) => {
     const tabId = tab.id;
     const route = routeKey(href);
@@ -495,13 +517,16 @@ export default defineBackground(() => {
       arrivalRuns.has(tabId)
     )
       return;
+    const queryRoute = queryTraversal ? routeKey(href, true) : undefined;
     const existing = currentRouteTransition(tabId);
-    if (
-      existing?.route === route &&
-      (!documentId || !existing.documentId || existing.documentId === documentId)
-    ) {
-      if (documentId) existing.documentId = documentId;
-      return;
+    if (existing?.route === route && (!queryRoute || existing.queryRoute === queryRoute)) {
+      if (!documentId || existing.documentId === documentId) return;
+      // A tab-only notification can precede the restored document. Use its
+      // identity immediately, or replace an attempt that never verified it.
+      if (!existing.documentId && !existing.started && existing.inProgress) {
+        existing.documentId = documentId;
+        return;
+      }
     }
     // Reserve this path before any asynchronous browser or permission checks.
     // Both browser and document notifications can report the same history entry.
@@ -510,6 +535,8 @@ export default defineBackground(() => {
       route,
       epoch: epochFor(tabId),
       inProgress: true,
+      started: false,
+      ...(queryRoute ? { queryRoute } : {}),
       ...(documentId ? { documentId } : {}),
     };
     routeTransitions.set(tabId, transition);
@@ -530,15 +557,18 @@ export default defineBackground(() => {
       while (currentRouteTransition(tabId) === transition) {
         const freshTab = await chrome.tabs.get(tabId);
         if (!freshTab.active || freshTab.incognito || freshTab.discarded) return;
-        if (routeKey(freshTab.url) === route) {
-          if (!arrivalRuns.has(tabId) && currentRouteTransition(tabId) === transition)
+        if (routeKey(freshTab.url, queryTraversal) === (queryRoute ?? route)) {
+          if (!arrivalRuns.has(tabId) && currentRouteTransition(tabId) === transition) {
+            transition.started = true;
             await invoke(
               { ...freshTab, url: href },
               undefined,
               transition.epoch,
               true,
               transition.documentId,
+              queryTraversal,
             );
+          }
           return;
         }
         if (performance.now() >= until) return;
@@ -1007,6 +1037,7 @@ export default defineBackground(() => {
           !sender.documentId ||
           sender.documentLifecycle !== 'active' ||
           !nextRoute ||
+          (message.queryTraversal && message.reason !== 'popstate') ||
           allowedUrl(sender.url)?.origin !== allowedUrl(message.href)?.origin
         )
           return { ok: false };
@@ -1014,7 +1045,7 @@ export default defineBackground(() => {
         if (message.reason !== 'navigation') handledOutgoings.delete(tabId);
         tabRoutes.set(tabId, nextRoute);
         pendingReloadRoutes.delete(tabId);
-        void triggerRouteEffect(tab, message.href, sender.documentId);
+        void triggerRouteEffect(tab, message.href, sender.documentId, message.queryTraversal);
         return { ok: true };
       })()
         .then(respond)

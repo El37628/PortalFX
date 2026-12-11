@@ -156,6 +156,21 @@ async function source(h: ExtensionHarness, path = '/') {
   await page.waitForTimeout(150);
   return page;
 }
+async function grantAllSites(h: ExtensionHarness) {
+  const studio = await h.context.newPage();
+  await studio.goto(h.optionsUrl);
+  const toggle = studio.getByLabel('Enable left-click on all websites', { exact: true });
+  await expect(toggle).toBeEnabled();
+  await nativeFocus(studio);
+  await toggle.click();
+  await studio.waitForTimeout(1100);
+  nativeKeys('Tab', 'Return');
+  await expect(
+    studio.getByRole('status').filter({
+      hasText: 'Left-click & URL-path transitions active on all non-excluded websites.',
+    }),
+  ).toBeVisible();
+}
 function countNavigation(page: Page) {
   const requests: string[] = [];
   page.on('request', (request) => {
@@ -672,20 +687,7 @@ test.describe('experimental left-click mode in real Chrome with native permissio
   });
 
   test('rapid consecutive route switches, in-app router.back() with scroll restoration, and browser Forward trigger effects reliably', async () => {
-    const studio = await h.context.newPage();
-    await studio.goto(h.optionsUrl);
-    await expect(
-      studio.getByLabel('Enable left-click on all websites', { exact: true }),
-    ).toBeEnabled();
-    await nativeFocus(studio);
-    await studio.getByLabel('Enable left-click on all websites', { exact: true }).click();
-    await studio.waitForTimeout(1100);
-    nativeKeys('Tab', 'Return');
-    await expect(
-      studio.getByRole('status').filter({
-        hasText: 'Left-click & URL-path transitions active on all non-excluded websites.',
-      }),
-    ).toBeVisible();
+    await grantAllSites(h);
 
     const page = await h.context.newPage();
     await page.goto('http://localhost:4174/');
@@ -761,4 +763,87 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     expect(obs.plays.length).toBeGreaterThanOrEqual(6);
     expect(obs.plays.every((p) => p.stage === 'arrival' && p.pixels === false)).toBe(true);
   });
+
+  test('native Chrome Back and in-app Back reveal query-based views while filter edits stay quiet', async () => {
+    await grantAllSites(h);
+    const page = await source(h, '/items?view=one');
+    const requests = countNavigation(page);
+    await page.evaluate(() => {
+      const button = (id: string, click: () => void) => {
+        const node = document.createElement('button');
+        node.id = id;
+        node.textContent = id;
+        node.addEventListener('click', click);
+        document.body.prepend(node);
+      };
+      button('open-two', () => history.pushState({}, '', '?view=two'));
+      button('open-three', () => history.pushState({}, '', '?view=three'));
+      button('in-app-back', () => history.back());
+      button('open-fragment', () => history.pushState({}, '', '#section'));
+    });
+    const overlay = page.locator('[data-portalfx-overlay]');
+    await page.locator('#open-two').click();
+    await page.locator('#open-three').click();
+    await page.locator('#open-fragment').click();
+    nativeKeys('alt+Left');
+    await expect(page).toHaveURL('http://localhost:4173/items?view=three');
+    await page.waitForTimeout(250);
+    expect((await observations(h.worker)).plays).toEqual([]);
+
+    await page.locator('#in-app-back').click();
+    await expect(page).toHaveURL('http://localhost:4173/items?view=two');
+    await expect(overlay).toHaveCount(1);
+    await expect(overlay).toHaveCount(0);
+
+    nativeKeys('alt+Left');
+    await expect(page).toHaveURL('http://localhost:4173/items?view=one');
+    await expect(overlay).toHaveCount(1);
+    await expect(overlay).toHaveCount(0);
+
+    nativeKeys('alt+Right');
+    await expect(page).toHaveURL('http://localhost:4173/items?view=two');
+    await expect(overlay).toHaveCount(1);
+    await expect(overlay).toHaveCount(0);
+    expect(requests).toEqual([]);
+    expect(await observations(h.worker)).toMatchObject({
+      captures: 0,
+      plays: Array.from({ length: 3 }, () => ({ stage: 'arrival', pixels: false })),
+    });
+  });
 });
+
+for (const bfcache of [false, true]) {
+  test(`native Chrome Back restores a document and reveals it once (BFCache ${bfcache ? 'enabled' : 'disabled'})`, async () => {
+    test.skip(!native, 'Requires a native Chrome Back shortcut and site-access prompt.');
+    const h = await launchExtension({ bfcache });
+    try {
+      await instrument(h.worker);
+      await grantAllSites(h);
+      const page = await h.context.newPage();
+      await page.addInitScript(() => {
+        window.addEventListener('pageshow', (event) => {
+          document.documentElement.dataset.historyRestored = String(event.persisted);
+        });
+      });
+      await page.goto('http://localhost:4173/history-first');
+      await nativeFocus(page);
+      // Keep the same tab and use the real link to build its browser history.
+      await page.locator('#ordinary').click();
+      await expect(page).toHaveURL('http://localhost:4174/destination');
+      await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+      const before = (await observations(h.worker)).plays.length;
+      nativeKeys('alt+Left');
+      await expect(page).toHaveURL('http://localhost:4173/history-first');
+      await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+      await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+      const restored = await page.locator('html').getAttribute('data-history-restored');
+      console.log('Chrome Back restored from BFCache:', restored);
+      expect(restored).toBe(bfcache ? 'true' : 'false');
+      expect((await observations(h.worker)).plays.slice(before)).toEqual([
+        { stage: 'arrival', pixels: false },
+      ]);
+    } finally {
+      await h.context.close();
+    }
+  });
+}

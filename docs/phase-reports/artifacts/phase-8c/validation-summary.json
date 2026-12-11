@@ -1,0 +1,31 @@
+{
+  "version": "1.1.0",
+  "baselineNative": {
+    "passed": 2,
+    "failed": 1,
+    "failure": "In-app Back changed the query without mounting a reveal"
+  },
+  "unitPassed": 121,
+  "headless": {
+    "startTime": "2026-12-11T06:19:54.826Z",
+    "duration": 74795.84199999999,
+    "expected": 28,
+    "skipped": 81,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "nativeFocused": {
+    "startTime": "2026-12-11T06:18:29.642Z",
+    "duration": 79529.43000000001,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cacheRestorationObserved": true,
+  "zip": {
+    "bytes": 565358,
+    "entries": 20,
+    "sha256": "b0722836029ac3ee1e751cdd17cc6932a82194e598a8064a200a6220ecfe82c4"
+  }
+}

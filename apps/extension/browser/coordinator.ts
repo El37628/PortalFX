@@ -11,6 +11,7 @@ export interface Source {
   epoch: number;
   target?: string;
   routeChange?: boolean;
+  queryTraversal?: true;
   hasRenderer?: boolean;
   leftClick?: { requestId: string; documentId: string; createdAt: number };
 }
@@ -21,6 +22,7 @@ export interface Invocation {
   epoch: number;
   target?: string;
   routeChange?: boolean;
+  queryTraversal?: true;
   routeDocumentId?: string;
   hasRenderer?: boolean;
   leftClick?: { requestId: string; documentId: string; createdAt: number };

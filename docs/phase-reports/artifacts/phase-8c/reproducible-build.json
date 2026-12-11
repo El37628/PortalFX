@@ -1,0 +1,37 @@
+{
+  "node": "v22.20.0",
+  "frozenOfflineInstall": true,
+  "zipSha256": "b0722836029ac3ee1e751cdd17cc6932a82194e598a8064a200a6220ecfe82c4",
+  "outputs": {
+    "apps/extension/.output/chrome-mv3": {
+      "assets/LeftClickSettings-Dy4byXGj.css": "d3b86918db7ef647ee062f4a8156676be45be59d27fd982db16191919937e69c",
+      "background.js": "97cdc7869b400b6e5c97ac9f13c03a2dd81c0340308f968ba62bd972f7ee7c83",
+      "chunks/LeftClickSettings-DtfKM9oH.js": "9753d83bd2ec82460fa75101a43f8ac1b084c8bb4b2331783914da241fcd32fe",
+      "chunks/options-BGQjS6eL.js": "8d9697a09c86e726c08b8cd2380b40478b566117e99c25a267be2302034bd8ff",
+      "chunks/popup-D_GRC1Tu.js": "3e12757c31993ed33b86bd7f05e8841811552966111350ace87de0678a52bf52",
+      "chunks/studio-preview-D947J9He.js": "4d3e95c1b2c76a7dde17d51d108366d5e59431cf971f535ea531b82d6324e1b0",
+      "content-scripts/arrival.js": "4295654e0836cbfdd6e514028c4c3f229121ac0f6c2e029e7ed5720709148542",
+      "content-scripts/controller.js": "7744dde501adcf420e4cc84e028d8935eecc1be406d0874f698b24f128ffa257",
+      "content-scripts/left-click.js": "590f081997e17cc8a06a09b7257abb3f0e7c659b028ce57ba4440077b033f0bc",
+      "content-scripts/overlay.js": "adbeaba65716796458e2d424d24969aa35238795a4bd6a903a83f43311d6065c",
+      "icons/128.png": "5cf820e6f2a2a1a211f7e7d0320f28c71a3771a890490a60cbab1c4cb46b9c96",
+      "icons/16.png": "f9150ad6c53cfb4894841a0177b1f77d3e99a291621d320be88c6c6c84da6c2c",
+      "icons/32.png": "efebd64d617e2d3610e68ff6cf5ccdf477c36f1c12d8a4228e05891f767c163b",
+      "icons/48.png": "c6d94b225a820d80aefae599d1a6b14b4649b732afb969192886867362a56fcf",
+      "LICENSE.txt": "209d55a8c9134314e08a4b72bd946af96540e8844841a0cf6278e8cce9341563",
+      "manifest.json": "874f9283eaa99db346e16c641e581f3f48ec43d21bff64f297d00c1970ac5981",
+      "options.html": "b4bb31da09de9465327a8a6155f1ecce1be1f80594a9b6d3357012a081065331",
+      "popup.html": "3ef1d37f9bde0cb7139e8cb5ddcea08d8e7d29a0d61193d569d8674a5910aeda",
+      "privacy.html": "2379d5ade96bd3d6983e78379852637d3bd4c7422b8565e8f779f0e1786d72a6",
+      "THIRD_PARTY_NOTICES.txt": "fc2ed3a637ef94dd21de25ace2eaaf945a3be2155a7d6295d290f26ff8cf53c5"
+    },
+    "apps/playground/dist": {
+      "assets/benchmark-BCWCUFqQ.js": "66f28dad2aef237f6108e93a831ea066288d120808cfade94201af1e19c6d9ea",
+      "assets/main-Dk0PHQ7n.js": "517af2001e2daf751269a414369d3edba762f9526fa2e8bdc5585e4f958a74df",
+      "assets/main-Dy4byXGj.css": "d3b86918db7ef647ee062f4a8156676be45be59d27fd982db16191919937e69c",
+      "assets/src-BpqQsmVq.js": "672e53c3748fa63b972f52e4f6633751da27a93bea50c42c2b1ee0b158563ade",
+      "benchmark.html": "f0dc61239e221880fffa0d7b97f9b3c776fad5f31e948e8ab43fa68b74c5868a",
+      "index.html": "dc7fe347468c5686d843e3d62afbab22c10cac5e702285db1fe411f6c34ad569"
+    }
+  }
+}
