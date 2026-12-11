@@ -105,6 +105,11 @@ export class Coordinator {
     if (run?.source?.documentId === documentId && run.session?.id === sessionId) this.cancel(tabId);
   }
 
+  cancelNonRoute(tabId: number): void {
+    const run = this.running.get(tabId);
+    if (run && !run.invocation.routeChange) this.cancel(tabId);
+  }
+
   async run(invocation: Invocation): Promise<RunResult> {
     const started = this.now();
     const result: RunResult = {

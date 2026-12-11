@@ -37,6 +37,12 @@ export function allowedUrl(raw: string | undefined): URL | undefined {
   }
 }
 
+// Filter and hash changes are outside the URL-path effect's scope.
+export function routeKey(raw: string | undefined): string | undefined {
+  const url = allowedUrl(raw);
+  return url ? `${url.origin}${url.pathname.replace(/\/+$/, '')}` : undefined;
+}
+
 export function exactOriginPattern(raw: string): string | undefined {
   const url = allowedUrl(raw);
   if (!url || url.pathname !== '/' || url.search || url.hash) return;

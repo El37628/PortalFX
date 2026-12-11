@@ -6,12 +6,7 @@ import {
   leftClickBudgetMs,
 } from '../browser/left-click';
 import { controllerKey, type ControllerWorld } from '../browser/controller';
-import { allowedUrl } from '../browser/policy';
-
-function routeKey(raw: string): string | undefined {
-  const parsed = allowedUrl(raw);
-  return parsed ? `${parsed.origin}${parsed.pathname}` : undefined;
-}
+import { routeKey } from '../browser/policy';
 
 export default defineContentScript({
   registration: 'runtime',
@@ -67,11 +62,11 @@ export default defineContentScript({
       reason: 'bfcache' | 'popstate' | 'back-forward' | 'navigation',
       force = false,
     ) => {
-      if (!enabled || !allSites || document.visibilityState !== 'visible') return;
       const next = routeKey(location.href);
-      if (!next) return;
       if (!force && next === lastRoute) return;
       lastRoute = next;
+      stop();
+      if (!next || !enabled || !allSites || document.visibilityState !== 'visible') return;
       void chrome.runtime
         .sendMessage({ v: 1, type: 'route-notify', reason, href: location.href })
         .catch(() => undefined);
@@ -208,15 +203,19 @@ export default defineContentScript({
         navigation?: {
           addEventListener(
             type: string,
-            listener: () => void,
+            listener: (event: Event & { navigationType?: string }) => void,
             options?: AddEventListenerOptions,
           ): void;
         };
       }
     ).navigation;
-    navigationApi?.addEventListener('currententrychange', () => notifyRoute('navigation'), {
-      signal: navListeners.signal,
-    });
+    navigationApi?.addEventListener(
+      'currententrychange',
+      (event) => {
+        notifyRoute(event.navigationType === 'traverse' ? 'popstate' : 'navigation');
+      },
+      { signal: navListeners.signal },
+    );
     ctx.addEventListener(matchMedia('(prefers-reduced-motion: reduce)'), 'change', () => {
       if (respectReducedMotion) stop();
     });

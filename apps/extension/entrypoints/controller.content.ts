@@ -1,5 +1,6 @@
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { contentMessageSchema } from '../browser/protocol';
+import { routeKey } from '../browser/policy';
 import { pageEligible, viewport, viewportUnchanged } from '../browser/page-guard';
 import {
   controllerKey,
@@ -26,6 +27,7 @@ export default defineContentScript({
           observer: MutationObserver;
           expected: ReturnType<typeof viewport>;
           target?: string;
+          route?: string;
           respectReducedMotion: boolean;
           expiresAt: number;
           played: boolean;
@@ -97,6 +99,7 @@ export default defineContentScript({
               ? current !== undefined &&
                 message.sessionId === current.id &&
                 !current.abort.signal.aborted &&
+                (!current.route || routeKey(location.href) === current.route) &&
                 current.expiresAt > Date.now()
               : !current)
             ? {
@@ -110,7 +113,8 @@ export default defineContentScript({
       } else if (message.type === 'begin') {
         const respectReducedMotion = message.respectReducedMotion ?? true;
         const currentVp = viewport();
-        const geometryOk = message.routeChange
+        const route = routeKey(message.routeHref);
+        const geometryOk = route
           ? currentVp.width === message.viewport.width &&
             currentVp.height === message.viewport.height &&
             currentVp.dpr === message.viewport.dpr &&
@@ -123,6 +127,7 @@ export default defineContentScript({
           message.expiresAt <= Date.now() ||
           message.expiresAt > Date.now() + 1500 ||
           !pageEligible(message.target, respectReducedMotion) ||
+          (message.routeHref !== undefined && (!route || routeKey(location.href) !== route)) ||
           !geometryOk
         ) {
           respond({ ok: false });
@@ -142,6 +147,7 @@ export default defineContentScript({
           observer,
           expected: message.viewport,
           ...(message.target ? { target: message.target } : {}),
+          ...(route ? { route } : {}),
           respectReducedMotion,
           expiresAt: message.expiresAt,
           played: false,
@@ -149,14 +155,14 @@ export default defineContentScript({
           timer: window.setTimeout(cancel, message.expiresAt - Date.now()),
         };
         const options = { signal: listeners.signal, capture: true };
-        const scrollEvents = message.routeChange
+        const scrollEvents = route
           ? (['resize', 'blur', 'pagehide', 'compositionstart'] as const)
           : (['resize', 'scroll', 'blur', 'pagehide', 'compositionstart'] as const);
         for (const event of scrollEvents) window.addEventListener(event, cancel, options);
         for (const event of ['visibilitychange', 'fullscreenchange'])
           document.addEventListener(event, cancel, options);
         visualViewport?.addEventListener('resize', cancel, options);
-        if (!message.routeChange) visualViewport?.addEventListener('scroll', cancel, options);
+        if (!route) visualViewport?.addEventListener('scroll', cancel, options);
         if (respectReducedMotion)
           matchMedia('(prefers-reduced-motion: reduce)').addEventListener(
             'change',
@@ -203,7 +209,9 @@ export default defineContentScript({
           owner.expiresAt !== message.expiresAt ||
           owner.expiresAt <= Date.now() ||
           !pageEligible(owner.target, message.respectReducedMotion ?? owner.respectReducedMotion) ||
-          (!message.routeChange && !viewportUnchanged(owner.expected)) ||
+          (owner.route
+            ? routeKey(location.href) !== owner.route
+            : !viewportUnchanged(owner.expected)) ||
           (message.stage === 'arrival' &&
             ((!message.routeChange && arrivalPlayed) || message.pixels)) ||
           !render

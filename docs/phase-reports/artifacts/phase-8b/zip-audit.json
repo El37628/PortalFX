@@ -1,0 +1,32 @@
+{
+  "zipAudit": "passed",
+  "archive": "apps/extension/.output/portalfx-1.1.0-chrome.zip",
+  "zipBytes": 564951,
+  "entryCount": 20,
+  "entries": {
+    "LICENSE.txt": 1078,
+    "THIRD_PARTY_NOTICES.txt": 29512,
+    "assets/LeftClickSettings-Dy4byXGj.css": 36192,
+    "background.js": 127989,
+    "chunks/LeftClickSettings-WD45skTN.js": 377489,
+    "chunks/options-DKurLMrA.js": 54216,
+    "chunks/popup-DUx9PBpy.js": 5792,
+    "chunks/studio-preview-Boo03lBO.js": 598913,
+    "content-scripts/arrival.js": 3977,
+    "content-scripts/controller.js": 111426,
+    "content-scripts/left-click.js": 9665,
+    "content-scripts/overlay.js": 706258,
+    "icons/128.png": 7414,
+    "icons/16.png": 543,
+    "icons/32.png": 1270,
+    "icons/48.png": 2093,
+    "manifest.json": 980,
+    "options.html": 550,
+    "popup.html": 487,
+    "privacy.html": 9652
+  },
+  "productionDependencies": 16,
+  "version": "1.1.0",
+  "sha256": "adf8a0edf0693554c8afd68b37ad33a919e7af4821b7d8aa658325e25f6cc258",
+  "exactBuiltOutput": true
+}

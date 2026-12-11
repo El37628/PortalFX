@@ -15,6 +15,8 @@ interface Observations {
   delayReads: boolean;
   delayCommit: boolean;
   delayRenderer: boolean;
+  updateQueryAtRouteBegin: boolean;
+  queryReportedBeforeBegin: boolean;
   checks: number;
   overlayInjects: number;
 }
@@ -27,6 +29,8 @@ async function instrument(worker: Worker) {
       delayReads: false,
       delayCommit: false,
       delayRenderer: false,
+      updateQueryAtRouteBegin: false,
+      queryReportedBeforeBegin: false,
       checks: 0,
       overlayInjects: 0,
     };
@@ -42,7 +46,13 @@ async function instrument(worker: Worker) {
     Object.defineProperty(chrome.tabs, 'sendMessage', {
       value: async (
         tabId: number,
-        message: { type?: string; stage?: string; pixels?: string },
+        message: {
+          type?: string;
+          stage?: string;
+          pixels?: string;
+          routeHref?: string;
+          routeChange?: boolean;
+        },
         options?: chrome.tabs.MessageSendOptions,
       ) => {
         if (message.type === 'play')
@@ -51,6 +61,40 @@ async function instrument(worker: Worker) {
         if (message.type === 'left-click-commit') {
           state.commits++;
           if (state.delayCommit) await new Promise((resolve) => setTimeout(resolve, 1100));
+        }
+        if (
+          message.type === 'begin' &&
+          (message.routeHref || message.routeChange) &&
+          state.updateQueryAtRouteBegin
+        ) {
+          state.updateQueryAtRouteBegin = false;
+          // Let the real Chrome URL update reach the worker before delivering
+          // begin to the document. This reproduces the pre-render race.
+          const updated = new Promise<boolean>((resolve) => {
+            const finish = (reported: boolean) => {
+              clearTimeout(timer);
+              chrome.tabs.onUpdated.removeListener(listener);
+              resolve(reported);
+            };
+            const listener: Parameters<typeof chrome.tabs.onUpdated.addListener>[0] = (
+              id,
+              change,
+            ) => {
+              if (id === tabId && change.url?.includes('restored-filter=1')) finish(true);
+            };
+            const timer = setTimeout(() => finish(false), 70);
+            chrome.tabs.onUpdated.addListener(listener);
+          });
+          await chrome.scripting.executeScript({
+            target: { tabId, documentIds: [options!.documentId!] },
+            world: 'MAIN',
+            func: () => {
+              const url = new URL(location.href);
+              url.searchParams.set('restored-filter', '1');
+              history.replaceState(history.state, '', url);
+            },
+          });
+          state.queryReportedBeforeBegin = await updated;
         }
         return send(tabId, message, options);
       },
@@ -676,10 +720,19 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
 
     // In-app router.back() with simulated SPA scroll restoration.
+    const playsBeforeBack = (await observations(h.worker)).plays.length;
+    await h.worker.evaluate(() => {
+      (
+        globalThis as typeof globalThis & { leftClickEvidence: Observations }
+      ).leftClickEvidence.updateQueryAtRouteBegin = true;
+    });
     await page.locator('#router-back').click();
-    await expect(page).toHaveURL('http://localhost:4174/rapid-1');
+    await expect(page).toHaveURL('http://localhost:4174/rapid-1?restored-filter=1');
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+    const afterBack = await observations(h.worker);
+    expect(afterBack.queryReportedBeforeBegin).toBe(true);
+    expect(afterBack.plays.slice(playsBeforeBack)).toEqual([{ stage: 'arrival', pixels: false }]);
 
     // Browser Forward (Redo) from /rapid-1 -> /rapid-2 must trigger an effect cleanly.
     await page.goForward();
@@ -689,7 +742,7 @@ test.describe('experimental left-click mode in real Chrome with native permissio
 
     // Browser Back (Undo) from /rapid-2 -> /rapid-1 -> / must both trigger reliably.
     await page.goBack();
-    await expect(page).toHaveURL('http://localhost:4174/rapid-1');
+    await expect(page).toHaveURL('http://localhost:4174/rapid-1?restored-filter=1');
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
 
@@ -700,7 +753,7 @@ test.describe('experimental left-click mode in real Chrome with native permissio
 
     // Repeat Browser Forward again to confirm repeated Undo/Redo never goes stale.
     await page.goForward();
-    await expect(page).toHaveURL('http://localhost:4174/rapid-1');
+    await expect(page).toHaveURL('http://localhost:4174/rapid-1?restored-filter=1');
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
 

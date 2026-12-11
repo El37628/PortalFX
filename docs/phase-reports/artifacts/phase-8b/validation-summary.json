@@ -1,0 +1,39 @@
+{
+  "version": "1.1.0",
+  "baseline": {
+    "historyRegression": "failed: Back reached destination with restored query, overlay never mounted"
+  },
+  "headless": {
+    "startTime": "2026-12-11T06:01:00.215Z",
+    "duration": 73972.081,
+    "expected": 28,
+    "skipped": 78,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "firstNative": {
+    "startTime": "2026-12-11T06:02:19.853Z",
+    "duration": 391762.363,
+    "expected": 105,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "finalNativeFocused": {
+    "startTime": "2026-12-11T06:09:39.406Z",
+    "duration": 46221.589,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalUnit": {
+    "passed": 121,
+    "files": 12
+  },
+  "finalZip": {
+    "bytes": 564951,
+    "entries": 20,
+    "sha256": "adf8a0edf0693554c8afd68b37ad33a919e7af4821b7d8aa658325e25f6cc258"
+  }
+}
