@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/release/RELEASE_CHECKLIST.md"><img src="assets/readme/beta.svg" alt="Local release candidate 1.1.0" height="28" /></a>
+  <a href="docs/release/RELEASE_CHECKLIST.md"><img src="assets/readme/beta.svg" alt="Local release candidate 1.2.0" height="28" /></a>
   <a href="docs/permissions.md"><img src="assets/readme/chrome.svg" alt="Chrome Manifest V3" height="28" /></a>
   <a href="docs/ARCHITECTURE.md"><img src="assets/readme/webgl.svg" alt="Three.js and WebGL 2" height="28" /></a>
   <a href="docs/PRIVACY_POLICY.md"><img src="assets/readme/local.svg" alt="Local-only processing" height="28" /></a>
@@ -12,28 +12,30 @@
 
 <p align="center">
   <strong>Open a rift. Bend light. Shatter the page.</strong><br />
-  Three cinematic effects, a reusable WebGL engine, and a local customization Studio.<br />
+  Six cinematic effects, a reusable WebGL engine, and a local customization Studio.<br />
   You choose when the effects play.
 </p>
 
 <p align="center">
   <a href="#get-started">Get started</a> ·
   <a href="#effects">Explore the effects</a> ·
-  <a href="assets/release/1.1.0/explicit-handoff.webm">Watch the demo ↗</a> ·
+  <a href="assets/release/1.2.0/explicit-handoff.webm">Watch the demo ↗</a> ·
   <a href="docs/INSTALLATION.md">Installation guide</a> ·
   <a href="docs/PROGRESS.md">Project status</a>
 </p>
 
 > [!NOTE]
-> **Local release candidate (`1.1.0`), not a published store release.** Includes the redesigned Cinematic Dark Studio & popup UI, single-instance Three.js controller/renderer caching per document, and optional experimental left-click / URL-path / Back-button transitions across non-excluded sites. Physical GPU benchmarks and retail Chrome public-site sign-off remain pending. See the [release checklist](docs/release/RELEASE_CHECKLIST.md).
+> **Local release candidate (`1.2.0`), not a published store release.** Includes the redesigned Cinematic Dark Studio & popup UI, six WebGL2 effects, Shuffle & per-site pinning, click-origin `originUv`, directional history cues, single-instance Three.js controller/renderer caching per document, and optional experimental left-click / URL-path / Back-button transitions across non-excluded sites. Physical GPU benchmarks and retail Chrome public-site sign-off remain pending. See the [release checklist](docs/release/RELEASE_CHECKLIST.md).
 
 <a id="effects"></a>
 
-## <img src="assets/readme/icons/sparkles.svg" width="20" height="20" alt="" /> Three ways to bend reality
+## <img src="assets/readme/icons/sparkles.svg" width="20" height="20" alt="" /> Six ways to bend reality
+
+Plus **Cyber Glitch** (slice shear, chromatic split & CRT scanlines), **Ember Burn** (thermal scorch front & rising sparks), and **Liquid Mercury** (reflective fluid ripples & iridescent Fresnel caustics).
 
 |                                                    <img src="assets/readme/icons/hole.svg" width="20" height="20" alt="" /> Black Hole                                                     |                                                         <img src="assets/readme/icons/rift.svg" width="20" height="20" alt="" /> Dimensional Rift                                                          |                                                         <img src="assets/readme/icons/shatter.svg" width="20" height="20" alt="" /> Reality Shatter                                                          |
 | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <a href="assets/release/1.1.0/02-black-hole.png"><img src="assets/release/1.1.0/02-black-hole.png" alt="Black Hole bending the synthetic page around its luminous core" width="260" /></a> | <a href="assets/release/1.1.0/03-dimensional-rift.png"><img src="assets/release/1.1.0/03-dimensional-rift.png" alt="Dimensional Rift opening a charged seam through the synthetic page" width="260" /></a> | <a href="assets/release/1.1.0/04-reality-shatter.png"><img src="assets/release/1.1.0/04-reality-shatter.png" alt="Reality Shatter separating the synthetic page into irregular fragments" width="260" /></a> |
+| <a href="assets/release/1.2.0/02-black-hole.png"><img src="assets/release/1.2.0/02-black-hole.png" alt="Black Hole bending the synthetic page around its luminous core" width="260" /></a> | <a href="assets/release/1.2.0/03-dimensional-rift.png"><img src="assets/release/1.2.0/03-dimensional-rift.png" alt="Dimensional Rift opening a charged seam through the synthetic page" width="260" /></a> | <a href="assets/release/1.2.0/04-reality-shatter.png"><img src="assets/release/1.2.0/04-reality-shatter.png" alt="Reality Shatter separating the synthetic page into irregular fragments" width="260" /></a> |
 |                                                           Gravitational lensing, spiraling light and a luminous accretion disk.                                                            |                                                                      A spatial tear with a refracted boundary and an energetic core.                                                                       |                                                                   Image-mapped fragments with depth, crystalline edges and outward motion.                                                                   |
 
 <p align="center"><sub>Actual built Studio previews on original synthetic artwork. Click an image for the full view. These are paused previews, not hardware performance claims.</sub></p>
@@ -51,7 +53,7 @@
 <details>
 <summary><strong><img src="assets/readme/icons/window.svg" width="20" height="20" alt="" /> See the Studio workspace</strong></summary>
 
-![PortalFX Studio gallery and synthetic preview workspace](assets/release/1.1.0/01-studio.png)
+![PortalFX Studio gallery and synthetic preview workspace](assets/release/1.2.0/01-studio.png)
 
 The live Three.js preview loads when you launch it. Studio supports stage selection, aspect ratios, source resolutions, pause/replay, seeking, parameter controls and local presets. Hidden-tab disposal keeps previews from running in the background.
 
@@ -72,9 +74,9 @@ pnpm fixtures
 1. Open `chrome://extensions` in an isolated Chrome profile and enable **Developer mode**.
 2. Choose **Load unpacked** and select `apps/extension/.output/chrome-mv3`.
 3. Open `http://localhost:4173`, then click **Play on this page** in the toolbar popup.
-4. Open **Studio** to explore all three effects, customize parameters and review capture/site controls.
+4. Open **Studio** to explore all six effects, toggle **Shuffle effects**, pin per-site favorites, customize parameters and review capture/site controls.
 
-The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/portalfx-1.1.0-chrome.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
+The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/portalfx-1.2.0-chrome.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
 
 | Action                          | Trigger                                                                                         |
 | ------------------------------- | ----------------------------------------------------------------------------------------------- |

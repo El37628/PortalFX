@@ -7,7 +7,10 @@
     ".": "./src/index.ts",
     "./black-hole": "./src/black-hole/index.ts",
     "./dimensional-rift": "./src/dimensional-rift/index.ts",
-    "./reality-shatter": "./src/reality-shatter/index.ts"
+    "./reality-shatter": "./src/reality-shatter/index.ts",
+    "./cyber-glitch": "./src/cyber-glitch/index.ts",
+    "./ember-burn": "./src/ember-burn/index.ts",
+    "./liquid-mercury": "./src/liquid-mercury/index.ts"
   },
   "dependencies": {
     "@portalfx/contracts": "workspace:*",

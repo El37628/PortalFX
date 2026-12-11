@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyPreferencesPatch,
+  contentMessageSchema,
   defaults,
   effectRequestSchema,
   exportPresetJson,
@@ -11,6 +12,7 @@ import {
   preferencesSchema,
   presetSchema,
   readPreferences,
+  resolveEffectForOrigin,
   settingsPatchSchema,
   starterPresets,
   workerMessageSchema,
@@ -71,10 +73,12 @@ describe('versioned preferences', () => {
     const {
       leftClickEnabled: _enabled,
       leftClickOrigins: _origins,
+      shuffleEffects: _shuffle,
       ...old
     } = structuredClone(defaults);
     void _enabled;
     void _origins;
+    void _shuffle;
     const legacy = {
       ...old,
       schemaVersion: 3,
@@ -89,9 +93,15 @@ describe('versioned preferences', () => {
     expect(result.value).toMatchObject({
       ...legacy,
       schemaVersion: 4,
+      shuffleEffects: false,
       leftClickEnabled: false,
       leftClickOrigins: [],
     });
+    const v4WithoutShuffle = { ...structuredClone(defaults) } as Record<string, unknown>;
+    delete v4WithoutShuffle.shuffleEffects;
+    const currentResult = readPreferences(v4WithoutShuffle);
+    expect(currentResult.status).toBe('current');
+    expect(currentResult.value.shuffleEffects).toBe(false);
     expect(readPreferences({ ...legacy, unexpected: true }).status).toBe('recovered');
     expect(
       settingsPatchSchema.safeParse({ leftClickOrigins: ['https://example.test'] }).success,
@@ -184,7 +194,7 @@ describe('strict messages and preset data', () => {
     }
   });
   it('validates starter presets, strict export JSON, and bounded 64 KiB import parsing', () => {
-    expect(starterPresets.length).toBe(6);
+    expect(starterPresets.length).toBe(12);
     for (const preset of starterPresets) {
       expect(presetSchema.safeParse(preset).success).toBe(true);
       const json = exportPresetJson(preset.effectId, preset.label, preset.params);
@@ -213,12 +223,79 @@ describe('strict messages and preset data', () => {
       seed: 0,
       durationMs: 550,
       originUv: [0.5, 0.5],
+      direction: 1,
       quality: 'low',
       params: {},
     };
     expect(effectRequestSchema.safeParse(request).success).toBe(true);
     expect(effectRequestSchema.safeParse({ ...request, originUv: [-1, 0.5] }).success).toBe(false);
+    expect(effectRequestSchema.safeParse({ ...request, direction: 2 }).success).toBe(false);
     expect(effectRequestSchema.safeParse({ ...request, seed: NaN }).success).toBe(false);
+  });
+
+  it('resolves per-site favorite effects, shuffle rotation, and directional protocol fields', () => {
+    const pinnedPrefs = {
+      ...structuredClone(defaults),
+      defaultEffect: 'black-hole' as const,
+      shuffleEffects: true,
+      siteRules: [
+        { origin: 'https://pinned.test', excluded: false, effectId: 'ember-burn' as const },
+      ],
+    };
+    expect(resolveEffectForOrigin('https://pinned.test/page', pinnedPrefs, 'ember-burn')).toBe(
+      'ember-burn',
+    );
+    const shuffled = resolveEffectForOrigin(
+      'https://other.test/page',
+      pinnedPrefs,
+      'black-hole',
+      () => 0,
+    );
+    expect(shuffled).not.toBe('black-hole');
+    expect(
+      resolveEffectForOrigin(
+        'https://other.test/page',
+        { ...pinnedPrefs, shuffleEffects: false },
+        'cyber-glitch',
+      ),
+    ).toBe('black-hole');
+
+    expect(
+      workerMessageSchema.safeParse({
+        v: 1,
+        type: 'left-click',
+        requestId: '11111111-1111-4111-8111-111111111111',
+        target: 'https://example.test/next',
+        createdAt: 1000,
+        originUv: [0.25, 0.75],
+      }).success,
+    ).toBe(true);
+    expect(
+      workerMessageSchema.safeParse({
+        v: 1,
+        type: 'route-notify',
+        reason: 'popstate',
+        href: 'https://example.test/prev',
+        direction: -1,
+        queryTraversal: true,
+      }).success,
+    ).toBe(true);
+    expect(
+      contentMessageSchema.safeParse({
+        v: 1,
+        type: 'play',
+        sessionId: '22222222-2222-4222-8222-222222222222',
+        prepareExpiresAt: 2000,
+        expiresAt: 3000,
+        stage: 'arrival',
+        effectId: 'liquid-mercury',
+        quality: 'medium',
+        durationMs: 700,
+        originUv: [0.3, 0.7],
+        direction: -1,
+        params: {},
+      }).success,
+    ).toBe(true);
   });
 });
 

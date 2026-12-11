@@ -10,6 +10,7 @@ export const dimensionalRiftFragment = `${fragmentOutput}
   uniform float seed;
   uniform float time;
   uniform vec2 origin;
+  uniform float direction;
   uniform float roughness;
   uniform float warp;
   uniform float cameraIntensity;
@@ -111,6 +112,7 @@ export const dimensionalRiftFragment = `${fragmentOutput}
 
   void main() {
     vec2 p = (vUv - origin) * vec2(aspect, 1.0);
+    p.x *= direction;
     float maxCorner = length(max(origin, vec2(1.0) - origin) * vec2(aspect, 1.0)) + 0.35;
 
     if (stage == 1) {

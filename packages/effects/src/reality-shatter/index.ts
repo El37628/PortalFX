@@ -78,6 +78,7 @@ export const realityShatterEffect: RuntimeDefinition<ThreeStage> = {
           request.params.gravity,
           request.params.physicsMode,
           random,
+          request.direction,
         );
 
         const attrBytes =

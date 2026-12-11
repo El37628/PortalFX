@@ -10,6 +10,8 @@ export interface Source {
   viewport: Viewport;
   epoch: number;
   target?: string;
+  originUv?: [number, number];
+  direction?: 1 | -1;
   routeChange?: boolean;
   queryTraversal?: true;
   hasRenderer?: boolean;
@@ -21,6 +23,8 @@ export interface Invocation {
   href: string;
   epoch: number;
   target?: string;
+  originUv?: [number, number];
+  direction?: 1 | -1;
   routeChange?: boolean;
   queryTraversal?: true;
   routeDocumentId?: string;

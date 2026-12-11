@@ -4,9 +4,9 @@
   height="28"
   viewBox="0 0 92 28"
   role="img"
-  aria-label="v1.1.0"
+  aria-label="v1.2.0"
 >
-  <title>v1.1.0</title>
+  <title>v1.2.0</title>
   <rect x=".5" y=".5" width="91" height="27" rx="7" fill="#111d29" stroke="#2d414b" />
   <path
     d="M11 8h6m-5 0v5l-4 7h12l-4-7V8m-5 9h6"
@@ -25,6 +25,6 @@
     font-size="11.5"
     font-weight="600"
   >
-    v1.1.0
+    v1.2.0
   </text>
 </svg>

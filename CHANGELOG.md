@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 11 December 2026 — local release candidate
+
+Release `1.2.0` delivers Phase 8 expansions (#1–#4) alongside an upgraded 6-effect Studio gallery and local release package:
+
+- **Three new WebGL2 flagship effects & audio profiles:** Added **Cyber Glitch** (`cyber-glitch`), **Ember Burn** (`ember-burn`), and **Liquid Mercury** (`liquid-mercury`) alongside Black Hole, Dimensional Rift, and Reality Shatter, each with deterministic `t = 0` identity preservation, bounded parameter schemas, two starter presets (12 total), Studio SVG artwork, and synchronized local Web Audio cues.
+- **Click-origin focal targeting (`originUv`) & directional history cues:** Left-click navigation now passes normalized viewport coordinates (`originUv`) of the clicked link directly into shaders instead of always centering at `[0.5, 0.5]`. All six effects also respond to history traversal `direction` (`-1` for Back / Undo vs `1` for Forward / Redo) via the Navigation API index tracking.
+- **Shuffle mode & per-site favorite effects:** Added **Shuffle effects** (Popup & Studio Settings) and **Per-site favorite effect** pinning in `siteRules` (`resolveEffectForOrigin`), allowing pinned domains to override Shuffle and the global default effect.
+- **Packaging & media:** Generated deterministic `portalfx-1.2.0-chrome.zip`, synchronized `site/privacy.html` & `apps/extension/public/privacy.html`, and store media under `assets/release/1.2.0/`.
+
 ## 1.1.0 — 11 December 2026 — local release candidate
 
 Release `1.1.0` hardens rapid and history navigation reliability and upgrades WebGL2 bloom and shader visuals:

@@ -230,6 +230,7 @@ export const dimensionalRiftEffect: RuntimeDefinition<ThreeStage> = {
               seed: { value: request.seed % 65536 },
               time: { value: 0 },
               origin: { value: new Vector2(request.originUv[0], request.originUv[1]) },
+              direction: { value: request.direction },
               roughness: { value: request.params.roughness },
               warp: { value: request.params.warp },
               cameraIntensity: { value: request.params.cameraIntensity },

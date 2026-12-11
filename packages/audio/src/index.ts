@@ -154,6 +154,185 @@ export function buildEffectCues(
     ];
   }
 
+  if (effectId === 'cyber-glitch') {
+    if (stage === 'arrival') {
+      return [
+        {
+          id: 'glitch-arrival-sweep',
+          atMs: scale(0.04, 12),
+          durationMs: Math.min(180, Math.round(span * 0.45)),
+          kind: 'osc',
+          wave: 'sawtooth',
+          frequency: 520,
+          endFrequency: 920,
+          gain: 0.08,
+          filterHz: 1800,
+        },
+        {
+          id: 'glitch-arrival-lock',
+          atMs: scale(0.32, 50),
+          durationMs: Math.min(160, Math.round(span * 0.4)),
+          kind: 'noise',
+          frequency: 2200,
+          endFrequency: 1100,
+          gain: 0.07,
+          filterHz: 1600,
+        },
+      ];
+    }
+    return [
+      {
+        id: 'glitch-shear',
+        atMs: scale(0.05, 14),
+        durationMs: Math.min(160, Math.round(span * 0.24)),
+        kind: 'noise',
+        frequency: 2400,
+        endFrequency: 980,
+        gain: 0.11,
+        filterHz: 1900,
+      },
+      {
+        id: 'glitch-chirp',
+        atMs: scale(0.24, 50),
+        durationMs: Math.min(240, Math.round(span * 0.36)),
+        kind: 'osc',
+        wave: 'square',
+        frequency: 420,
+        endFrequency: 860,
+        gain: 0.09,
+        filterHz: 1400,
+      },
+      {
+        id: 'glitch-settle',
+        atMs: scale(0.6, 120),
+        durationMs: Math.min(180, Math.round(span * 0.26)),
+        kind: 'osc',
+        wave: 'sine',
+        frequency: 740,
+        endFrequency: 480,
+        gain: 0.08,
+      },
+    ];
+  }
+
+  if (effectId === 'ember-burn') {
+    if (stage === 'arrival') {
+      return [
+        {
+          id: 'ember-arrival-whoosh',
+          atMs: scale(0.04, 12),
+          durationMs: Math.min(220, Math.round(span * 0.52)),
+          kind: 'noise',
+          frequency: 900,
+          endFrequency: 360,
+          gain: 0.1,
+          filterHz: 950,
+        },
+        {
+          id: 'ember-arrival-warm',
+          atMs: scale(0.32, 55),
+          durationMs: Math.min(200, Math.round(span * 0.45)),
+          kind: 'osc',
+          wave: 'triangle',
+          frequency: 220,
+          endFrequency: 340,
+          gain: 0.1,
+        },
+      ];
+    }
+    return [
+      {
+        id: 'ember-ignite',
+        atMs: scale(0.05, 14),
+        durationMs: Math.min(220, Math.round(span * 0.3)),
+        kind: 'noise',
+        frequency: 1400,
+        endFrequency: 520,
+        gain: 0.11,
+        filterHz: 1100,
+      },
+      {
+        id: 'ember-thermal',
+        atMs: scale(0.28, 60),
+        durationMs: Math.min(300, Math.round(span * 0.42)),
+        kind: 'osc',
+        wave: 'triangle',
+        frequency: 160,
+        endFrequency: 280,
+        gain: 0.12,
+      },
+      {
+        id: 'ember-sparks',
+        atMs: scale(0.58, 120),
+        durationMs: Math.min(210, Math.round(span * 0.3)),
+        kind: 'noise',
+        frequency: 2100,
+        endFrequency: 960,
+        gain: 0.08,
+        filterHz: 1800,
+      },
+    ];
+  }
+
+  if (effectId === 'liquid-mercury') {
+    if (stage === 'arrival') {
+      return [
+        {
+          id: 'mercury-arrival-ripple',
+          atMs: scale(0.04, 12),
+          durationMs: Math.min(210, Math.round(span * 0.5)),
+          kind: 'osc',
+          wave: 'sine',
+          frequency: 310,
+          endFrequency: 560,
+          gain: 0.1,
+        },
+        {
+          id: 'mercury-arrival-gleam',
+          atMs: scale(0.32, 55),
+          durationMs: Math.min(180, Math.round(span * 0.42)),
+          kind: 'osc',
+          wave: 'sine',
+          frequency: 780,
+          endFrequency: 620,
+          gain: 0.08,
+        },
+      ];
+    }
+    return [
+      {
+        id: 'mercury-drop',
+        atMs: scale(0.05, 14),
+        durationMs: Math.min(240, Math.round(span * 0.34)),
+        kind: 'osc',
+        wave: 'sine',
+        frequency: 260,
+        endFrequency: 540,
+        gain: 0.12,
+      },
+      {
+        id: 'mercury-swell',
+        atMs: scale(0.3, 65),
+        durationMs: Math.min(280, Math.round(span * 0.4)),
+        kind: 'osc',
+        wave: 'triangle',
+        frequency: 390,
+        endFrequency: 240,
+        gain: 0.11,
+      },
+      {
+        id: 'mercury-caustics',
+        atMs: scale(0.58, 120),
+        durationMs: Math.min(200, Math.round(span * 0.28)),
+        kind: 'osc',
+        wave: 'sine',
+        frequency: 880,
+        endFrequency: 1120,
+        gain: 0.08,
+      },
+    ];
+  }
+
   // reality-shatter
   if (stage === 'arrival') {
     return [

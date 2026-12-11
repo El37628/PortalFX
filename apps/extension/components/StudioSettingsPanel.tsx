@@ -1,5 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import type { Preferences, Quality, SettingsPatch } from '@portalfx/contracts';
+import {
+  effects,
+  type EffectId,
+  type Preferences,
+  type Quality,
+  type SettingsPatch,
+} from '@portalfx/contracts';
 import { Badge, Button, Card, Input } from '@portalfx/ui';
 import { LeftClickSettings } from './LeftClickSettings';
 import { allowedUrl, exactOriginPattern } from '../browser/policy';
@@ -25,6 +31,9 @@ export function StudioSettingsPanel({
   const [originStatus, setOriginStatus] = useState('');
   const [skipInput, setSkipInput] = useState('');
   const [skipStatus, setSkipStatus] = useState('');
+  const [pinOriginInput, setPinOriginInput] = useState('');
+  const [pinEffect, setPinEffect] = useState<EffectId>(preferences.defaultEffect);
+  const [pinStatus, setPinStatus] = useState('');
 
   const addOrigin = async (event: FormEvent) => {
     event.preventDefault();
@@ -69,14 +78,59 @@ export function StudioSettingsPanel({
       setSkipStatus('Enter a clean http:// or https:// origin.');
       return;
     }
+    const existing = preferences.siteRules.find((rule) => rule.origin === url.origin);
     const rest = preferences.siteRules.filter((rule) => rule.origin !== url.origin);
-    await onUpdate({ siteRules: [...rest, { origin: url.origin, excluded: true }] });
+    await onUpdate({
+      siteRules: [
+        ...rest,
+        {
+          origin: url.origin,
+          excluded: true,
+          ...(existing?.effectId ? { effectId: existing.effectId } : {}),
+        },
+      ],
+    });
     setSkipInput('');
     setSkipStatus(`Skipping ${url.origin}.`);
   };
 
+  const effectName = (id: EffectId) => effects.find((item) => item.id === id)?.name ?? id;
+
+  const pinSiteEffect = async (event: FormEvent) => {
+    event.preventDefault();
+    const url = allowedUrl(pinOriginInput.trim());
+    if (!url) {
+      setPinStatus('Enter a clean http:// or https:// origin.');
+      return;
+    }
+    const existing = preferences.siteRules.find((rule) => rule.origin === url.origin);
+    const rest = preferences.siteRules.filter((rule) => rule.origin !== url.origin);
+    await onUpdate({
+      siteRules: [
+        ...rest,
+        {
+          origin: url.origin,
+          excluded: existing?.excluded ?? false,
+          effectId: pinEffect,
+        },
+      ],
+    });
+    setPinOriginInput('');
+    setPinStatus(`Pinned ${effectName(pinEffect)} for ${url.origin}.`);
+  };
+
+  const unpinSiteEffect = async (origin: string) => {
+    const updated = preferences.siteRules.flatMap((item) => {
+      if (item.origin !== origin) return [item];
+      return item.excluded ? [{ origin: item.origin, excluded: true }] : [];
+    });
+    await onUpdate({ siteRules: updated });
+    setPinStatus(`Removed pinned effect for ${origin}.`);
+  };
+
   const volumePct = Math.round(preferences.sound.volume * 100);
   const excludedRules = preferences.siteRules.filter((rule) => rule.excluded);
+  const pinnedRules = preferences.siteRules.filter((rule) => rule.effectId !== undefined);
 
   return (
     <div className="space-y-6">
@@ -152,6 +206,23 @@ export function StudioSettingsPanel({
                 checked={preferences.respectReducedMotion}
                 disabled={pending}
                 onChange={(event) => void onUpdate({ respectReducedMotion: event.target.checked })}
+              />
+            </label>
+
+            <label className="pfx-inset-well flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-border/80 p-3.5 transition-colors duration-150 hover:border-[#344763]">
+              <div className="min-w-0">
+                <div className="text-sm font-medium text-foreground">Shuffle effects</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                  Rotate across available effects automatically unless an origin has a pinned
+                  favorite.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                aria-label="Shuffle effects"
+                checked={preferences.shuffleEffects}
+                disabled={pending}
+                onChange={(event) => void onUpdate({ shuffleEffects: event.target.checked })}
               />
             </label>
 
@@ -428,9 +499,12 @@ export function StudioSettingsPanel({
                     variant="ghost"
                     onClick={() =>
                       void onUpdate({
-                        siteRules: preferences.siteRules.filter(
-                          (item) => item.origin !== rule.origin,
-                        ),
+                        siteRules: preferences.siteRules.flatMap((item) => {
+                          if (item.origin !== rule.origin) return [item];
+                          return item.effectId
+                            ? [{ origin: item.origin, excluded: false, effectId: item.effectId }]
+                            : [];
+                        }),
                       })
                     }
                   >
@@ -445,6 +519,95 @@ export function StudioSettingsPanel({
               </p>
             )}
           </div>
+        </div>
+
+        <div className="h-px bg-border/60" />
+
+        <div className="space-y-3">
+          <div>
+            <h3 className="text-sm font-medium text-foreground">Per-site favorite effect</h3>
+            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+              Pin a preferred effect to a specific site origin. Pinned sites override Shuffle and
+              your global default effect.
+            </p>
+          </div>
+          <form onSubmit={(e) => void pinSiteEffect(e)} className="flex flex-wrap items-end gap-2">
+            <div className="min-w-[180px] flex-1 space-y-1.5">
+              <label htmlFor="pin-origin" className="block text-xs font-medium text-foreground">
+                Origin to pin
+              </label>
+              <Input
+                id="pin-origin"
+                aria-label="Origin to pin"
+                value={pinOriginInput}
+                onChange={(event) => setPinOriginInput(event.target.value)}
+                placeholder="https://example.com"
+              />
+            </div>
+            <div className="min-w-[170px] space-y-1.5">
+              <label htmlFor="pin-effect" className="block text-xs font-medium text-foreground">
+                Favorite effect
+              </label>
+              <select
+                id="pin-effect"
+                aria-label="Favorite effect"
+                value={pinEffect}
+                disabled={pending}
+                onChange={(event) => setPinEffect(event.target.value as EffectId)}
+                className="pfx-control-surface h-10 w-full rounded-lg border border-input px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {effects.map((effect) => (
+                  <option key={effect.id} value={effect.id}>
+                    {effect.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <Button
+              type="submit"
+              size="sm"
+              variant="outline"
+              className="min-h-10"
+              disabled={pending}
+            >
+              Pin site effect
+            </Button>
+          </form>
+          {pinStatus && (
+            <p role="status" className="text-xs text-muted-foreground">
+              {pinStatus}
+            </p>
+          )}
+          <ul aria-label="Pinned site effects" className="space-y-2">
+            {pinnedRules.map((rule) => (
+              <li
+                key={rule.origin}
+                className="pfx-inset-well flex items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2 text-xs"
+              >
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="min-w-0 truncate font-mono text-foreground">{rule.origin}</span>
+                  {rule.effectId && (
+                    <Badge variant="outline" className="shrink-0">
+                      {effectName(rule.effectId)}
+                    </Badge>
+                  )}
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => void unpinSiteEffect(rule.origin)}
+                >
+                  Unpin effect
+                </Button>
+              </li>
+            ))}
+          </ul>
+          {pinnedRules.length === 0 && (
+            <p className="rounded-xl border border-dashed border-border/80 bg-background/30 px-3.5 py-3 text-xs text-muted-foreground">
+              No per-site favorite effects pinned.
+            </p>
+          )}
         </div>
       </Card>
 

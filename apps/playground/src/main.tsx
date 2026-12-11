@@ -20,6 +20,9 @@ const defaultParamsByEffect: Record<WorkbenchEffectId, ParamRecord> = {
   'black-hole': { ...defaultEffectParams('black-hole') },
   'dimensional-rift': { ...defaultEffectParams('dimensional-rift') },
   'reality-shatter': { ...defaultEffectParams('reality-shatter') },
+  'cyber-glitch': { ...defaultEffectParams('cyber-glitch') },
+  'ember-burn': { ...defaultEffectParams('ember-burn') },
+  'liquid-mercury': { ...defaultEffectParams('liquid-mercury') },
   'texture-probe': { strength: 0.35, particles: true, bloom: false },
 };
 

@@ -11,7 +11,7 @@ import { qualityBudgets, seededRandom } from '@portalfx/core';
 import { ShatterSimulation, buildVoronoiFracture, createEffectsRegistry } from '@portalfx/effects';
 
 describe('flagship effect contracts and parameter descriptors', () => {
-  it('validates defaults, bounds, and descriptors for all three flagship effects', () => {
+  it('validates defaults, bounds, and descriptors for all six flagship effects', () => {
     for (const effect of effects) {
       const defaults = defaultEffectParams(effect.id);
       const descriptors = effectParameterDescriptors[effect.id];
@@ -25,7 +25,8 @@ describe('flagship effect contracts and parameter descriptors', () => {
           stage: 'in-place',
           seed: 159,
           durationMs: 550,
-          originUv: [0.5, 0.5],
+          originUv: [0.22, 0.78],
+          direction: -1,
           quality: 'low',
           params: {},
         }).success,
@@ -50,6 +51,12 @@ describe('flagship effect contracts and parameter descriptors', () => {
     expect(() => parseEffectParams('reality-shatter', { density: 5 })).toThrow();
     expect(() => parseEffectParams('reality-shatter', { density: 500 })).toThrow();
     expect(() => parseEffectParams('reality-shatter', { shardDepth: -0.1 })).toThrow();
+    expect(() => parseEffectParams('cyber-glitch', { sliceCount: 2 })).toThrow();
+    expect(() => parseEffectParams('cyber-glitch', { palette: 'neon' })).toThrow();
+    expect(() => parseEffectParams('ember-burn', { burnSpeed: 5 })).toThrow();
+    expect(() => parseEffectParams('ember-burn', { edgeGlow: -1 })).toThrow();
+    expect(() => parseEffectParams('liquid-mercury', { sheen: 'plastic' })).toThrow();
+    expect(() => parseEffectParams('liquid-mercury', { rippleCount: 99 })).toThrow();
   });
 
   it('registers all flagship effects and texture-probe for all stages', () => {
@@ -58,6 +65,9 @@ describe('flagship effect contracts and parameter descriptors', () => {
       'black-hole',
       'dimensional-rift',
       'reality-shatter',
+      'cyber-glitch',
+      'ember-burn',
+      'liquid-mercury',
       'texture-probe',
     ]);
     for (const effect of effects) {
@@ -67,7 +77,8 @@ describe('flagship effect contracts and parameter descriptors', () => {
           stage,
           seed: 42,
           durationMs: 550,
-          originUv: [0.5, 0.5],
+          originUv: [0.28, 0.72],
+          direction: -1,
           quality: 'low',
           params: {},
         });

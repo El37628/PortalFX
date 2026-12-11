@@ -54,6 +54,7 @@ export class ShatterSimulation {
     readonly gravity: number,
     readonly mode: ShatterPhysicsMode,
     random: () => number,
+    direction: 1 | -1 = 1,
   ) {
     const ox = originUv[0] * aspect;
     const oy = originUv[1];
@@ -77,12 +78,12 @@ export class ShatterSimulation {
       );
 
       inits.push({
-        vx: nx * radialSpeed + (random() - 0.5) * 0.18 * impact,
+        vx: nx * radialSpeed + ((random() - 0.5) * 0.18 + 0.08 * direction) * impact,
         vy: ny * radialSpeed + (0.14 + random() * 0.25) * impact,
         vz: (0.18 + random() * 0.52) * impact * proximityBoost,
         spinX,
         spinY,
-        spinZ,
+        spinZ: spinZ * direction,
         spinSpeed: (2.2 + random() * 5.8) * (0.6 + 0.55 * impact),
         crackDelay: Math.min(0.2, dist * 0.14),
         mass: Math.max(0.002, s.area),

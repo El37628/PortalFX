@@ -37,10 +37,18 @@ test.describe('Phase 3 flagship effects in standalone playground', () => {
     await expect.poll(async () => (await metrics(page))?.state).toBe('paused');
   });
 
-  for (const effectId of ['black-hole', 'dimensional-rift', 'reality-shatter'] as const) {
+  for (const effectId of [
+    'black-hole',
+    'dimensional-rift',
+    'reality-shatter',
+    'cyber-glitch',
+    'ember-burn',
+    'liquid-mercury',
+  ] as const) {
     test(`${effectId} captures deterministic t=0..100% snapshots, stage variants, and clean disposal`, async ({
       page,
     }) => {
+      test.setTimeout(60_000);
       await mkdir(artifactDir, { recursive: true });
       await page.getByLabel('Effect', { exact: true }).selectOption(effectId);
       await page.getByLabel('Quality', { exact: true }).selectOption('medium');
@@ -131,16 +139,23 @@ test.describe('Phase 3 flagship effects in standalone playground', () => {
     expect(second.equals(first)).toBe(true);
   });
 
-  test('30 repeated cycles across all three flagship effects (cancel and complete) leak zero resources', async ({
+  test('36 repeated cycles across all six flagship effects (cancel and complete) leak zero resources', async ({
     page,
   }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(150_000);
     await page.getByLabel('Duration (ms)').fill('600');
     await expect.poll(async () => (await metrics(page)).state).toBe('paused');
-    for (const effectId of ['black-hole', 'dimensional-rift', 'reality-shatter'] as const) {
+    for (const effectId of [
+      'black-hole',
+      'dimensional-rift',
+      'reality-shatter',
+      'cyber-glitch',
+      'ember-burn',
+      'liquid-mercury',
+    ] as const) {
       await page.getByLabel('Effect', { exact: true }).selectOption(effectId);
       await expect.poll(async () => (await metrics(page)).state).toBe('paused');
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 6; i++) {
         await page.getByRole('button', { name: 'Replay', exact: true }).click();
         if (i % 2 === 0) {
           await expect.poll(async () => (await metrics(page)).state).toBe('playing');
@@ -166,12 +181,20 @@ test.describe('Phase 3 flagship effects in Chrome extension (native X11)', () =>
   );
 
   test('each flagship effect runs in real Chrome via activeTab shortcut without stuck overlay', async () => {
+    test.setTimeout(120_000);
     const harness = await launchExtension();
     const { context, worker, diagnostics } = harness;
     try {
       const page = await context.newPage();
       await page.goto('http://localhost:4173');
-      for (const effectId of ['black-hole', 'dimensional-rift', 'reality-shatter'] as const) {
+      for (const effectId of [
+        'black-hole',
+        'dimensional-rift',
+        'reality-shatter',
+        'cyber-glitch',
+        'ember-burn',
+        'liquid-mercury',
+      ] as const) {
         await worker.evaluate(async (id) => {
           const { preferences } = await chrome.storage.local.get('preferences');
           await chrome.storage.local.set({

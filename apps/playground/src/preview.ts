@@ -90,6 +90,7 @@ export class Workbench {
       seed: this.options.seed,
       durationMs: this.options.durationMs,
       originUv: [this.options.originUv[0], this.options.originUv[1]] as [number, number],
+      direction: 1 as const,
       quality: tier,
     };
     if (this.options.effectId === 'texture-probe') {

@@ -142,10 +142,12 @@ test.describe('native Chromium UI (Linux X11 + xdotool)', () => {
     await expect
       .poll(() => worker.evaluate(() => chrome.scripting.getRegisteredContentScripts()))
       .toEqual([]);
+    await expect
+      .poll(async () => (await worker.evaluate(() => chrome.permissions.getAll())).origins ?? [])
+      .toEqual([]);
     await page.bringToFront();
     await page.reload();
     await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
-    expect((await worker.evaluate(() => chrome.permissions.getAll())).origins).toEqual([]);
   });
 
   test('switching tabs during an artificially delayed real capture discards the image', async () => {

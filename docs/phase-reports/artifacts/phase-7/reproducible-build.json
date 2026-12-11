@@ -1,37 +1,37 @@
 {
   "node": "v22.20.0",
   "frozenOfflineInstall": true,
-  "zipSha256": "3bbda65006d32ed3aa45b2571bf96799aadd93785e8f19d7cb2685207e82aae6",
+  "zipSha256": "0b66285653b9dadf63413adf23b4133a56bbbb0ead94f5fd9d01c02e099e9f19",
   "outputs": {
     "apps/extension/.output/chrome-mv3": {
-      "assets/LeftClickSettings-Dy4byXGj.css": "d3b86918db7ef647ee062f4a8156676be45be59d27fd982db16191919937e69c",
-      "background.js": "0265b9ad4148e535f1eb8885c6aaa1ca3c5be73538b3d70a41aceab96b7dbb19",
-      "chunks/LeftClickSettings-DnDM3huV.js": "547bf502464f952f364b8a7f715dc73778fa3c9ae5600c334ff9c7ed39f3c66d",
-      "chunks/options-Rbr6fonN.js": "d5d48bf099d8d24f286617b9b1281a0bb4799bfaf469e11e515047c60afe60f5",
-      "chunks/popup-DJfOVqkR.js": "ea21ad55f5d25099f38d40262916a000ed2bebfbbe7b77dce881dfb6554f653c",
-      "chunks/studio-preview-CUEF1uA9.js": "13ea1ecde8af2357748725c067ddc8042b2286b3169544a61d3f07f5d7d978c6",
+      "assets/LeftClickSettings-BoybpRsg.css": "ea0e52b917d754d74590f5b15ef7848de34e12afffbf21940d7341b10fceb779",
+      "background.js": "c44f03f92b34362202ce227189fe2569f9fda86ff5e0b919264a0dcef6ecd99a",
+      "chunks/LeftClickSettings-0YISYDha.js": "7fa9d6ee188370131dc824b260f7331e8322371f4f3725952818064da6aa5589",
+      "chunks/options-AQ_kJDvC.js": "3940882b7fb7a28801a0e91a1cd9a1710cf35fc94d0551b83bceb61d52d84693",
+      "chunks/popup-wRFsadqj.js": "f2cac0d4159ba31ee7d647cc9d9035584e904e5e9c1c63324a78813eb3308d45",
+      "chunks/studio-preview-CvnYnNOd.js": "c67c0664b8a09e393f479be871f01d0f2df8bc20819af50fbaab9ddfb4d54d72",
       "content-scripts/arrival.js": "4295654e0836cbfdd6e514028c4c3f229121ac0f6c2e029e7ed5720709148542",
-      "content-scripts/controller.js": "50142f1e0a8eb2d61ffdd7cac06427250247addaafdd9aa91f79b0dd0cc12c3b",
-      "content-scripts/left-click.js": "0c0fc5f3375b9e9c626f91b2a6bcdac94298d12c59f75d35b17949ae9fe767ea",
-      "content-scripts/overlay.js": "5485e2b889941eb002d05ca617822b434b2cd2c5369935ea8db1b8ca70d676a8",
+      "content-scripts/controller.js": "11d045ce80d048cc70abb2032ad5fe8e36f3e1c2a8873bed29c0f7fb7c573a9c",
+      "content-scripts/left-click.js": "c8dab3889044b96af8875afb277abd2685622fa8b633f7cc855b2132716ef3ea",
+      "content-scripts/overlay.js": "fdcbc3fc06902383f0de5971e2651a4192e344b7cf8f136f1ad5899f2bc4c0cb",
       "icons/128.png": "5cf820e6f2a2a1a211f7e7d0320f28c71a3771a890490a60cbab1c4cb46b9c96",
       "icons/16.png": "f9150ad6c53cfb4894841a0177b1f77d3e99a291621d320be88c6c6c84da6c2c",
       "icons/32.png": "efebd64d617e2d3610e68ff6cf5ccdf477c36f1c12d8a4228e05891f767c163b",
       "icons/48.png": "c6d94b225a820d80aefae599d1a6b14b4649b732afb969192886867362a56fcf",
       "LICENSE.txt": "209d55a8c9134314e08a4b72bd946af96540e8844841a0cf6278e8cce9341563",
-      "manifest.json": "874f9283eaa99db346e16c641e581f3f48ec43d21bff64f297d00c1970ac5981",
-      "options.html": "cd9948bf7c1e3943a9c3af3c561bed9bf136f1cd763a7085d4be1eebe0ef85ec",
-      "popup.html": "3876157b57e412346ce6e0a4e46fbf05b8e813320a0a202c7804c9865a97246f",
-      "privacy.html": "2379d5ade96bd3d6983e78379852637d3bd4c7422b8565e8f779f0e1786d72a6",
+      "manifest.json": "a5f038da81cfcfd909ddfcbbcfe5c48547539c5c740654904ebda5bd7558d2f6",
+      "options.html": "5064f30cc5f42fa872d3ebf7bec58c41018ed344c08ce358002205e1f775575b",
+      "popup.html": "d562d5d68594fdbf7a0945f83a8158f254b475af2266542b53e88f860b5dc755",
+      "privacy.html": "c81e64135ba81721bfa75c399cf19416628e6d3d2c37a323e5b7fd7b86d71b62",
       "THIRD_PARTY_NOTICES.txt": "fc2ed3a637ef94dd21de25ace2eaaf945a3be2155a7d6295d290f26ff8cf53c5"
     },
     "apps/playground/dist": {
-      "assets/benchmark-BH_MJ0PT.js": "6fcb2edbbb5f73eec090f3704a8b2c5946213d1d86e7e597a48cb7e6af37e67e",
-      "assets/main-Dy4byXGj.css": "d3b86918db7ef647ee062f4a8156676be45be59d27fd982db16191919937e69c",
-      "assets/main-I-h-p77s.js": "d74fb317d10ad5ea870be9f63905bc1c4cc3b9f43af47864f5c59e058634b3cc",
-      "assets/src-CacGV69s.js": "bfb14847f1e8bf504df9d1747575aab9ebbfce1a780732bcf25f96ce4c42c06a",
-      "benchmark.html": "efc9bb6bc82b544fc9f97488d347db6876234ee17049be06379d454c392b1453",
-      "index.html": "318c035bf462865a6f456f223a737fb255313baab5ef0050737cf527ed4e86fa"
+      "assets/benchmark-6inw_8WA.js": "aa6ef1bc5223c61387f8fef6f143cb9b707d00f46ed322a7b1864faf2d073579",
+      "assets/main-BoybpRsg.css": "ea0e52b917d754d74590f5b15ef7848de34e12afffbf21940d7341b10fceb779",
+      "assets/main-Z-hEGIcG.js": "b9602da500d9a91428c69cde0d63cfc0914e494b25da8cd43880cfa35859ed32",
+      "assets/src-CTAzXR4w.js": "d7763b2e05a32f1bb9a269b38d7a3fd83344bbcb710548ef1db3f159ba35469c",
+      "benchmark.html": "f5a361ca68e0449277f5851705ba3fcf7f4156b8aa28a0c12f07205c04e030ad",
+      "index.html": "8550902f644048a5abd117923d37a3da3b07ea2468733c2d9c23c5a1e98bc26c"
     }
   }
 }

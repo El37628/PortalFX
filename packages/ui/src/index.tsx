@@ -118,7 +118,14 @@ export function Brand() {
 }
 
 export interface EffectThumbnailProps {
-  effectId: 'black-hole' | 'dimensional-rift' | 'reality-shatter' | string;
+  effectId:
+    | 'black-hole'
+    | 'dimensional-rift'
+    | 'reality-shatter'
+    | 'cyber-glitch'
+    | 'ember-burn'
+    | 'liquid-mercury'
+    | string;
   className?: string;
 }
 
@@ -241,6 +248,127 @@ export function EffectThumbnail({ effectId, className }: EffectThumbnailProps) {
           strokeOpacity="0.65"
           strokeWidth="1"
           strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+  if (effectId === 'cyber-glitch') {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 192 104"
+        preserveAspectRatio="xMidYMid slice"
+        className={cn(
+          'h-22 w-full rounded-xl border border-white/10 bg-[#060912] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
+          className,
+        )}
+      >
+        <rect width="192" height="104" fill="#060912" />
+        <rect x="18" y="18" width="112" height="10" rx="2" fill="#38bdf8" fillOpacity="0.22" />
+        <rect x="64" y="34" width="110" height="8" rx="2" fill="#e879f9" fillOpacity="0.28" />
+        <rect x="28" y="48" width="136" height="12" rx="2" fill="#38bdf8" fillOpacity="0.45" />
+        <rect x="34" y="51" width="124" height="6" rx="1.5" fill="#e0f2fe" fillOpacity="0.65" />
+        <rect x="14" y="66" width="96" height="7" rx="2" fill="#e879f9" fillOpacity="0.32" />
+        <rect x="82" y="79" width="92" height="8" rx="2" fill="#38bdf8" fillOpacity="0.24" />
+        <g stroke="#38bdf8" strokeOpacity="0.35" strokeWidth="1">
+          <line x1="0" y1="28" x2="192" y2="28" />
+          <line x1="0" y1="62" x2="192" y2="62" />
+          <line x1="0" y1="74" x2="192" y2="74" />
+        </g>
+      </svg>
+    );
+  }
+  if (effectId === 'ember-burn') {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 192 104"
+        preserveAspectRatio="xMidYMid slice"
+        className={cn(
+          'h-22 w-full rounded-xl border border-white/10 bg-[#0b080d] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
+          className,
+        )}
+      >
+        <defs>
+          <radialGradient id="pfx-ember-glow" cx="50%" cy="52%" r="48%">
+            <stop offset="0%" stopColor="#09070b" />
+            <stop offset="48%" stopColor="#1b0f0c" />
+            <stop offset="72%" stopColor="#fb7124" stopOpacity="0.85" />
+            <stop offset="86%" stopColor="#fef08a" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#0b080d" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="192" height="104" fill="#0b080d" />
+        <circle cx="96" cy="54" r="42" fill="url(#pfx-ember-glow)" />
+        <circle cx="96" cy="54" r="24" fill="#09070b" stroke="#fb923c" strokeWidth="2.4" />
+        <circle
+          cx="96"
+          cy="54"
+          r="27"
+          fill="none"
+          stroke="#fef3c7"
+          strokeOpacity="0.65"
+          strokeWidth="1"
+        />
+        <g fill="#fed7aa" fillOpacity="0.75">
+          <circle cx="66" cy="34" r="1.4" />
+          <circle cx="126" cy="32" r="1.6" />
+          <circle cx="134" cy="64" r="1.2" />
+          <circle cx="58" cy="70" r="1.2" />
+          <circle cx="96" cy="20" r="1.5" />
+        </g>
+      </svg>
+    );
+  }
+  if (effectId === 'liquid-mercury') {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 192 104"
+        preserveAspectRatio="xMidYMid slice"
+        className={cn(
+          'h-22 w-full rounded-xl border border-white/10 bg-[#060b14] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
+          className,
+        )}
+      >
+        <defs>
+          <radialGradient id="pfx-mercury-core" cx="46%" cy="46%" r="54%">
+            <stop offset="0%" stopColor="#e0f7ff" stopOpacity="0.75" />
+            <stop offset="45%" stopColor="#38bdf8" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#060b14" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="192" height="104" fill="#060b14" />
+        <circle cx="96" cy="52" r="42" fill="url(#pfx-mercury-core)" />
+        <ellipse
+          cx="96"
+          cy="52"
+          rx="62"
+          ry="24"
+          fill="none"
+          stroke="#94a3b8"
+          strokeOpacity="0.55"
+          strokeWidth="1.4"
+        />
+        <ellipse
+          cx="96"
+          cy="52"
+          rx="42"
+          ry="16"
+          fill="none"
+          stroke="#a5f3fc"
+          strokeOpacity="0.8"
+          strokeWidth="2"
+        />
+        <ellipse
+          cx="96"
+          cy="52"
+          rx="20"
+          ry="8"
+          fill="#1e293b"
+          stroke="#f0f9ff"
+          strokeOpacity="0.9"
+          strokeWidth="1.5"
         />
       </svg>
     );

@@ -1,6 +1,13 @@
 import { z } from 'zod';
 
-export const effectIdSchema = z.enum(['black-hole', 'dimensional-rift', 'reality-shatter']);
+export const effectIdSchema = z.enum([
+  'black-hole',
+  'dimensional-rift',
+  'reality-shatter',
+  'cyber-glitch',
+  'ember-burn',
+  'liquid-mercury',
+]);
 export type EffectId = z.infer<typeof effectIdSchema>;
 export const qualitySchema = z.enum(['auto', 'low', 'medium', 'high']);
 export type Quality = z.infer<typeof qualitySchema>;
@@ -30,6 +37,24 @@ export const effects: readonly {
     name: 'Reality Shatter',
     description: 'Image-mapped fragments with depth and outward motion.',
     color: '#80d9c5',
+  },
+  {
+    id: 'cyber-glitch',
+    name: 'Cyber Glitch',
+    description: 'Chromatic signal tear, horizontal slice shear and CRT scanlines.',
+    color: '#38bdf8',
+  },
+  {
+    id: 'ember-burn',
+    name: 'Ember Burn',
+    description: 'Thermal burn front with glowing molten rim and rising embers.',
+    color: '#fb923c',
+  },
+  {
+    id: 'liquid-mercury',
+    name: 'Liquid Mercury',
+    description: 'Refractive liquid-metal ripples with chrome caustics.',
+    color: '#a5f3fc',
   },
 ];
 
@@ -73,10 +98,49 @@ export const realityShatterParamsSchema = z.strictObject({
 });
 export type RealityShatterParams = z.infer<typeof realityShatterParamsSchema>;
 
+export const cyberPaletteSchema = z.enum(['cyber', 'phosphor', 'amber']);
+export type CyberPalette = z.infer<typeof cyberPaletteSchema>;
+export const cyberGlitchParamsSchema = z.strictObject({
+  intensity: z.number().finite().min(0.1).max(1.5).default(0.85),
+  sliceDensity: z.number().int().min(4).max(32).default(14),
+  chromaShift: z.number().finite().min(0).max(1).default(0.75),
+  scanlines: z.number().finite().min(0).max(1).default(0.65),
+  palette: cyberPaletteSchema.default('cyber'),
+  bloom: z.boolean().default(true),
+});
+export type CyberGlitchParams = z.infer<typeof cyberGlitchParamsSchema>;
+
+export const emberPaletteSchema = z.enum(['molten', 'cobalt', 'emerald']);
+export type EmberPalette = z.infer<typeof emberPaletteSchema>;
+export const emberBurnParamsSchema = z.strictObject({
+  spread: z.number().finite().min(0.2).max(1.2).default(0.75),
+  charWidth: z.number().finite().min(0.04).max(0.24).default(0.11),
+  heat: z.number().finite().min(0.3).max(1.5).default(1.0),
+  palette: emberPaletteSchema.default('molten'),
+  embers: z.boolean().default(true),
+  bloom: z.boolean().default(true),
+});
+export type EmberBurnParams = z.infer<typeof emberBurnParamsSchema>;
+
+export const mercuryPaletteSchema = z.enum(['chrome', 'gold', 'iridescent']);
+export type MercuryPalette = z.infer<typeof mercuryPaletteSchema>;
+export const liquidMercuryParamsSchema = z.strictObject({
+  amplitude: z.number().finite().min(0.1).max(1.2).default(0.7),
+  frequency: z.number().finite().min(4).max(18).default(10),
+  metallic: z.number().finite().min(0).max(1).default(0.72),
+  palette: mercuryPaletteSchema.default('chrome'),
+  caustics: z.boolean().default(true),
+  bloom: z.boolean().default(true),
+});
+export type LiquidMercuryParams = z.infer<typeof liquidMercuryParamsSchema>;
+
 export type EffectParamsMap = {
   'black-hole': BlackHoleParams;
   'dimensional-rift': DimensionalRiftParams;
   'reality-shatter': RealityShatterParams;
+  'cyber-glitch': CyberGlitchParams;
+  'ember-burn': EmberBurnParams;
+  'liquid-mercury': LiquidMercuryParams;
 };
 export type AnyEffectParams = EffectParamsMap[EffectId];
 
@@ -84,6 +148,9 @@ export const effectParameterSchemas = {
   'black-hole': blackHoleParamsSchema,
   'dimensional-rift': dimensionalRiftParamsSchema,
   'reality-shatter': realityShatterParamsSchema,
+  'cyber-glitch': cyberGlitchParamsSchema,
+  'ember-burn': emberBurnParamsSchema,
+  'liquid-mercury': liquidMercuryParamsSchema,
 } as const;
 
 export function parseEffectParams<K extends EffectId>(id: K, raw: unknown): EffectParamsMap[K] {
@@ -322,6 +389,183 @@ export const effectParameterDescriptors: Readonly<
       defaultValue: false,
     },
   ],
+  'cyber-glitch': [
+    {
+      key: 'intensity',
+      label: 'Glitch shear',
+      description: 'Horizontal slice offset and signal burst strength.',
+      type: 'number',
+      min: 0.1,
+      max: 1.5,
+      step: 0.05,
+      defaultValue: 0.85,
+    },
+    {
+      key: 'sliceDensity',
+      label: 'Slice bands',
+      description: 'Vertical signal slice segmentation count.',
+      type: 'number',
+      min: 4,
+      max: 32,
+      step: 2,
+      defaultValue: 14,
+    },
+    {
+      key: 'chromaShift',
+      label: 'Chromatic split',
+      description: 'RGB channel separation across active shear bands.',
+      type: 'number',
+      min: 0,
+      max: 1,
+      step: 0.05,
+      defaultValue: 0.75,
+    },
+    {
+      key: 'scanlines',
+      label: 'CRT scanlines',
+      description: 'Subtle phosphor scanline modulation depth.',
+      type: 'number',
+      min: 0,
+      max: 1,
+      step: 0.05,
+      defaultValue: 0.65,
+    },
+    {
+      key: 'palette',
+      label: 'Signal phosphor',
+      description: 'Accent phosphor tint for signal arcs and noise bars.',
+      type: 'enum',
+      options: [
+        { value: 'cyber', label: 'Cyan / Magenta' },
+        { value: 'phosphor', label: 'Terminal Green' },
+        { value: 'amber', label: 'Amber Cathode' },
+      ],
+      defaultValue: 'cyber',
+    },
+    {
+      key: 'bloom',
+      label: 'Selective bloom',
+      description: 'Phosphor arc glow on medium/high tiers.',
+      type: 'boolean',
+      defaultValue: true,
+    },
+  ],
+  'ember-burn': [
+    {
+      key: 'spread',
+      label: 'Ignition speed',
+      description: 'Organic wave irregularity along the thermal burn front.',
+      type: 'number',
+      min: 0.2,
+      max: 1.2,
+      step: 0.05,
+      defaultValue: 0.75,
+    },
+    {
+      key: 'charWidth',
+      label: 'Charred rim width',
+      description: 'Carbonized edge transition band before full ember glow.',
+      type: 'number',
+      min: 0.04,
+      max: 0.24,
+      step: 0.01,
+      defaultValue: 0.11,
+    },
+    {
+      key: 'heat',
+      label: 'Thermal radiance',
+      description: 'Incandescent molten rim brightness and spark intensity.',
+      type: 'number',
+      min: 0.3,
+      max: 1.5,
+      step: 0.05,
+      defaultValue: 1.0,
+    },
+    {
+      key: 'palette',
+      label: 'Flame spectrum',
+      description: 'Ignition core and ember plasma color temperature.',
+      type: 'enum',
+      options: [
+        { value: 'molten', label: 'Molten Amber' },
+        { value: 'cobalt', label: 'Cobalt Torch' },
+        { value: 'emerald', label: 'Wildfire Emerald' },
+      ],
+      defaultValue: 'molten',
+    },
+    {
+      key: 'embers',
+      label: 'Rising embers',
+      description: 'Seeded instanced glowing ash sparks drifting upward.',
+      type: 'boolean',
+      defaultValue: true,
+    },
+    {
+      key: 'bloom',
+      label: 'Selective bloom',
+      description: 'Molten front glow on medium/high tiers.',
+      type: 'boolean',
+      defaultValue: true,
+    },
+  ],
+  'liquid-mercury': [
+    {
+      key: 'amplitude',
+      label: 'Wave amplitude',
+      description: 'Concentric surface ripple displacement depth.',
+      type: 'number',
+      min: 0.1,
+      max: 1.2,
+      step: 0.05,
+      defaultValue: 0.7,
+    },
+    {
+      key: 'frequency',
+      label: 'Ripple density',
+      description: 'Spatial wave frequency expanding from the touch origin.',
+      type: 'number',
+      min: 4,
+      max: 18,
+      step: 1,
+      defaultValue: 10,
+    },
+    {
+      key: 'metallic',
+      label: 'Chrome sheen',
+      description: 'Blend between refracted page and specular liquid metal.',
+      type: 'number',
+      min: 0,
+      max: 1,
+      step: 0.05,
+      defaultValue: 0.72,
+    },
+    {
+      key: 'palette',
+      label: 'Alloy reflection',
+      description: 'Specular liquid-metal reflection spectrum.',
+      type: 'enum',
+      options: [
+        { value: 'chrome', label: 'Liquid Chrome' },
+        { value: 'gold', label: 'Molten Gold' },
+        { value: 'iridescent', label: 'Iridescent Bismuth' },
+      ],
+      defaultValue: 'chrome',
+    },
+    {
+      key: 'caustics',
+      label: 'Specular caustics',
+      description: 'Crisp refractive light ribbons along wave crests.',
+      type: 'boolean',
+      defaultValue: true,
+    },
+    {
+      key: 'bloom',
+      label: 'Selective bloom',
+      description: 'Specular highlight bloom on medium/high tiers.',
+      type: 'boolean',
+      defaultValue: true,
+    },
+  ],
 };
 
 const baseRequestFields = {
@@ -329,6 +573,7 @@ const baseRequestFields = {
   seed: z.number().int().min(0).max(0xffff_ffff),
   durationMs: z.number().int().min(100).max(3000),
   originUv: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]),
+  direction: z.union([z.literal(1), z.literal(-1)]).default(1),
   quality: z.enum(['low', 'medium', 'high']),
 };
 
@@ -347,10 +592,28 @@ export const realityShatterRequestSchema = z.strictObject({
   ...baseRequestFields,
   params: realityShatterParamsSchema,
 });
+export const cyberGlitchRequestSchema = z.strictObject({
+  id: z.literal('cyber-glitch'),
+  ...baseRequestFields,
+  params: cyberGlitchParamsSchema,
+});
+export const emberBurnRequestSchema = z.strictObject({
+  id: z.literal('ember-burn'),
+  ...baseRequestFields,
+  params: emberBurnParamsSchema,
+});
+export const liquidMercuryRequestSchema = z.strictObject({
+  id: z.literal('liquid-mercury'),
+  ...baseRequestFields,
+  params: liquidMercuryParamsSchema,
+});
 export const effectRequestSchema = z.discriminatedUnion('id', [
   blackHoleRequestSchema,
   dimensionalRiftRequestSchema,
   realityShatterRequestSchema,
+  cyberGlitchRequestSchema,
+  emberBurnRequestSchema,
+  liquidMercuryRequestSchema,
 ]);
 export type EffectRequest = z.infer<typeof effectRequestSchema>;
 
@@ -369,6 +632,9 @@ export const runtimeRequestSchema = z.discriminatedUnion('id', [
   blackHoleRequestSchema,
   dimensionalRiftRequestSchema,
   realityShatterRequestSchema,
+  cyberGlitchRequestSchema,
+  emberBurnRequestSchema,
+  liquidMercuryRequestSchema,
 ]);
 export type RuntimeRequest = z.infer<typeof runtimeRequestSchema>;
 export type QualityTier = EffectRequest['quality'];
@@ -392,6 +658,24 @@ export const presetSchema = z.discriminatedUnion('effectId', [
     effectId: z.literal('reality-shatter'),
     label: labelSchema,
     params: realityShatterParamsSchema,
+  }),
+  z.strictObject({
+    schemaVersion: z.literal(1),
+    effectId: z.literal('cyber-glitch'),
+    label: labelSchema,
+    params: cyberGlitchParamsSchema,
+  }),
+  z.strictObject({
+    schemaVersion: z.literal(1),
+    effectId: z.literal('ember-burn'),
+    label: labelSchema,
+    params: emberBurnParamsSchema,
+  }),
+  z.strictObject({
+    schemaVersion: z.literal(1),
+    effectId: z.literal('liquid-mercury'),
+    label: labelSchema,
+    params: liquidMercuryParamsSchema,
   }),
 ]);
 export type Preset = z.infer<typeof presetSchema>;
@@ -479,6 +763,84 @@ export const starterPresets: readonly Preset[] = [
       glints: 0.95,
       physicsMode: 'impulse',
       bloom: false,
+    }),
+  },
+  {
+    schemaVersion: 1,
+    effectId: 'cyber-glitch',
+    label: 'Signal Shear Burst',
+    params: parseEffectParams('cyber-glitch', {
+      intensity: 0.9,
+      sliceDensity: 16,
+      chromaShift: 0.8,
+      scanlines: 0.65,
+      palette: 'cyber',
+      bloom: true,
+    }),
+  },
+  {
+    schemaVersion: 1,
+    effectId: 'cyber-glitch',
+    label: 'Phosphor Terminal',
+    params: parseEffectParams('cyber-glitch', {
+      intensity: 0.75,
+      sliceDensity: 20,
+      chromaShift: 0.55,
+      scanlines: 0.85,
+      palette: 'phosphor',
+      bloom: true,
+    }),
+  },
+  {
+    schemaVersion: 1,
+    effectId: 'ember-burn',
+    label: 'Molten Ignition',
+    params: parseEffectParams('ember-burn', {
+      spread: 0.8,
+      charWidth: 0.11,
+      heat: 1.05,
+      palette: 'molten',
+      embers: true,
+      bloom: true,
+    }),
+  },
+  {
+    schemaVersion: 1,
+    effectId: 'ember-burn',
+    label: 'Cobalt Plasma Burn',
+    params: parseEffectParams('ember-burn', {
+      spread: 0.95,
+      charWidth: 0.13,
+      heat: 1.2,
+      palette: 'cobalt',
+      embers: true,
+      bloom: true,
+    }),
+  },
+  {
+    schemaVersion: 1,
+    effectId: 'liquid-mercury',
+    label: 'Mirror Ripple',
+    params: parseEffectParams('liquid-mercury', {
+      amplitude: 0.72,
+      frequency: 10,
+      metallic: 0.78,
+      palette: 'chrome',
+      caustics: true,
+      bloom: true,
+    }),
+  },
+  {
+    schemaVersion: 1,
+    effectId: 'liquid-mercury',
+    label: 'Bismuth Wave',
+    params: parseEffectParams('liquid-mercury', {
+      amplitude: 0.9,
+      frequency: 13,
+      metallic: 0.85,
+      palette: 'iridescent',
+      caustics: true,
+      bloom: true,
     }),
   },
 ];

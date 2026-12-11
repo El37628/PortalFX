@@ -64,10 +64,25 @@ export default defineContentScript({
           href: string;
           reason: RouteReason;
           queryTraversal: boolean;
+          direction: 1 | -1;
           expiresAt: number;
         }
       | undefined;
     let routeTimer: number | undefined;
+    const navigationApi = (
+      globalThis as typeof globalThis & {
+        navigation?: {
+          currentEntry?: { index?: number };
+          entries?: () => readonly unknown[];
+          addEventListener(
+            type: string,
+            listener: (event: Event & { navigationType?: string }) => void,
+            options?: AddEventListenerOptions,
+          ): void;
+        };
+      }
+    ).navigation;
+    let lastNavIndex = navigationApi?.currentEntry?.index;
     const scheduleRouteNotice = () => {
       if (!routeNotice || routeTimer !== undefined) return;
       // History updates can precede the site's popstate handler and scroll
@@ -94,6 +109,7 @@ export default defineContentScript({
             type: 'route-notify',
             reason: notice.reason,
             href: location.href,
+            direction: notice.direction,
             ...(notice.queryTraversal ? { queryTraversal: true } : {}),
           })
           .catch(() => undefined);
@@ -107,10 +123,20 @@ export default defineContentScript({
         reason === 'popstate' &&
         next === previous &&
         routeKey(href, true) !== routeKey(lastHref, true);
+      const currentIndex = navigationApi?.currentEntry?.index;
+      let direction: 1 | -1 = 1;
+      if (currentIndex !== undefined && lastNavIndex !== undefined && currentIndex !== lastNavIndex)
+        direction = currentIndex < lastNavIndex ? -1 : 1;
+      else if (reason === 'back-forward' || reason === 'bfcache') {
+        const entryCount = navigationApi?.entries?.().length ?? 0;
+        if (currentIndex !== undefined && entryCount > 1 && currentIndex < entryCount - 1)
+          direction = -1;
+      }
+      if (currentIndex !== undefined) lastNavIndex = currentIndex;
       lastHref = href;
       if (!next || (!force && next === previous && !queryTraversal)) return;
       stop();
-      routeNotice = { href, reason, queryTraversal, expiresAt: Date.now() + 500 };
+      routeNotice = { href, reason, queryTraversal, direction, expiresAt: Date.now() + 500 };
       scheduleRouteNotice();
     };
     const refresh = async () => {
@@ -195,6 +221,14 @@ export default defineContentScript({
       if (!anchor) return;
       const id = clickRequestId(),
         createdAt = Date.now();
+      const clampUv = (value: number) => Math.max(0.05, Math.min(0.95, value));
+      const hasCoords = event.clientX !== 0 || event.clientY !== 0;
+      const originUv: [number, number] = hasCoords
+        ? [
+            clampUv(event.clientX / Math.max(1, innerWidth)),
+            clampUv(1 - event.clientY / Math.max(1, innerHeight)),
+          ]
+        : [0.5, 0.5];
       event.preventDefault();
       pending = {
         id,
@@ -205,7 +239,14 @@ export default defineContentScript({
         timer: setTimeout(navigate, leftClickBudgetMs),
       };
       void chrome.runtime
-        .sendMessage({ v: 1, type: 'left-click', requestId: id, target: anchor.href, createdAt })
+        .sendMessage({
+          v: 1,
+          type: 'left-click',
+          requestId: id,
+          target: anchor.href,
+          createdAt,
+          originUv,
+        })
         .then((response: unknown) => {
           if (pending?.id !== id) return;
           if (
@@ -239,17 +280,6 @@ export default defineContentScript({
       notifyRoute('popstate');
     });
     const navListeners = new AbortController();
-    const navigationApi = (
-      globalThis as typeof globalThis & {
-        navigation?: {
-          addEventListener(
-            type: string,
-            listener: (event: Event & { navigationType?: string }) => void,
-            options?: AddEventListenerOptions,
-          ): void;
-        };
-      }
-    ).navigation;
     navigationApi?.addEventListener(
       'currententrychange',
       (event) => {

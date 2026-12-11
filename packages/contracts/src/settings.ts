@@ -1,11 +1,16 @@
 import { z } from 'zod';
 import {
   blackHoleParamsSchema,
+  cyberGlitchParamsSchema,
   dimensionalRiftParamsSchema,
   effectIdSchema,
+  effects,
+  emberBurnParamsSchema,
+  liquidMercuryParamsSchema,
   presetSchema,
   qualitySchema,
   realityShatterParamsSchema,
+  type EffectId,
 } from './effects';
 
 export const originSchema = z
@@ -29,7 +34,11 @@ const origins = z
   .array(originSchema)
   .max(32)
   .refine((values) => new Set(values).size === values.length, 'Duplicate origin');
-export const siteRuleSchema = z.strictObject({ origin: originSchema, excluded: z.boolean() });
+export const siteRuleSchema = z.strictObject({
+  origin: originSchema,
+  excluded: z.boolean(),
+  effectId: effectIdSchema.optional(),
+});
 const siteRules = z
   .array(siteRuleSchema)
   .max(100)
@@ -41,6 +50,9 @@ const effectParametersSchema = z.strictObject({
   'black-hole': blackHoleParamsSchema.optional(),
   'dimensional-rift': dimensionalRiftParamsSchema.optional(),
   'reality-shatter': realityShatterParamsSchema.optional(),
+  'cyber-glitch': cyberGlitchParamsSchema.optional(),
+  'ember-burn': emberBurnParamsSchema.optional(),
+  'liquid-mercury': liquidMercuryParamsSchema.optional(),
 });
 const soundSchema = z.strictObject({ enabled: z.boolean(), volume: z.number().min(0).max(1) });
 const savedPresetsSchema = z.array(presetSchema).max(32);
@@ -50,6 +62,7 @@ export const preferencesSchema = z.strictObject({
   enabled: z.boolean(),
   mode: z.literal('explicit'),
   defaultEffect: effectIdSchema,
+  shuffleEffects: z.boolean().default(false),
   quality: qualitySchema,
   durationMs: z.number().int().min(400).max(800),
   captureEnabled: z.boolean(),
@@ -69,6 +82,7 @@ export const defaults: Preferences = {
   enabled: true,
   mode: 'explicit',
   defaultEffect: 'dimensional-rift',
+  shuffleEffects: false,
   quality: 'auto',
   durationMs: 550,
   captureEnabled: true,
@@ -87,6 +101,7 @@ export const settingsPatchSchema = z
     enabled: z.boolean().optional(),
     leftClickEnabled: z.boolean().optional(),
     defaultEffect: effectIdSchema.optional(),
+    shuffleEffects: z.boolean().optional(),
     quality: qualitySchema.optional(),
     captureEnabled: z.boolean().optional(),
     durationMs: z.number().int().min(400).max(800).optional(),
@@ -108,6 +123,7 @@ export function applyPreferencesPatch(current: Preferences, patch: SettingsPatch
     enabled: patch.enabled ?? current.enabled,
     leftClickEnabled: patch.leftClickEnabled ?? current.leftClickEnabled,
     defaultEffect: patch.defaultEffect ?? current.defaultEffect,
+    shuffleEffects: patch.shuffleEffects ?? current.shuffleEffects,
     quality: patch.quality ?? current.quality,
     captureEnabled: patch.captureEnabled ?? current.captureEnabled,
     durationMs: patch.durationMs ?? current.durationMs,
@@ -142,7 +158,7 @@ const legacyV2Schema = z.strictObject({
 });
 
 const legacyV3Schema = preferencesSchema
-  .omit({ leftClickEnabled: true, leftClickOrigins: true })
+  .omit({ leftClickEnabled: true, leftClickOrigins: true, shuffleEffects: true })
   .extend({ schemaVersion: z.literal(3) });
 
 export function readPreferences(raw: unknown): {
@@ -182,4 +198,32 @@ export function isExcluded(rawUrl: string, preferences: Preferences): boolean {
   } catch {
     return true;
   }
+}
+
+export function resolveEffectForOrigin(
+  rawUrl: string | undefined,
+  preferences: Preferences,
+  previousEffect?: EffectId,
+  random: () => number = Math.random,
+): EffectId {
+  if (rawUrl) {
+    try {
+      const origin = new URL(rawUrl).origin;
+      const pinned = preferences.siteRules.find(
+        (rule) => !rule.excluded && rule.origin === origin && rule.effectId,
+      );
+      if (pinned?.effectId) return pinned.effectId;
+    } catch {
+      /* Ignore malformed URLs and fall back cleanly. */
+    }
+  }
+  if (!preferences.shuffleEffects) return preferences.defaultEffect;
+  const ids = effects.map((entry) => entry.id);
+  const candidates =
+    previousEffect && ids.length > 1 ? ids.filter((id) => id !== previousEffect) : ids;
+  const index = Math.min(
+    candidates.length - 1,
+    Math.floor(Math.max(0, random()) * candidates.length),
+  );
+  return candidates[index] ?? preferences.defaultEffect;
 }

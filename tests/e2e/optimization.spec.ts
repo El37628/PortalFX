@@ -3,8 +3,16 @@ import { expect, test } from '@playwright/test';
 test('cancellation during real shader readiness cannot allocate late post-processing resources', async ({
   page,
 }) => {
+  test.setTimeout(90_000);
   await page.goto('http://127.0.0.1:4175/benchmark.html');
-  for (const effectId of ['black-hole', 'dimensional-rift', 'reality-shatter'] as const) {
+  for (const effectId of [
+    'black-hole',
+    'dimensional-rift',
+    'reality-shatter',
+    'cyber-glitch',
+    'ember-burn',
+    'liquid-mercury',
+  ] as const) {
     const result = await page.evaluate(
       (config) => window.portalFxBenchmark.cancelPreparing(config),
       {
@@ -25,12 +33,19 @@ test('cancellation during real shader readiness cannot allocate late post-proces
   }
 });
 
-test('all three effects prepare shader variants before playback and release owned resources', async ({
+test('all six effects prepare shader variants before playback and release owned resources', async ({
   page,
 }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(150_000);
   await page.goto('http://127.0.0.1:4175/benchmark.html');
-  for (const effectId of ['black-hole', 'dimensional-rift', 'reality-shatter'] as const) {
+  for (const effectId of [
+    'black-hole',
+    'dimensional-rift',
+    'reality-shatter',
+    'cyber-glitch',
+    'ember-burn',
+    'liquid-mercury',
+  ] as const) {
     const result = await page.evaluate((config) => window.portalFxBenchmark.run(config), {
       effectId,
       quality: 'medium' as const,

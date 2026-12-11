@@ -4,7 +4,9 @@ import {
   readPreferences as decodePreferences,
   isExcluded,
   applyPreferencesPatch,
+  resolveEffectForOrigin,
 } from '@portalfx/contracts/settings';
+import type { EffectId } from '@portalfx/contracts';
 import { Coordinator, type Invocation, type Source } from '../browser/coordinator';
 import { allowedUrl, exactOriginPattern, routeKey, sameViewport } from '../browser/policy';
 import {
@@ -32,6 +34,7 @@ export default defineBackground(() => {
   let lastResult: unknown = { outcome: 'idle' };
   const arrivalRuns = new Map<number, { documentId: string; sessionId: string }>();
   const controllerDocs = new Map<number, string>();
+  const lastPlayedEffect = new Map<number, EffectId>();
   const handledOutgoings = new Map<number, { route?: string; at: number }>();
   const tabRoutes = new Map<number, string>();
   const pendingReloadRoutes = new Map<number, string>();
@@ -41,6 +44,7 @@ export default defineBackground(() => {
       route: string;
       epoch: number;
       documentId?: string;
+      direction?: 1 | -1;
       inProgress: boolean;
       started: boolean;
       queryRoute?: string;
@@ -369,8 +373,13 @@ export default defineBackground(() => {
             throw new Error('Stale playback');
           if (Date.now() >= prepareExpiresAt) throw new Error('Capture/prepare deadline');
         }
-        const preferences = await readPreferences(),
-          effectId = preferences.defaultEffect;
+        const preferences = await readPreferences();
+        const effectId = resolveEffectForOrigin(
+          source.href,
+          preferences,
+          lastPlayedEffect.get(source.tabId),
+        );
+        lastPlayedEffect.set(source.tabId, effectId);
         const params = preferences.effectParameters[effectId];
         const stage = outgoing ? 'outgoing' : source.routeChange ? 'arrival' : 'in-place';
         const durationMs =
@@ -390,6 +399,8 @@ export default defineBackground(() => {
           stage,
           ...(source.routeChange ? { routeChange: true } : {}),
           effectId,
+          ...(source.originUv ? { originUv: source.originUv } : {}),
+          ...(source.direction ? { direction: source.direction } : {}),
           quality: preferences.quality === 'auto' ? 'low' : preferences.quality,
           durationMs,
           respectReducedMotion: preferences.respectReducedMotion,
@@ -424,7 +435,7 @@ export default defineBackground(() => {
           sessionId: session.id,
           sourceDocumentId: session.documentId,
           origin,
-          effectId: preferences.defaultEffect,
+          effectId: lastPlayedEffect.get(session.tabId) ?? preferences.defaultEffect,
           createdAt: now,
           expiresAt: now + arrivalTtlMs,
         },
@@ -478,6 +489,7 @@ export default defineBackground(() => {
     routeChange = false,
     routeDocumentId?: string,
     queryTraversal = false,
+    direction?: 1 | -1,
   ) => {
     if (
       tab.id === undefined ||
@@ -493,6 +505,7 @@ export default defineBackground(() => {
       windowId: tab.windowId,
       href: tab.url!,
       epoch: expectedEpoch,
+      ...(direction ? { direction } : {}),
       ...(routeChange ? { routeChange: true } : {}),
       ...(routeDocumentId ? { routeDocumentId } : {}),
       ...(queryTraversal ? { queryTraversal: true } : {}),
@@ -505,6 +518,7 @@ export default defineBackground(() => {
     href: string | undefined = tab.url,
     documentId?: string,
     queryTraversal = false,
+    direction?: 1 | -1,
   ) => {
     const tabId = tab.id;
     const route = routeKey(href);
@@ -520,6 +534,8 @@ export default defineBackground(() => {
     const queryRoute = queryTraversal ? routeKey(href, true) : undefined;
     const existing = currentRouteTransition(tabId);
     if (existing?.route === route && (!queryRoute || existing.queryRoute === queryRoute)) {
+      if (direction !== undefined && !existing.started && existing.inProgress)
+        existing.direction = direction;
       if (!documentId || existing.documentId === documentId) return;
       // A tab-only notification can precede the restored document. Use its
       // identity immediately, or replace an attempt that never verified it.
@@ -536,6 +552,7 @@ export default defineBackground(() => {
       epoch: epochFor(tabId),
       inProgress: true,
       started: false,
+      ...(direction !== undefined ? { direction } : {}),
       ...(queryRoute ? { queryRoute } : {}),
       ...(documentId ? { documentId } : {}),
     };
@@ -567,6 +584,7 @@ export default defineBackground(() => {
               true,
               transition.documentId,
               queryTraversal,
+              transition.direction,
             );
           }
           return;
@@ -762,7 +780,8 @@ export default defineBackground(() => {
       if (!(await stillValid())) return { ok: false };
       const effectId = arrivalTicketMatches(ticket, origin)
         ? ticket.effectId
-        : preferences.defaultEffect;
+        : resolveEffectForOrigin(href, preferences, lastPlayedEffect.get(tabId));
+      lastPlayedEffect.set(tabId, effectId);
       const params = preferences.effectParameters[effectId];
       const played = resultSchema.parse(
         await deadline(
@@ -842,6 +861,7 @@ export default defineBackground(() => {
     invalidateTab(tabId);
     epochs.delete(tabId);
     controllerDocs.delete(tabId);
+    lastPlayedEffect.delete(tabId);
     tabRoutes.delete(tabId);
     pendingReloadRoutes.delete(tabId);
     routeTransitions.delete(tabId);
@@ -919,6 +939,7 @@ export default defineBackground(() => {
     invalidateTab(removed);
     epochs.delete(removed);
     controllerDocs.delete(removed);
+    lastPlayedEffect.delete(removed);
     tabRoutes.delete(removed);
     pendingReloadRoutes.delete(removed);
     routeTransitions.delete(removed);
@@ -1003,6 +1024,7 @@ export default defineBackground(() => {
           href,
           target: message.target,
           epoch: epochFor(tab.id),
+          ...(message.originUv ? { originUv: message.originUv } : {}),
           leftClick: {
             requestId: message.requestId,
             documentId: sender.documentId,
@@ -1045,7 +1067,13 @@ export default defineBackground(() => {
         if (message.reason !== 'navigation') handledOutgoings.delete(tabId);
         tabRoutes.set(tabId, nextRoute);
         pendingReloadRoutes.delete(tabId);
-        void triggerRouteEffect(tab, message.href, sender.documentId, message.queryTraversal);
+        void triggerRouteEffect(
+          tab,
+          message.href,
+          sender.documentId,
+          message.queryTraversal,
+          message.direction,
+        );
         return { ok: true };
       })()
         .then(respond)

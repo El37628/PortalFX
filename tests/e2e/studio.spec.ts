@@ -201,3 +201,39 @@ test('popup stays lightweight, keyboard-accessible, and updates settings cleanly
     await context.close();
   }
 });
+
+test('studio shows all 6 effects, shuffle toggle, per-site pinned favorite, and narrow layout safety', async () => {
+  const { context, optionsUrl } = await launchExtension();
+  const popupUrl = new URL('popup.html', optionsUrl).href;
+  try {
+    const studio = await context.newPage();
+    await studio.setViewportSize({ width: 390, height: 844 });
+    await studio.goto(optionsUrl);
+    await expect(studio.getByText('6 effects')).toBeVisible();
+
+    await studio.getByLabel('Shuffle effects', { exact: true }).check();
+    await studio
+      .getByLabel('Origin to pin', { exact: true })
+      .fill('https://pinned.example.test/path');
+    await studio.getByLabel('Favorite effect', { exact: true }).selectOption('cyber-glitch');
+    await studio.getByRole('button', { name: 'Pin site effect', exact: true }).click();
+    await expect(
+      studio
+        .getByRole('list', { name: 'Pinned site effects' })
+        .getByText('https://pinned.example.test'),
+    ).toBeVisible();
+
+    const overflow = await studio.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow).toBe(false);
+
+    const popup = await context.newPage();
+    await popup.goto(popupUrl);
+    await expect(popup.getByLabel('Shuffle effects', { exact: true })).toBeChecked();
+    await popup.getByLabel('Shuffle effects', { exact: true }).uncheck();
+    await expect(studio.getByLabel('Shuffle effects', { exact: true })).not.toBeChecked();
+  } finally {
+    await context.close();
+  }
+});

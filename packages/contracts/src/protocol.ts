@@ -4,6 +4,11 @@ import { preferencesSchema, settingsPatchSchema } from './settings';
 
 const id = z.string().uuid();
 const url = z.string().max(8192);
+export const originUvSchema = z.tuple([
+  z.number().finite().min(0).max(1),
+  z.number().finite().min(0).max(1),
+]);
+export const directionSchema = z.union([z.literal(1), z.literal(-1)]);
 export const viewportSchema = z.strictObject({
   width: z.number().positive().max(16384),
   height: z.number().positive().max(16384),
@@ -64,6 +69,8 @@ export const contentMessageSchema = z.discriminatedUnion('type', [
     stage: z.enum(['in-place', 'outgoing', 'arrival']),
     routeChange: z.boolean().optional(),
     effectId: effectIdSchema.optional(),
+    originUv: originUvSchema.optional(),
+    direction: directionSchema.optional(),
     quality: z.enum(['low', 'medium', 'high']).optional(),
     durationMs: z.number().int().min(100).max(3000).optional(),
     respectReducedMotion: z.boolean().optional(),
@@ -93,6 +100,7 @@ export const workerMessageSchema = z.discriminatedUnion('type', [
     requestId: id,
     target: url,
     createdAt: z.number().int().positive(),
+    originUv: originUvSchema.optional(),
   }),
   z.strictObject({
     v: z.literal(1),
@@ -111,6 +119,7 @@ export const workerMessageSchema = z.discriminatedUnion('type', [
     reason: z.enum(['bfcache', 'popstate', 'back-forward', 'navigation']),
     href: url,
     queryTraversal: z.literal(true).optional(),
+    direction: directionSchema.optional(),
   }),
   z.strictObject({ v: z.literal(1), type: z.literal('session-cancelled'), sessionId: id }),
   z.strictObject({ v: z.literal(1), type: z.literal('status') }),

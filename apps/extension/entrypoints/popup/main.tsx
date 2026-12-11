@@ -98,8 +98,13 @@ export function Popup() {
         <EffectThumbnail effectId={preferences.defaultEffect} className="h-[72px]" />
         <div className="flex items-center justify-between gap-2 min-w-0">
           <div className="min-w-0">
-            <div className="text-[13px] font-semibold leading-tight text-foreground">
-              {activeEffectMeta.name}
+            <div className="flex items-center gap-1.5 text-[13px] font-semibold leading-tight text-foreground">
+              <span className="truncate">{activeEffectMeta.name}</span>
+              {preferences.shuffleEffects ? (
+                <span className="shrink-0 rounded-full border border-border/80 bg-muted/60 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                  Shuffle
+                </span>
+              ) : null}
             </div>
             <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
               {tabInfo.detail}
@@ -176,6 +181,19 @@ export function Popup() {
             checked={preferences.enabled}
             disabled={pending}
             onChange={(event) => void update({ enabled: event.target.checked })}
+          />
+        </label>
+
+        <div className="h-px bg-border/60" />
+
+        <label className="flex cursor-pointer items-center justify-between gap-3 text-xs">
+          <span className="text-muted-foreground">Shuffle effects</span>
+          <input
+            type="checkbox"
+            aria-label="Shuffle effects"
+            checked={preferences.shuffleEffects}
+            disabled={pending}
+            onChange={(event) => void update({ shuffleEffects: event.target.checked })}
           />
         </label>
 

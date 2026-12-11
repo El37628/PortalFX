@@ -132,7 +132,9 @@ export const blackHoleEffect: RuntimeDefinition<ThreeStage> = {
   create({ renderer: stage, resources, random }, raw) {
     const request = blackHoleRequestSchema.parse(raw);
     const palette = PALETTES[request.params.palette];
-    const tilt = -0.34 + (random() - 0.5) * 0.24;
+    const dir = request.direction;
+    const tilt = (-0.34 + (random() - 0.5) * 0.24) * dir;
+    const directedSwirl = request.params.swirl * dir;
     let material: ShaderMaterial | undefined;
     let mesh: Mesh | undefined;
     let particles: ReturnType<typeof createSpiralParticles> | undefined;
@@ -162,7 +164,7 @@ export const blackHoleEffect: RuntimeDefinition<ThreeStage> = {
               origin: { value: new Vector2(request.originUv[0], request.originUv[1]) },
               baseRadius: { value: request.params.radius },
               distortion: { value: request.params.distortion },
-              swirl: { value: request.params.swirl },
+              swirl: { value: directedSwirl },
               colorCore: { value: palette.core },
               colorMid: { value: palette.mid },
               colorEdge: { value: palette.edge },
@@ -183,7 +185,7 @@ export const blackHoleEffect: RuntimeDefinition<ThreeStage> = {
             request.originUv,
             tilt,
             request.params.radius,
-            request.params.swirl,
+            directedSwirl,
           );
         }
         stage.postRequested = request.params.bloom;

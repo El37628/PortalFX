@@ -23,10 +23,10 @@ export function StudioEffectGallery({
             Cards render static vector artwork. WebGL loads only when you launch the live preview.
           </p>
         </div>
-        <Badge variant="outline">3 effects</Badge>
+        <Badge variant="outline">{effects.length} effects</Badge>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-3 lg:grid-cols-1">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         {effects.map((effect) => {
           const active = selectedEffect === effect.id;
           return (
@@ -37,23 +37,27 @@ export function StudioEffectGallery({
               aria-pressed={active}
               onClick={() => onSelect(effect.id)}
               className={cn(
-                'group relative flex flex-col gap-3 rounded-xl border p-3.5 text-left transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                'group relative flex flex-col gap-2 rounded-xl border p-2.5 text-left transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                 active
                   ? 'border-primary/70 bg-primary/10 shadow-[inset_0_1px_0_rgba(139,218,199,0.22)]'
                   : 'border-border/80 bg-background/45 hover:border-[#344763] hover:bg-muted/45',
               )}
             >
-              <EffectThumbnail effectId={effect.id} className="h-[88px]" />
-              <div className="flex items-start justify-between gap-2 min-w-0">
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold tracking-[-0.01em] text-foreground">
+              <EffectThumbnail effectId={effect.id} className="h-[64px]" />
+              <div className="min-w-0 space-y-1">
+                <div className="flex min-w-0 items-center justify-between gap-1.5">
+                  <h3 className="truncate text-[13px] font-semibold tracking-[-0.01em] text-foreground">
                     {effect.name}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    {effect.description}
-                  </p>
+                  {active && (
+                    <Badge variant="default" className="shrink-0">
+                      Active
+                    </Badge>
+                  )}
                 </div>
-                {active && <Badge variant="default">Active</Badge>}
+                <p className="text-[11px] leading-snug text-muted-foreground">
+                  {effect.description}
+                </p>
               </div>
             </button>
           );

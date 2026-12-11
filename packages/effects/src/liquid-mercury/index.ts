@@ -1,0 +1,97 @@
+import { Color, GLSL3, Mesh, ShaderMaterial, Vector2 } from 'three';
+import { liquidMercuryRequestSchema } from '@portalfx/contracts';
+import type { RuntimeDefinition } from '@portalfx/core';
+import { ThreeStage, createFullscreenQuadGeometry } from '@portalfx/renderer';
+import { vertexQuad } from '@portalfx/renderer/shaders';
+import { liquidMercuryFragment } from './shaders';
+
+const PALETTES = {
+  chrome: {
+    base: new Color('#334155'),
+    highlight: new Color('#e2f7ff'),
+  },
+  gold: {
+    base: new Color('#78350f'),
+    highlight: new Color('#fef08a'),
+  },
+  iridescent: {
+    base: new Color('#312e81'),
+    highlight: new Color('#a5f3fc'),
+  },
+} as const;
+
+export const liquidMercuryEffect: RuntimeDefinition<ThreeStage> = {
+  id: 'liquid-mercury',
+  stages: ['in-place', 'outgoing', 'arrival'],
+  create({ renderer: stage, resources }, raw) {
+    const request = liquidMercuryRequestSchema.parse(raw);
+    const palette = PALETTES[request.params.palette];
+    let material: ShaderMaterial | undefined;
+    let mesh: Mesh | undefined;
+    let closed = false;
+
+    return {
+      async prepare(signal) {
+        await stage.prepare(signal);
+        if (signal.aborted || closed) return;
+        const geometry = createFullscreenQuadGeometry(resources);
+        material = resources.own(
+          new ShaderMaterial({
+            glslVersion: GLSL3,
+            depthTest: false,
+            depthWrite: false,
+            transparent: true,
+            uniforms: {
+              source: { value: stage.source },
+              hasSource: { value: stage.hasSource },
+              stage: {
+                value: request.stage === 'arrival' ? 1 : request.stage === 'outgoing' ? 2 : 0,
+              },
+              progress: { value: 0 },
+              aspect: { value: stage.aspect },
+              time: { value: 0 },
+              origin: { value: new Vector2(request.originUv[0], request.originUv[1]) },
+              direction: { value: request.direction },
+              amplitude: { value: request.params.amplitude },
+              frequency: { value: request.params.frequency },
+              metallic: { value: request.params.metallic },
+              caustics: { value: request.params.caustics },
+              colorBase: { value: palette.base },
+              colorHighlight: { value: palette.highlight },
+            },
+            vertexShader: vertexQuad,
+            fragmentShader: liquidMercuryFragment,
+          }),
+        );
+        mesh = new Mesh(geometry, material);
+        mesh.renderOrder = 1;
+        stage.scene.add(mesh);
+        stage.postRequested = request.params.bloom;
+        await stage.compile(signal);
+      },
+      update(frame) {
+        if (closed || !material) throw new Error('Liquid Mercury effect is not prepared');
+        stage.frame(frame);
+        material.uniforms['progress']!.value = frame.progress;
+        material.uniforms['time']!.value = frame.elapsedMs / 1000;
+        material.uniforms['aspect']!.value = stage.aspect;
+        const curve =
+          request.stage === 'in-place'
+            ? Math.sin(Math.PI * frame.progress) ** 1.15
+            : request.stage === 'arrival'
+              ? 1 - Math.max(0, (frame.progress - 0.6) / 0.4)
+              : Math.min(1, frame.progress * 1.3);
+        const activeInPlace = frame.progress > 0.0005 && frame.progress < 0.9995;
+        const activeNonZero =
+          request.stage === 'arrival' ||
+          (request.stage === 'in-place' ? activeInPlace : frame.progress > 0.0005);
+        stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, curve) * 0.42 : 0;
+      },
+      dispose() {
+        if (closed) return;
+        closed = true;
+        if (mesh) stage.scene.remove(mesh);
+      },
+    };
+  },
+};

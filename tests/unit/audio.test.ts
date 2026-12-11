@@ -121,7 +121,14 @@ describe('local audio scheduling (mocked nodes, no browser-autoplay claim)', () 
   });
   it('provides synchronized cue profiles for all flagship effects and bounds concurrency', () => {
     vi.stubGlobal('AudioContext', TestAudioContext);
-    for (const id of ['black-hole', 'dimensional-rift', 'reality-shatter'] as const) {
+    for (const id of [
+      'black-hole',
+      'dimensional-rift',
+      'reality-shatter',
+      'cyber-glitch',
+      'ember-burn',
+      'liquid-mercury',
+    ] as const) {
       const cues = buildEffectCues(id, 'outgoing', 600);
       expect(cues.length).toBeGreaterThanOrEqual(2);
       expect(cues.every((cue) => cue.atMs < 600)).toBe(true);

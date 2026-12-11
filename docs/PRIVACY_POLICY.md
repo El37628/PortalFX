@@ -1,6 +1,6 @@
 # PortalFX Privacy Policy
 
-Effective date: 11 December 2026. Version `1.1.0` local release candidate; public Chrome Web Store release pending.
+Effective date: 11 December 2026. Version `1.2.0` local release candidate; public Chrome Web Store release pending.
 
 PortalFX is a local-only Chrome Manifest V3 browser extension. All shader rendering, page visual effects, sound synthesis, and customization controls run entirely on your device.
 

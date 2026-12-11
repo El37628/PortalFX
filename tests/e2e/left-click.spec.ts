@@ -11,6 +11,12 @@ import {
 interface Observations {
   captures: number;
   plays: { stage: string; pixels: boolean }[];
+  playMeta: {
+    effectId?: string | undefined;
+    stage: string;
+    originUv?: [number, number] | undefined;
+    direction?: (1 | -1) | undefined;
+  }[];
   commits: number;
   delayReads: boolean;
   delayCommit: boolean;
@@ -25,6 +31,7 @@ async function instrument(worker: Worker) {
     const state: Observations = {
       captures: 0,
       plays: [],
+      playMeta: [],
       commits: 0,
       delayReads: false,
       delayCommit: false,
@@ -49,14 +56,24 @@ async function instrument(worker: Worker) {
         message: {
           type?: string;
           stage?: string;
+          effectId?: string;
           pixels?: string;
+          originUv?: [number, number];
+          direction?: 1 | -1;
           routeHref?: string;
           routeChange?: boolean;
         },
         options?: chrome.tabs.MessageSendOptions,
       ) => {
-        if (message.type === 'play')
+        if (message.type === 'play') {
           state.plays.push({ stage: message.stage!, pixels: Boolean(message.pixels) });
+          state.playMeta.push({
+            effectId: message.effectId,
+            stage: message.stage!,
+            originUv: message.originUv,
+            direction: message.direction,
+          });
+        }
         if (message.type === 'left-click-check') state.checks++;
         if (message.type === 'left-click-commit') {
           state.commits++;
@@ -191,7 +208,14 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     await h.context.close();
   });
 
-  for (const effect of ['black-hole', 'dimensional-rift', 'reality-shatter'] as const) {
+  for (const effect of [
+    'black-hole',
+    'dimensional-rift',
+    'reality-shatter',
+    'cyber-glitch',
+    'ember-burn',
+    'liquid-mercury',
+  ] as const) {
     test(`${effect}: approved trusted left click runs a screenshot-free GPU outgoing effect and one GET`, async () => {
       await grant(h);
       await h.worker.evaluate((preferences) => chrome.storage.local.set({ preferences }), {
@@ -805,10 +829,40 @@ test.describe('experimental left-click mode in real Chrome with native permissio
     await expect(overlay).toHaveCount(1);
     await expect(overlay).toHaveCount(0);
     expect(requests).toEqual([]);
-    expect(await observations(h.worker)).toMatchObject({
+    const historyObs = await observations(h.worker);
+    expect(historyObs).toMatchObject({
       captures: 0,
       plays: Array.from({ length: 3 }, () => ({ stage: 'arrival', pixels: false })),
     });
+    expect(historyObs.playMeta.map((entry) => entry.direction)).toEqual([-1, -1, 1]);
+  });
+
+  test('left-click anchor originUv, pinned site favorite, and shuffle rotate effects cleanly', async () => {
+    await grant(h);
+    await h.worker.evaluate((preferences) => chrome.storage.local.set({ preferences }), {
+      ...defaults,
+      leftClickEnabled: true,
+      leftClickOrigins: ['http://localhost:4173'],
+      defaultEffect: 'black-hole',
+      shuffleEffects: true,
+      siteRules: [{ origin: 'http://localhost:4173', excluded: false, effectId: 'cyber-glitch' }],
+    });
+    const page = await source(h);
+    await page.evaluate(() => {
+      const link = document.querySelector<HTMLAnchorElement>('#ordinary');
+      if (link) {
+        link.style.position = 'fixed';
+        link.style.left = '80%';
+        link.style.top = '20%';
+      }
+    });
+    await page.locator('#ordinary').click({ noWaitAfter: true });
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page).toHaveURL('http://localhost:4174/destination');
+    const obs = await observations(h.worker);
+    expect(obs.playMeta[0]?.effectId).toBe('cyber-glitch');
+    expect(obs.playMeta[0]?.originUv?.[0]).toBeGreaterThan(0.65);
+    expect(obs.playMeta[0]?.originUv?.[1]).toBeGreaterThan(0.6);
   });
 });
 

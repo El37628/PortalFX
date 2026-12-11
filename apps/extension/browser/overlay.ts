@@ -9,6 +9,8 @@ export interface PlaybackRequest {
   sessionId: string;
   stage: 'in-place' | 'outgoing' | 'arrival';
   effectId?: EffectId | undefined;
+  originUv?: [number, number] | undefined;
+  direction?: 1 | -1 | undefined;
   quality?: QualityTier | undefined;
   durationMs?: number | undefined;
   respectReducedMotion?: boolean | undefined;
@@ -126,7 +128,8 @@ export async function playOverlay(
         stage: request.stage,
         seed: 159,
         durationMs: effectDurationMs,
-        originUv: [0.5, 0.5],
+        originUv: request.originUv ?? [0.5, 0.5],
+        direction: request.direction ?? 1,
         quality: stage.tier,
         params,
       } as unknown,
