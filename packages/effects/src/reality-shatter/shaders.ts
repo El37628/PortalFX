@@ -91,23 +91,27 @@ export const shatterFragmentShader = `${fragmentOutput}
     float crackReach = smoothstep(vDist - 0.18, vDist + 0.04, progress * 2.2);
     float crackLine = smoothstep(0.92, 0.995, vEdgeProx) * crackWave * crackReach;
 
-    // Impact highlight flash (20-35%), strictly 0 at t = 0
+    // Impact highlight flash (20-35%) and arrival radial shockwave rim, strictly 0 at t = 0
+    float shockwave = stage == 1
+      ? exp(-pow((vDist - progress * 1.45) / 0.14, 2.0)) * (1.0 - smoothstep(0.65, 1.0, progress)) * 0.34
+      : 0.0;
     float flash = stage == 1
-      ? exp(-pow((progress - 0.1) / 0.12, 2.0)) * 0.32
+      ? exp(-pow((progress - 0.1) / 0.12, 2.0)) * 0.32 + shockwave
       : exp(-pow((progress - 0.22) / 0.09, 2.0)) * 0.38 * impact * smoothstep(0.02, 0.12, progress);
 
     vec3 glassTint = vec3(0.48, 0.86, 0.8);
-    vec3 glintColor = mix(glassTint, vec3(1.0), 0.68);
+    vec3 prismAccent = mix(glassTint, vec3(0.72, 0.78, 1.0), clamp(fresnel * 1.2, 0.0, 1.0));
+    vec3 glintColor = mix(prismAccent, vec3(1.0), 0.65);
 
     vec3 shaded;
     if (vEdgeFlag > 0.5) {
-      // Smoked tempered-glass bevel edge with sharp Fresnel & anisotropic glint
-      vec3 darkBevel = mix(vec3(0.032, 0.075, 0.09), vec3(0.14, 0.32, 0.34), fresnel * 0.8);
-      shaded = darkBevel + glintColor * (fresnel * 0.42 + spec * glints * 1.35);
+      // Smoked tempered-glass bevel edge with sharp prismatic Fresnel & anisotropic glint
+      vec3 darkBevel = mix(vec3(0.03, 0.072, 0.088), vec3(0.16, 0.36, 0.38), fresnel * 0.85);
+      shaded = darkBevel + prismAccent * (fresnel * 0.48) + glintColor * (spec * glints * 1.42);
     } else {
-      vec3 fresnelRim = glassTint * fresnel * 0.46 * glints * (stage == 1 ? 1.0 : smoothstep(0.02, 0.2, activeCurve));
-      vec3 specGlint = glintColor * spec * glints * (stage == 1 ? 0.9 : smoothstep(0.04, 0.24, activeCurve));
-      vec3 crackGlow = mix(glassTint, vec3(0.95, 1.0, 0.98), 0.7) * crackLine * (0.85 + 0.6 * impact);
+      vec3 fresnelRim = prismAccent * fresnel * 0.5 * glints * (stage == 1 ? 1.05 : smoothstep(0.02, 0.2, activeCurve));
+      vec3 specGlint = glintColor * spec * glints * (stage == 1 ? 0.94 : smoothstep(0.04, 0.24, activeCurve));
+      vec3 crackGlow = mix(glassTint, vec3(0.95, 1.0, 0.98), 0.72) * crackLine * (0.88 + 0.62 * impact);
       shaded = baseColor + fresnelRim + specGlint + crackGlow + glintColor * flash * (0.25 + 0.75 * vEdgeProx);
     }
 

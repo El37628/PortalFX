@@ -211,7 +211,7 @@ export const blackHoleEffect: RuntimeDefinition<ThreeStage> = {
 
         const particleAmp = activeNonZero ? Math.max(0, curve) * 0.85 : 0;
 
-        stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, curve) * 0.42 : 0;
+        stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, curve) * 0.48 : 0;
         particles?.update(frame, particleAmp, request.params.radius * (0.4 + curve * 0.6));
       },
       dispose() {

@@ -1,6 +1,6 @@
 # Store listing draft — publisher review pending
 
-Working name approved for local preparation: PortalFX. MIT selected by the owner on 10 December 2026. This is draft copy for `1.0.0`, not a submitted or approved Chrome Web Store listing.
+Working name approved for local preparation: PortalFX. MIT selected by the owner on 10 December 2026. This is draft copy for `1.1.0`, not a submitted or approved Chrome Web Store listing.
 
 ## Product copy
 
@@ -22,7 +22,7 @@ Page-pixel mode processes one visible viewport frame in volatile memory only and
 
 ## Media supplied locally
 
-Run `PORTALFX_EVIDENCE_PHASE=phase-7 pnpm assets:store` after the phase-end native suite. Outputs are under `assets/release/1.0.0/`: five direct built `1.0.0` Studio screenshots, two original vector-derived promotional images, and an unretimed native synthetic handoff video. `provenance.json` identifies every file and hash. Inspect all images before uploading; none demonstrates physical GPU FPS or retail public-site compatibility. The extension ZIP contains 16/32/48/128px icons. Store screenshots are 1280×800; promotional artwork is 440×280 / 1400×560. [Current image guidance](https://developer.chrome.com/docs/webstore/images).
+Run `PORTALFX_EVIDENCE_PHASE=phase-7 pnpm assets:store` after the phase-end native suite. Outputs are under `assets/release/1.1.0/`: five direct built `1.1.0` Studio screenshots, two original vector-derived promotional images, and an unretimed native synthetic handoff video. `provenance.json` identifies every file and hash. Inspect all images before uploading; none demonstrates physical GPU FPS or retail public-site compatibility. The extension ZIP contains 16/32/48/128px icons. Store screenshots are 1280×800; promotional artwork is 440×280 / 1400×560. [Current image guidance](https://developer.chrome.com/docs/webstore/images).
 
 The demo remains a local WebM. A store video URL requires the publisher to upload it to a supported video host separately; no upload has been performed.
 

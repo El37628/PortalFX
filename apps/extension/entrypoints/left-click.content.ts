@@ -6,6 +6,12 @@ import {
   leftClickBudgetMs,
 } from '../browser/left-click';
 import { controllerKey, type ControllerWorld } from '../browser/controller';
+import { allowedUrl } from '../browser/policy';
+
+function routeKey(raw: string): string | undefined {
+  const parsed = allowedUrl(raw);
+  return parsed ? `${parsed.origin}${parsed.pathname}` : undefined;
+}
 
 export default defineContentScript({
   registration: 'runtime',
@@ -19,7 +25,9 @@ export default defineContentScript({
     let enabled = false,
       respectReducedMotion = true,
       allSites = false,
-      refreshId = 0;
+      refreshId = 0,
+      lastRoute = routeKey(location.href),
+      backForwardNotified = false;
     let pending:
       | {
           id: string;
@@ -55,6 +63,19 @@ export default defineContentScript({
       location.assign(target);
       return true;
     };
+    const notifyRoute = (
+      reason: 'bfcache' | 'popstate' | 'back-forward' | 'navigation',
+      force = false,
+    ) => {
+      if (!enabled || !allSites || document.visibilityState !== 'visible') return;
+      const next = routeKey(location.href);
+      if (!next) return;
+      if (!force && next === lastRoute) return;
+      lastRoute = next;
+      void chrome.runtime
+        .sendMessage({ v: 1, type: 'route-notify', reason, href: location.href })
+        .catch(() => undefined);
+    };
     const refresh = async () => {
       const id = ++refreshId;
       enabled = false;
@@ -77,6 +98,17 @@ export default defineContentScript({
         enabled = config.enabled === true;
         respectReducedMotion = config.respectReducedMotion !== false;
         allSites = 'allSites' in config && config.allSites === true;
+        if (enabled && allSites && !backForwardNotified) {
+          const navEntry = performance.getEntriesByType('navigation')[0] as
+            PerformanceNavigationTiming | undefined;
+          if (navEntry?.type === 'back_forward') {
+            backForwardNotified = true;
+            const fireBackForward = () => notifyRoute('back-forward', true);
+            if (document.readyState === 'loading')
+              ctx.addEventListener(document, 'DOMContentLoaded', fireBackForward, { once: true });
+            else fireBackForward();
+          }
+        }
       } catch {
         enabled = false;
         allSites = false;
@@ -160,27 +192,53 @@ export default defineContentScript({
     for (const type of [
       'blur',
       'pagehide',
-      'popstate',
       'hashchange',
       'scroll',
       'resize',
       'compositionstart',
     ] as const)
       ctx.addEventListener(window, type, stop);
+    ctx.addEventListener(window, 'popstate', () => {
+      stop();
+      notifyRoute('popstate');
+    });
+    const navListeners = new AbortController();
+    const navigationApi = (
+      globalThis as typeof globalThis & {
+        navigation?: {
+          addEventListener(
+            type: string,
+            listener: () => void,
+            options?: AddEventListenerOptions,
+          ): void;
+        };
+      }
+    ).navigation;
+    navigationApi?.addEventListener('currententrychange', () => notifyRoute('navigation'), {
+      signal: navListeners.signal,
+    });
     ctx.addEventListener(matchMedia('(prefers-reduced-motion: reduce)'), 'change', () => {
       if (respectReducedMotion) stop();
     });
     ctx.addEventListener(document, 'visibilitychange', () => {
       if (document.visibilityState !== 'visible') stop();
     });
-    ctx.addEventListener(window, 'pageshow', () => {
+    ctx.addEventListener(window, 'pageshow', (event) => {
       stop();
-      void refresh();
+      lastRoute = routeKey(location.href);
+      if (event.persisted) {
+        backForwardNotified = true;
+        if (enabled && allSites) notifyRoute('bfcache', true);
+        else void refresh().then(() => notifyRoute('bfcache', true));
+      } else {
+        void refresh();
+      }
     });
     ctx.onInvalidated(() => {
       if (pending) navigate();
       enabled = false;
       ++refreshId;
+      navListeners.abort();
       chrome.runtime.onMessage.removeListener(listener);
       delete world[key];
     });

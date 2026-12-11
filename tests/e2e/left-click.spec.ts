@@ -626,4 +626,86 @@ test.describe('experimental left-click mode in real Chrome with native permissio
       { stage: 'arrival', pixels: false },
     ]);
   });
+
+  test('rapid consecutive route switches, in-app router.back() with scroll restoration, and browser Forward trigger effects reliably', async () => {
+    const studio = await h.context.newPage();
+    await studio.goto(h.optionsUrl);
+    await expect(
+      studio.getByLabel('Enable left-click on all websites', { exact: true }),
+    ).toBeEnabled();
+    await nativeFocus(studio);
+    await studio.getByLabel('Enable left-click on all websites', { exact: true }).click();
+    await studio.waitForTimeout(1100);
+    nativeKeys('Tab', 'Return');
+    await expect(
+      studio.getByRole('status').filter({
+        hasText: 'Left-click & URL-path transitions active on all non-excluded websites.',
+      }),
+    ).toBeVisible();
+
+    const page = await h.context.newPage();
+    await page.goto('http://localhost:4174/');
+    await nativeFocus(page);
+    await page.waitForTimeout(200);
+    await page.evaluate(() => {
+      document.body.style.minHeight = '2000px';
+      const r1 = document.createElement('button');
+      r1.id = 'route-one';
+      r1.textContent = 'Route 1';
+      r1.addEventListener('click', () => history.pushState({}, '', '/rapid-1'));
+      const r2 = document.createElement('button');
+      r2.id = 'route-two';
+      r2.textContent = 'Route 2';
+      r2.addEventListener('click', () => history.pushState({}, '', '/rapid-2'));
+      const backBtn = document.createElement('button');
+      backBtn.id = 'router-back';
+      backBtn.textContent = 'Router Back';
+      backBtn.addEventListener('click', () => history.back());
+      window.addEventListener('popstate', () => {
+        window.scrollTo(0, 140);
+      });
+      document.body.append(r1, r2, backBtn);
+    });
+
+    // Rapid consecutive switches: trigger Route 1 then immediately switch to Route 2 mid-animation.
+    await page.locator('#route-one').click();
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await page.locator('#route-two').click();
+    await expect(page).toHaveURL('http://localhost:4174/rapid-2');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
+    // In-app router.back() with simulated SPA scroll restoration.
+    await page.locator('#router-back').click();
+    await expect(page).toHaveURL('http://localhost:4174/rapid-1');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
+    // Browser Forward (Redo) from /rapid-1 -> /rapid-2 must trigger an effect cleanly.
+    await page.goForward();
+    await expect(page).toHaveURL('http://localhost:4174/rapid-2');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
+    // Browser Back (Undo) from /rapid-2 -> /rapid-1 -> / must both trigger reliably.
+    await page.goBack();
+    await expect(page).toHaveURL('http://localhost:4174/rapid-1');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
+    await page.goBack();
+    await expect(page).toHaveURL('http://localhost:4174/');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
+    // Repeat Browser Forward again to confirm repeated Undo/Redo never goes stale.
+    await page.goForward();
+    await expect(page).toHaveURL('http://localhost:4174/rapid-1');
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(1);
+    await expect(page.locator('[data-portalfx-overlay]')).toHaveCount(0);
+
+    const obs = await observations(h.worker);
+    expect(obs.plays.length).toBeGreaterThanOrEqual(6);
+    expect(obs.plays.every((p) => p.stage === 'arrival' && p.pixels === false)).toBe(true);
+  });
 });

@@ -45,10 +45,9 @@ export async function playOverlay(
   const targetDurationMs = request.durationMs ?? fallbackDurationMs;
   const watchdog = window.setTimeout(
     () => playback?.fail(),
-    Math.max(
-      request.stage === 'arrival' ? 500 : request.stage === 'outgoing' ? 600 : 950,
-      targetDurationMs + 450,
-    ),
+    request.stage === 'outgoing'
+      ? Math.max(600, targetDurationMs + 450)
+      : Math.max(950, targetDurationMs + 700),
   );
   signal.addEventListener('abort', cancel, { once: true });
   const overlayCancelEvents =
@@ -138,7 +137,7 @@ export async function playOverlay(
       autoplay: false,
       prepareTimeoutMs: Math.max(
         1,
-        Math.min(250, (request.prepareExpiresAt ?? Date.now() + 250) - Date.now()),
+        Math.min(450, (request.prepareExpiresAt ?? Date.now() + 250) - Date.now()),
       ),
     });
     if (!(await playback.ready)) {

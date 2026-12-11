@@ -82,6 +82,12 @@ export default defineContentScript({
         if (current?.id === message.sessionId) stop(false);
         respond({ ok: true });
       } else if (message.type === 'probe') {
+        if (
+          suspended &&
+          document.visibilityState === 'visible' &&
+          !('prerendering' in document && document.prerendering === true)
+        )
+          suspended = false;
         const respectReducedMotion =
           message.respectReducedMotion ?? current?.respectReducedMotion ?? true;
         respond(
@@ -103,6 +109,13 @@ export default defineContentScript({
         );
       } else if (message.type === 'begin') {
         const respectReducedMotion = message.respectReducedMotion ?? true;
+        const currentVp = viewport();
+        const geometryOk = message.routeChange
+          ? currentVp.width === message.viewport.width &&
+            currentVp.height === message.viewport.height &&
+            currentVp.dpr === message.viewport.dpr &&
+            currentVp.scale === message.viewport.scale
+          : viewportUnchanged(message.viewport);
         if (
           suspended ||
           current ||
@@ -110,7 +123,7 @@ export default defineContentScript({
           message.expiresAt <= Date.now() ||
           message.expiresAt > Date.now() + 1500 ||
           !pageEligible(message.target, respectReducedMotion) ||
-          !viewportUnchanged(message.viewport)
+          !geometryOk
         ) {
           respond({ ok: false });
           return;

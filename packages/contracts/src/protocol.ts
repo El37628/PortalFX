@@ -104,6 +104,12 @@ export const workerMessageSchema = z.discriminatedUnion('type', [
     type: z.literal('arrival'),
     createdAt: z.number().int().positive().max(8_640_000_000_000_000),
   }),
+  z.strictObject({
+    v: z.literal(1),
+    type: z.literal('route-notify'),
+    reason: z.enum(['bfcache', 'popstate', 'back-forward', 'navigation']),
+    href: url,
+  }),
   z.strictObject({ v: z.literal(1), type: z.literal('session-cancelled'), sessionId: id }),
   z.strictObject({ v: z.literal(1), type: z.literal('status') }),
   z.strictObject({ v: z.literal(1), type: z.literal('configure'), enabled: z.boolean() }),

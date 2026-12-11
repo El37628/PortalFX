@@ -1,6 +1,6 @@
 # Privacy and permission worksheet
 
-Draft for the publisher to transfer into the live Chrome Web Store dashboard after reviewing its current field wording for `1.0.0`. No dashboard certification or submission has occurred. This document describes the current implementation; it is not store approval.
+Draft for the publisher to transfer into the live Chrome Web Store dashboard after reviewing its current field wording for `1.1.0`. No dashboard certification or submission has occurred. This document describes the current implementation; it is not store approval.
 
 ## Single purpose
 
@@ -31,5 +31,5 @@ Retention: screenshot references and WebGL textures live only inside the active 
 - Supply the actual published policy/support URLs (e.g., hosted `site/privacy.html`); verify HTTP 200 public access and compare against bundled `privacy.html`.
 - Include clear reviewer test notes explaining that `<all_urls>` is optional (disabled on install) and triggered strictly by the **All websites & URL path changes** / **Allow left-click snapshots** controls.
 - Review the Limited Use certifications against the implementation and current [privacy-field guidance](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy).
-- Ensure listing copy, `1.0.0` screenshots, and in-product capture explanations agree. Do not promise universal site compatibility or certified hardware FPS.
-- Record the exact `1.0.0` ZIP SHA-256 and publisher's answers in the release checklist. This file does not preselect or submit live dashboard declarations.
+- Ensure listing copy, `1.1.0` screenshots, and in-product capture explanations agree. Do not promise universal site compatibility or certified hardware FPS.
+- Record the exact `1.1.0` ZIP SHA-256 and publisher's answers in the release checklist. This file does not preselect or submit live dashboard declarations.

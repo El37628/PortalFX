@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 11 December 2026 — local release candidate
+
+Release `1.1.0` hardens rapid and history navigation reliability and upgrades WebGL2 bloom and shader visuals:
+
+- **Navigation reliability:** Added active `routeChange` / invalidated-session preemption in `Coordinator`, `route-notify` events for `pageshow` (bfcache + `back_forward` fallback), `popstate` (Back / Forward / in-app `router.back()`), and `navigation.currententrychange`, bfcache wake-up in `controller.content.ts`, scroll-restoration tolerance for `routeChange` geometry checks, extended `450 ms` compile headroom on route changes, and `handledOutgoings` / `tabs.onUpdated` cleanup so rapid consecutive clicks and Undo/Redo transitions do not skip or stall.
+- **Shader & optical bloom polish:** Upgraded `SelectiveBloom` to a 9-tap dual-radius cross + diagonal kernel (zero extra VRAM) with a `gain <= 0.0005` identity bypass, added Doppler-beamed photon rings and ease-out arrival curves to Black Hole and Dimensional Rift with SDF/rim early-out optimization, and added prismatic crystal Fresnel glints to Reality Shatter.
+- **Packaging & media:** Regenerated deterministic `portalfx-1.1.0-chrome.zip`, `site/privacy.html`, `apps/extension/public/privacy.html`, and store media under `assets/release/1.1.0/`.
+
 ## 1.0.0 — 10 December 2026 — local release candidate
 
 Version bumped from `0.1.3-beta.1` to `1.0.0` with no `-beta` `version_name` suffix, regenerating `portalfx-1.0.0-chrome.zip`, `site/privacy.html`, `apps/extension/public/privacy.html`, and store assets under `assets/release/1.0.0/`. Public Chrome Web Store submission and manual retail/GPU sign-off remain pending.

@@ -1,6 +1,6 @@
 # Candidate limitations
 
-Applies to `1.0.0`, prepared 10 December 2026.
+Applies to `1.1.0`, prepared 11 December 2026.
 
 - Physical integrated/discrete GPU and high-DPI performance certification is pending. SwiftShader/container frame observations do not establish hardware FPS. Larger requests may step down quality or disable bloom to fit 64 MiB.
 - Manual retail Chrome installation and representative public-site smoke tests remain unsigned. Automated Chrome for Testing tests use original localhost fixtures.
@@ -12,6 +12,6 @@ Applies to `1.0.0`, prepared 10 December 2026.
 - Browser/OS scheduling, capture limits and context loss can skip visual work. Safe navigation and cleanup take precedence. An uncertain navigation acknowledgement is never retried.
 - Unpacked IDs depend on path unless the store-assigned public key is configured. Store-ID migration and automatic updates remain unproven before a real store draft exists.
 - The name PortalFX is provisional and has existing software-name matches. No trademark clearance or store-name reservation is claimed.
-- Experimental `<all_urls>` all-sites left-click, SPA/DOM pathname and Back/Forward transitions (added through `1.0.0`) use procedural rendering by default or transient single-session snapshots when **Allow left-click snapshots** is enabled. Granting `<all_urls>` automatically activates `leftClickEnabled`; arbitrary third-party JavaScript router compatibility and retail public-site behavior remain unverified until manual smoke sign-off.
+- Experimental `<all_urls>` all-sites left-click, SPA/DOM pathname and Back/Forward transitions (added through `1.1.0`) use procedural rendering by default or transient single-session snapshots when **Allow left-click snapshots** is enabled. Granting `<all_urls>` automatically activates `leftClickEnabled`; arbitrary third-party JavaScript router compatibility and retail public-site behavior remain unverified until manual smoke sign-off.
 
 The candidate has no accounts, server, telemetry, remote code or marketplace. See [privacy](../PRIVACY_POLICY.md). Report reproducible bugs voluntarily using [the feedback guide](BETA_FEEDBACK.md).

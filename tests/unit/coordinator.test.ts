@@ -229,4 +229,41 @@ describe('explicit browser sessions (mocked ports, not Chrome feasibility)', () 
     expect(ports.navigate).toHaveBeenCalledOnce();
     expect(ports.cancel).toHaveBeenCalled();
   });
+  it('preempts an invalidated or active routeChange session cleanly on rapid navigation', async () => {
+    const { ports, coordinator } = setup();
+    let releaseStuck!: () => void;
+    ports.play
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            releaseStuck = () =>
+              resolve({ outcome: 'completed', decodeMs: 0, compileMs: 0, firstFrameMs: 1 });
+          }),
+      )
+      .mockResolvedValueOnce({ outcome: 'completed', decodeMs: 0, compileMs: 0, firstFrameMs: 1 })
+      .mockImplementationOnce(() => new Promise(() => undefined))
+      .mockResolvedValueOnce({ outcome: 'completed', decodeMs: 0, compileMs: 0, firstFrameMs: 1 });
+
+    const firstRoute: Invocation = { ...source, routeChange: true };
+    const firstPromise = coordinator.run(firstRoute);
+    await vi.waitFor(() => expect(releaseStuck).toBeDefined());
+
+    // Rapid consecutive route switch preempts the first routeChange overlay immediately.
+    const secondPromise = coordinator.run({
+      ...source,
+      href: 'https://fixture.test/next',
+      routeChange: true,
+    });
+    expect((await firstPromise).outcome).toBe('cancelled');
+    expect((await secondPromise).outcome).toBe('completed');
+
+    // Also verify an invalidated non-route session is preempted instead of skipped.
+    const thirdPromise = coordinator.run(invocation);
+    await vi.waitFor(() => expect(ports.play).toHaveBeenCalledTimes(3));
+    coordinator.cancel(1);
+    const fourthResult = await coordinator.run({ ...source, routeChange: true });
+    expect((await thirdPromise).outcome).toBe('cancelled');
+    expect(fourthResult.outcome).toBe('completed');
+    releaseStuck();
+  });
 });

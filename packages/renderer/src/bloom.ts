@@ -80,13 +80,20 @@ export class SelectiveBloom implements Disposable {
         }
         void main() {
           vec4 c = texture(image, vUv);
-          vec2 d = stepUv * 3.5;
-          vec3 halo = (
-            bright(vUv + vec2(d.x, d.y)) + bright(vUv + vec2(-d.x, d.y)) +
-            bright(vUv + vec2(d.x, -d.y)) + bright(vUv + vec2(-d.x, -d.y))
-          ) * 0.25;
+          if (gain <= 0.0005) {
+            gl_FragColor = c;
+            #include <colorspace_fragment>
+            return;
+          }
+          vec2 d1 = stepUv * 2.2;
+          vec2 d2 = stepUv * 4.8;
+          vec3 halo = bright(vUv) * 0.08
+                    + (bright(vUv + vec2(d1.x, 0.0)) + bright(vUv - vec2(d1.x, 0.0))
+                     + bright(vUv + vec2(0.0, d1.y)) + bright(vUv - vec2(0.0, d1.y))) * 0.14
+                    + (bright(vUv + vec2(d2.x, d2.y)) + bright(vUv + vec2(-d2.x, d2.y))
+                     + bright(vUv + vec2(d2.x, -d2.y)) + bright(vUv + vec2(-d2.x, -d2.y))) * 0.09;
           vec3 rgb = softTonemap(c.rgb + halo * gain);
-          gl_FragColor = vec4(rgb, clamp(c.a + dot(halo, vec3(0.3333)) * gain * 0.35, 0.0, 1.0));
+          gl_FragColor = vec4(rgb, clamp(c.a + dot(halo, vec3(0.3333)) * gain * 0.36, 0.0, 1.0));
           #include <colorspace_fragment>
         }`,
       }),

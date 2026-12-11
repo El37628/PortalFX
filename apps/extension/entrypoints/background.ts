@@ -36,9 +36,24 @@ export default defineBackground(() => {
   const tabRoutes = new Map<number, string>();
   const pendingReloadRoutes = new Map<number, string>();
   const activeRouteTransitions = new Map<number, { route: string; at: number }>();
+  const recentRouteTriggers = new Map<number, { route: string; documentId?: string; at: number }>();
   const routeKey = (rawUrl?: string): string | undefined => {
     const parsed = rawUrl ? allowedUrl(rawUrl) : undefined;
     return parsed ? `${parsed.origin}${parsed.pathname}` : undefined;
+  };
+  const normalizeRoute = (route?: string): string | undefined =>
+    route && route.length > 1 ? route.replace(/\/+$/, '') : route;
+  const shouldDedupeRoute = (
+    tabId: number,
+    targetRoute: string,
+    documentId?: string,
+    windowMs = 450,
+  ): boolean => {
+    const prev = recentRouteTriggers.get(tabId);
+    if (!prev || normalizeRoute(prev.route) !== normalizeRoute(targetRoute)) return false;
+    if (Date.now() - prev.at >= windowMs) return false;
+    if (documentId && prev.documentId && prev.documentId !== documentId) return false;
+    return true;
   };
   const allSitesLeftClickActive = async (): Promise<boolean> => {
     const stored = await chrome.storage.local.get(['leftClickAllSites']);
@@ -91,15 +106,23 @@ export default defineBackground(() => {
     message: ContentMessage,
   ): Promise<unknown> =>
     chrome.tabs.sendMessage(source.tabId, message, { documentId: source.documentId, frameId: 0 });
-  const focused = async (tabId: number, windowId: number): Promise<boolean> => {
+  const focused = async (
+    tabId: number,
+    windowId: number,
+    allowPendingRoute?: string,
+  ): Promise<boolean> => {
     const [tab, window] = await Promise.all([chrome.tabs.get(tabId), chrome.windows.get(windowId)]);
+    const pendingOk =
+      !tab.pendingUrl ||
+      (allowPendingRoute !== undefined &&
+        normalizeRoute(routeKey(tab.pendingUrl)) === normalizeRoute(allowPendingRoute));
     return (
       tab.active &&
       tab.windowId === windowId &&
       window.focused === true &&
       !tab.incognito &&
       !tab.discarded &&
-      !tab.pendingUrl
+      pendingOk
     );
   };
   const inject = async (
@@ -191,12 +214,13 @@ export default defineBackground(() => {
     ).success;
   const valid = async (source: Source, sessionId: string) => {
     const preferences = await readPreferences();
+    const allowPendingRoute = source.routeChange ? routeKey(source.href) : undefined;
     if (
       source.epoch !== epochFor(source.tabId) ||
       !preferences.enabled ||
       isExcluded(source.href, preferences) ||
       !allowedUrl(source.href) ||
-      !(await focused(source.tabId, source.windowId))
+      !(await focused(source.tabId, source.windowId, allowPendingRoute))
     )
       return false;
     if (
@@ -207,10 +231,10 @@ export default defineBackground(() => {
     )
       return false;
     const tab = await chrome.tabs.get(source.tabId);
-    if (
-      tab.url !== source.href ||
-      (!source.leftClick && !source.routeChange && tab.status === 'loading')
-    )
+    const hrefMatches = source.routeChange
+      ? normalizeRoute(routeKey(tab.url)) === normalizeRoute(routeKey(source.href))
+      : tab.url === source.href;
+    if (!hrefMatches || (!source.leftClick && !source.routeChange && tab.status === 'loading'))
       return false;
     const checked = probeSchema.safeParse(
       await send(source, {
@@ -222,7 +246,9 @@ export default defineBackground(() => {
     );
     return (
       checked.success &&
-      checked.data.href === source.href &&
+      (source.routeChange
+        ? normalizeRoute(routeKey(checked.data.href)) === normalizeRoute(routeKey(source.href))
+        : checked.data.href === source.href) &&
       (source.routeChange
         ? source.viewport.width === checked.data.viewport.width &&
           source.viewport.height === checked.data.viewport.height &&
@@ -236,12 +262,13 @@ export default defineBackground(() => {
     async prepare(invocation) {
       await ready;
       const preferences = await readPreferences();
+      const allowPendingRoute = invocation.routeChange ? routeKey(invocation.href) : undefined;
       if (
         !preferences.enabled ||
         isExcluded(invocation.href, preferences) ||
         !allowedUrl(invocation.href) ||
         invocation.epoch !== epochFor(invocation.tabId) ||
-        !(await focused(invocation.tabId, invocation.windowId))
+        !(await focused(invocation.tabId, invocation.windowId, allowPendingRoute))
       )
         return;
       if (
@@ -258,7 +285,7 @@ export default defineBackground(() => {
       const target = invocation.leftClick ? undefined : invocation.target;
       const probed = await ensureControllerProbe(
         invocation.tabId,
-        invocation.leftClick?.documentId,
+        invocation.leftClick?.documentId ?? invocation.routeDocumentId,
         preferences.respectReducedMotion,
         target,
       );
@@ -266,7 +293,9 @@ export default defineBackground(() => {
       const parsed = probeSchema.safeParse(probed.rawProbe);
       if (
         !parsed.success ||
-        parsed.data.href !== invocation.href ||
+        (invocation.routeChange
+          ? normalizeRoute(routeKey(parsed.data.href)) !== normalizeRoute(routeKey(invocation.href))
+          : parsed.data.href !== invocation.href) ||
         invocation.epoch !== epochFor(invocation.tabId)
       )
         return;
@@ -432,6 +461,7 @@ export default defineBackground(() => {
     target?: string,
     expectedEpoch = tab.id === undefined ? -1 : epochFor(tab.id),
     routeChange = false,
+    routeDocumentId?: string,
   ) => {
     if (
       tab.id === undefined ||
@@ -448,14 +478,19 @@ export default defineBackground(() => {
       href: tab.url!,
       epoch: expectedEpoch,
       ...(routeChange ? { routeChange: true } : {}),
+      ...(routeDocumentId ? { routeDocumentId } : {}),
       ...(target ? { target } : {}),
     };
     lastResult = await coordinator.run(invocation);
   };
-  const triggerRouteEffect = async (tab: chrome.tabs.Tab, expectedEpoch: number) => {
+  const triggerRouteEffect = async (
+    tab: chrome.tabs.Tab,
+    expectedEpoch: number,
+    routeDocumentId?: string,
+  ) => {
     if (tab.id === undefined || tab.incognito || !tab.active || !allowedUrl(tab.url)) return;
     const targetRoute = routeKey(tab.url);
-    if (!targetRoute) return;
+    if (!targetRoute || shouldDedupeRoute(tab.id, targetRoute, routeDocumentId)) return;
     activeRouteTransitions.set(tab.id, { route: targetRoute, at: Date.now() });
     try {
       await ready;
@@ -466,10 +501,16 @@ export default defineBackground(() => {
         isExcluded(tab.url!, preferences) ||
         arrivalRuns.has(tab.id) ||
         !(await allSitesLeftClickActive()) ||
-        epochFor(tab.id) !== expectedEpoch
+        epochFor(tab.id) !== expectedEpoch ||
+        shouldDedupeRoute(tab.id, targetRoute, routeDocumentId)
       )
         return;
-      await invoke(tab, undefined, expectedEpoch, true);
+      recentRouteTriggers.set(tab.id, {
+        route: targetRoute,
+        ...(routeDocumentId ? { documentId: routeDocumentId } : {}),
+        at: Date.now(),
+      });
+      await invoke(tab, undefined, expectedEpoch, true, routeDocumentId);
     } finally {
       if (activeRouteTransitions.get(tab.id)?.route === targetRoute)
         activeRouteTransitions.delete(tab.id);
@@ -740,6 +781,7 @@ export default defineBackground(() => {
     tabRoutes.delete(tabId);
     pendingReloadRoutes.delete(tabId);
     activeRouteTransitions.delete(tabId);
+    recentRouteTriggers.delete(tabId);
     handledOutgoings.delete(tabId);
     void chrome.storage.session.remove([
       `commit:${tabId}`,
@@ -752,6 +794,7 @@ export default defineBackground(() => {
       tabRoutes.delete(tabId);
       pendingReloadRoutes.delete(tabId);
       activeRouteTransitions.delete(tabId);
+      recentRouteTriggers.delete(tabId);
       handledOutgoings.delete(tabId);
       return;
     }
@@ -761,21 +804,25 @@ export default defineBackground(() => {
     const freshHandled = handled !== undefined && Date.now() - handled.at < 2500;
     const isHandledRoute = (route?: string) =>
       freshHandled &&
-      (handled.route === undefined ||
-        route === handled.route ||
-        change.status === 'loading' ||
-        tab.status === 'loading');
+      (handled.route === undefined || normalizeRoute(route) === normalizeRoute(handled.route));
     if (change.url || change.status === 'loading') {
       const prevRoute = tabRoutes.get(tabId);
       const nextRoute = routeKey(change.url ?? tab.url);
       if (nextRoute) tabRoutes.set(tabId, nextRoute);
       else tabRoutes.delete(tabId);
+      if (
+        freshHandled &&
+        handled.route &&
+        nextRoute &&
+        normalizeRoute(nextRoute) !== normalizeRoute(handled.route)
+      )
+        handledOutgoings.delete(tabId);
       if (isHandledRoute(nextRoute)) {
         pendingReloadRoutes.delete(tabId);
       } else if (prevRoute && nextRoute && prevRoute !== nextRoute) {
-        if (change.status === 'loading' || tab.status === 'loading')
+        if (change.status === 'loading' || (!change.url && tab.status === 'loading'))
           pendingReloadRoutes.set(tabId, nextRoute);
-        else if (tab.status === 'complete') {
+        else {
           pendingReloadRoutes.delete(tabId);
           void triggerRouteEffect(tab, epochFor(tabId));
         }
@@ -801,8 +848,7 @@ export default defineBackground(() => {
         ((pendingRoute && finalRoute === pendingRoute) || (prevRoute && prevRoute !== finalRoute))
       )
         void triggerRouteEffect(tab, epochFor(tabId));
-      if (freshHandled && (!handled.route || finalRoute === handled.route))
-        handledOutgoings.delete(tabId);
+      if (freshHandled) handledOutgoings.delete(tabId);
     }
   });
   chrome.tabs.onReplaced.addListener((added, removed) => {
@@ -812,6 +858,7 @@ export default defineBackground(() => {
     tabRoutes.delete(removed);
     pendingReloadRoutes.delete(removed);
     activeRouteTransitions.delete(removed);
+    recentRouteTriggers.delete(removed);
     handledOutgoings.delete(removed);
     invalidateTab(added);
     void chrome.storage.session.remove([
@@ -910,6 +957,51 @@ export default defineBackground(() => {
     }
     if (message.type === 'arrival') {
       void arrival(sender, message.createdAt)
+        .then(respond)
+        .catch(() => respond({ ok: false }));
+      return true;
+    }
+    if (message.type === 'route-notify') {
+      void (async () => {
+        await ready;
+        const tab = sender.tab;
+        const nextRoute = routeKey(message.href);
+        if (
+          !tab ||
+          tab.id === undefined ||
+          tab.incognito ||
+          sender.frameId !== 0 ||
+          !sender.documentId ||
+          !nextRoute
+        )
+          return { ok: false };
+        const tabId = tab.id;
+        if (
+          message.reason === 'bfcache' ||
+          message.reason === 'popstate' ||
+          message.reason === 'back-forward'
+        )
+          handledOutgoings.delete(tabId);
+        tabRoutes.set(tabId, nextRoute);
+        pendingReloadRoutes.delete(tabId);
+        if (
+          shouldDedupeRoute(
+            tabId,
+            nextRoute,
+            sender.documentId,
+            message.reason === 'back-forward' ? 1500 : 450,
+          )
+        )
+          return { ok: true };
+        invalidateTab(tabId);
+        const freshTab = await chrome.tabs.get(tabId).catch(() => tab);
+        void triggerRouteEffect(
+          { ...freshTab, url: message.href },
+          epochFor(tabId),
+          sender.documentId,
+        );
+        return { ok: true };
+      })()
         .then(respond)
         .catch(() => respond({ ok: false }));
       return true;

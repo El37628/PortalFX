@@ -76,6 +76,7 @@ export const dimensionalRiftFragment = `${fragmentOutput}
 
   float spineSdf(vec2 p, float halfLen, float halfWidth, float openAmount, out float base) {
     base = smoothSpineSdf(p, halfLen, halfWidth, openAmount);
+    if (abs(base) > 0.20) return base;
     float fbm = fxFbm(p * 8.5 + vec2(time * 0.35, -time * 0.25), seed);
     float ridge = fxRidgeFbm(p * 14.0 - vec2(time * 0.5, time * 0.3), seed + 13.0);
     float irregularity = ((fbm - 0.5) * 0.14 + (ridge - 0.35) * 0.09) * roughness * (0.35 + 0.65 * sin(min(openAmount, 1.0) * FX_PI * 0.5 + 0.3));
@@ -91,13 +92,15 @@ export const dimensionalRiftFragment = `${fragmentOutput}
     float depth = 0.8 / (r + 0.085) - time * (1.85 + cameraIntensity * 1.45);
     vec2 twistedDir = fxRot(depth * 0.38 - time * 0.55) * radialDir;
     float ribs = fxRidgeFbm(twistedDir * 2.6 + vec2(depth * 0.42, -depth * 0.36), seed + 41.0);
+    float fWave = 0.5 + 0.5 * sin(depth * 6.4 + ribs * 3.0 - time * 1.4);
+    float fineFilaments = fWave * fWave;
     float nebula = fxFbm(fxRot(-depth * 0.22) * radialDir * 1.9 + vec2(-time * 0.35, depth * 0.28), seed + 79.0);
-    float ringWave = 0.5 + 0.5 * sin(depth * 4.8 + ribs * 2.2);
-    float coreGlow = exp(-r * 4.2) * 0.42;
-    vec3 darkVoid = vec3(0.012, 0.014, 0.036);
+    float ringWave = 0.5 + 0.5 * sin(depth * 5.1 + ribs * 2.4);
+    float coreGlow = exp(-r * 4.0) * 0.46;
+    vec3 darkVoid = vec3(0.01, 0.012, 0.032);
     vec3 tunnel = darkVoid
-                + tunnelAccent * (pow(ribs, 2.0) * 0.65 + ringWave * 0.18 * smoothstep(0.04, 0.45, r) + coreGlow)
-                + rimColor * (nebula * 0.32 * smoothstep(0.04, 0.55, r));
+                + tunnelAccent * ((ribs * ribs) * 0.68 + fineFilaments * 0.22 + ringWave * 0.2 * smoothstep(0.04, 0.45, r) + coreGlow)
+                + rimColor * (nebula * 0.36 * smoothstep(0.04, 0.55, r));
     return tunnel;
   }
 
@@ -111,23 +114,33 @@ export const dimensionalRiftFragment = `${fragmentOutput}
     float maxCorner = length(max(origin, vec2(1.0) - origin) * vec2(aspect, 1.0)) + 0.35;
 
     if (stage == 1) {
-      // Arrival: expanding irregular aperture reveals live destination underneath.
-      float openCurve = smoothstep(0.0, 0.9, progress);
+      // Arrival: weighted ease-out aperture with layered electric plasma rim reveals destination underneath.
+      float fadeEnd = 1.0 - smoothstep(0.82, 1.0, progress);
+      if (fadeEnd <= 0.002) {
+        gl_FragColor = vec4(0.0);
+        #include <colorspace_fragment>
+        return;
+      }
+      float rawCurve = smoothstep(0.0, 0.92, progress);
+      float openCurve = 1.0 - pow(1.0 - rawCurve, 1.95);
       float halfLen = mix(0.18, maxCorner * 1.25, pow(openCurve, 0.85));
-      float halfWidth = mix(0.012, maxCorner * 1.35, pow(openCurve, 1.45));
+      float halfWidth = mix(0.014, maxCorner * 1.38, pow(openCurve, 1.45));
       float baseS;
       float sdf = spineSdf(p, halfLen, halfWidth, openCurve, baseS);
 
-      float fadeEnd = 1.0 - smoothstep(0.84, 1.0, progress);
       float outsideMask = smoothstep(-0.018, 0.024, sdf);
-      float rimBand = exp(-abs(sdf) / 0.024);
-      float hotCore = exp(-abs(sdf) / 0.007);
-      float crackle = 0.65 + 0.35 * fxRidgeFbm(p * 20.0 + time * 2.4, seed + 5.0);
+      float rimBand = exp(-abs(sdf) / 0.026);
+      float coronaBand = exp(-max(sdf, 0.0) / 0.042) * smoothstep(-0.03, 0.015, sdf);
+      float hotCore = exp(-abs(sdf) / 0.0065);
+      float crackle = (rimBand + coronaBand > 0.01)
+        ? 0.62 + 0.38 * fxRidgeFbm(p * 21.0 + time * 2.5, seed + 5.0)
+        : 0.62;
 
-      vec3 portal = sampleTunnel(p, openCurve);
-      vec3 rimGlow = rimColor * rimBand * 1.25 * crackle + rimCore * hotCore * 1.4;
+      vec3 portal = outsideMask > 0.002 ? sampleTunnel(p, openCurve) : vec3(0.0);
+      vec3 rawRim = rimColor * (rimBand * 1.3 + coronaBand * 0.36) * crackle + rimCore * hotCore * 1.45;
+      vec3 rimGlow = rawRim / (vec3(1.0) + rawRim * 0.28);
       vec3 finalRgb = portal * outsideMask + rimGlow * fadeEnd;
-      float finalAlpha = clamp(max(outsideMask * fadeEnd * 0.96, rimBand * fadeEnd * 0.94), 0.0, 1.0);
+      float finalAlpha = clamp(max(outsideMask * fadeEnd * 0.96, max(rimBand, coronaBand * 0.55) * fadeEnd * 0.94), 0.0, 1.0);
       gl_FragColor = vec4(finalRgb, finalAlpha);
       #include <colorspace_fragment>
       return;
@@ -174,8 +187,8 @@ export const dimensionalRiftFragment = `${fragmentOutput}
       }
       vec2 camShift = vec2(sin(time * 2.2), cos(time * 1.7)) * 0.008 * cameraIntensity * openDrive * edgeDamp;
       vec2 zoomUv = origin + (vUv - origin) * (1.0 - 0.05 * cameraIntensity * openDrive * edgeDamp) + camShift;
-      vec2 refractUv = zoomUv - grad * boundaryField * 0.085 / vec2(aspect, 1.0);
-      vec2 chromaStep = grad * boundaryField * 0.011 / vec2(aspect, 1.0);
+      vec2 refractUv = zoomUv - grad * boundaryField * 0.09 / vec2(aspect, 1.0);
+      vec2 chromaStep = grad * boundaryField * 0.014 / vec2(aspect, 1.0);
 
       if (boundaryField > 0.01 && hasSource) {
         pageRgb.r = samplePage(refractUv + chromaStep).r;

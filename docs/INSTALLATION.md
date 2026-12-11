@@ -1,6 +1,6 @@
-# Install and update PortalFX 1.0.0
+# Install and update PortalFX 1.1.0
 
-PortalFX `1.0.0` is a local release candidate. Public distribution is pending the release checklist. Chrome for Testing fixture automation is separate from a retail Chrome installation check.
+PortalFX `1.1.0` is a local release candidate. Public distribution is pending the release checklist. Chrome for Testing fixture automation is separate from a retail Chrome installation check.
 
 ## Build
 
@@ -11,13 +11,13 @@ pnpm install --frozen-lockfile
 pnpm package:extension
 ```
 
-This produces `apps/extension/.output/portalfx-1.0.0-chrome.zip` and its `.sha256` sidecar. The ZIP is built from the audited production directory with fixed dates, sorted filenames and fixed permissions. It contains no source maps, remote runtime code, capture files or private keys.
+This produces `apps/extension/.output/portalfx-1.1.0-chrome.zip` and its `.sha256` sidecar. The ZIP is built from the audited production directory with fixed dates, sorted filenames and fixed permissions. It contains no source maps, remote runtime code, capture files or private keys.
 
 ## Load unpacked in a clean desktop profile
 
 1. Create a separate Chrome profile. Extract the ZIP into a stable directory you will keep for future updates. Developers can load `apps/extension/.output/chrome-mv3` directly.
 2. Open `chrome://extensions`, turn on Developer mode and choose Load unpacked. Select the extracted directory containing `manifest.json`.
-3. Confirm version `1.0.0`, crisp icon, and clear Errors badge. Pin PortalFX if desired. No website origin grant is required to install.
+3. Confirm version `1.1.0`, crisp icon, and clear Errors badge. Pin PortalFX if desired. No website origin grant is required to install.
 4. Open Studio from the toolbar popup. Preview the synthetic artwork, select an effect, review Use page pixels, reduced motion and sound settings.
 5. Open a supported HTTP(S) page. Explicitly click **Play on this page** in the popup or use the separate Play shortcut, normally Ctrl+Shift+Y (Command on macOS). Assign conflicting shortcuts at `chrome://extensions/shortcuts`.
 6. For automatic same-tab link and URL-path transitions, turn on **All websites & URL path changes** (or approve an exact origin under Studio left-click controls). Escape before commit cancels outgoing transitions, and ordinary links, forms and browser navigation remain native when disabled.

@@ -21,6 +21,7 @@ export interface Invocation {
   epoch: number;
   target?: string;
   routeChange?: boolean;
+  routeDocumentId?: string;
   hasRenderer?: boolean;
   leftClick?: { requestId: string; documentId: string; createdAt: number };
 }
@@ -52,11 +53,38 @@ export interface RunResult {
   elapsedMs: number;
 }
 
+interface RunningSession {
+  invocation: Invocation;
+  source?: Source;
+  session?: Session;
+  invalidated: boolean;
+  cancelAbort: AbortController;
+  settled: Promise<void>;
+  resolveSettled: () => void;
+}
+
+function raceCancel<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
+  if (signal.aborted) return Promise.reject(new Error('Cancelled'));
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => {
+      reject(new Error('Cancelled'));
+    };
+    signal.addEventListener('abort', onAbort, { once: true });
+    promise.then(
+      (value) => {
+        signal.removeEventListener('abort', onAbort);
+        resolve(value);
+      },
+      (error: unknown) => {
+        signal.removeEventListener('abort', onAbort);
+        reject(error instanceof Error ? error : new Error(String(error)));
+      },
+    );
+  });
+}
+
 export class Coordinator {
-  private readonly running = new Map<
-    number,
-    { source?: Source; session?: Session; invalidated: boolean }
-  >();
+  private readonly running = new Map<number, RunningSession>();
   constructor(
     private readonly ports: CoordinatorPorts,
     private readonly now = performance.now.bind(performance),
@@ -66,6 +94,7 @@ export class Coordinator {
     for (const [id, run] of this.running) {
       if (tabId !== undefined && tabId !== id) continue;
       run.invalidated = true;
+      run.cancelAbort.abort();
       run.session?.cancel();
       if (run.source && run.session)
         void this.ports.cancel(run.source, run.session.id).catch(() => undefined);
@@ -87,9 +116,27 @@ export class Coordinator {
       firstFrameMs: 0,
       elapsedMs: 0,
     };
-    if (this.running.has(invocation.tabId)) return result;
-    const run: { source?: Source; session?: Session; invalidated: boolean } = {
+    const existing = this.running.get(invocation.tabId);
+    if (existing) {
+      if (existing.invalidated || existing.invocation.routeChange) {
+        this.cancel(invocation.tabId);
+        await Promise.race([
+          existing.settled,
+          new Promise<void>((resolve) => setTimeout(resolve, 120)),
+        ]);
+      }
+      if (this.running.has(invocation.tabId)) return result;
+    }
+    let resolveSettled!: () => void;
+    const settled = new Promise<void>((resolve) => {
+      resolveSettled = resolve;
+    });
+    const run: RunningSession = {
+      invocation,
       invalidated: false,
+      cancelAbort: new AbortController(),
+      settled,
+      resolveSettled,
     };
     this.running.set(invocation.tabId, run);
     let pixels: string | undefined;
@@ -100,7 +147,10 @@ export class Coordinator {
         : 1350;
     const remaining = () => totalBudgetMs - (this.now() - started);
     try {
-      const source = await deadline(this.ports.prepare(invocation), 250);
+      const source = await raceCancel(
+        deadline(this.ports.prepare(invocation), 250),
+        run.cancelAbort.signal,
+      );
       if (!source || run.invalidated) return result;
       run.source = source;
       const session = new Session(crypto.randomUUID(), source.tabId, source.documentId);
@@ -110,7 +160,10 @@ export class Coordinator {
         !run.invalidated &&
         !session.cancelled &&
         remaining() > 0 &&
-        (await deadline(this.ports.valid(source, session.id), Math.min(100, remaining()))) &&
+        (await raceCancel(
+          deadline(this.ports.valid(source, session.id), Math.min(100, remaining())),
+          run.cancelAbort.signal,
+        )) &&
         !run.invalidated &&
         !session.cancelled;
       const navigate = async () => {
@@ -136,9 +189,9 @@ export class Coordinator {
         result.outcome = committed ? 'navigation-requested' : 'cancelled';
       };
       if (
-        !(await deadline(
-          this.ports.begin(source, session.id, expiresAt),
-          Math.min(100, remaining()),
+        !(await raceCancel(
+          deadline(this.ports.begin(source, session.id, expiresAt), Math.min(100, remaining())),
+          run.cancelAbort.signal,
         )) ||
         run.invalidated ||
         session.cancelled
@@ -151,8 +204,15 @@ export class Coordinator {
       const captureBudget = Math.max(0, 250 - (this.now() - started));
       if (captureBudget > 0 && !invocation.routeChange) {
         try {
-          pixels = await deadline(this.ports.capture(source, session.id), captureBudget);
+          pixels = await raceCancel(
+            deadline(this.ports.capture(source, session.id), captureBudget),
+            run.cancelAbort.signal,
+          );
         } catch {
+          if (run.invalidated) {
+            result.outcome = 'cancelled';
+            return result;
+          }
           /* Screenshot unavailable: use a bounded procedural fallback. */
         }
       }
@@ -166,17 +226,21 @@ export class Coordinator {
       try {
         session.move('outgoing');
         const reserveMs = invocation.target ? 80 : 20;
-        const maxPlayMs = invocation.leftClick ? 560 : invocation.target ? 500 : 1150;
+        const maxPlayMs = invocation.leftClick ? 560 : invocation.target ? 500 : 1260;
+        const prepareLimitMs = invocation.routeChange ? 450 : 250;
         const playback = this.ports.play(
           source,
           session.id,
           pixels,
           Boolean(invocation.target),
           expiresAt,
-          Math.floor(Date.now() + Math.max(0, Math.min(250, remaining() - reserveMs))),
+          Math.floor(Date.now() + Math.max(0, Math.min(prepareLimitMs, remaining() - reserveMs))),
         );
         pixels = undefined;
-        const played = await deadline(playback, Math.min(maxPlayMs, remaining() - reserveMs));
+        const played = await raceCancel(
+          deadline(playback, Math.min(maxPlayMs, remaining() - reserveMs)),
+          run.cancelAbort.signal,
+        );
         result.decodeMs = played.decodeMs;
         result.compileMs = played.compileMs;
         result.firstFrameMs = played.firstFrameMs;
@@ -187,20 +251,26 @@ export class Coordinator {
         }
         result.outcome = played.outcome;
       } catch {
+        if (run.invalidated) {
+          session.cancel();
+          result.outcome = 'cancelled';
+          return result;
+        }
         result.outcome = 'failed';
         await deadline(this.ports.stopEffect(source, session.id), 50).catch(() => undefined);
       }
       // A failed effect may skip VFX; navigation still has a single commit owner.
-      if (remaining() > 0) await navigate();
+      if (remaining() > 0 && !run.invalidated) await navigate();
     } catch {
-      result.outcome = 'failed';
+      result.outcome = run.invalidated ? 'cancelled' : 'failed';
     } finally {
       // Drop the captured reference even when preparation or messaging failed.
       // eslint-disable-next-line no-useless-assignment
       pixels = undefined;
       if (run.source && run.session)
         await deadline(this.ports.cancel(run.source, run.session.id), 50).catch(() => undefined);
-      this.running.delete(invocation.tabId);
+      if (this.running.get(invocation.tabId) === run) this.running.delete(invocation.tabId);
+      run.resolveSettled();
       result.elapsedMs = this.now() - started;
     }
     return result;

@@ -29,27 +29,34 @@ export const blackHoleFragment = `${fragmentOutput}
     float maxCorner = length(max(origin, vec2(1.0) - origin) * vec2(aspect, 1.0)) + 0.15;
 
     if (stage == 1) {
-      // Arrival: procedural dark singularity veil opens through a crisp layered photon ring.
-      float openEase = smoothstep(0.0, 0.9, progress);
-      float openRadius = mix(0.02, maxCorner * 1.12, pow(openEase, 1.15));
-      float rimWidth = mix(0.038, 0.088, sin(progress * FX_PI));
-      float noiseJit = (fxFbm(p * 11.0 + vec2(time * 0.5, -time * 0.35), seed) - 0.5) * 0.035 * (1.0 - progress * 0.45);
+      // Arrival: ease-out dark singularity opens with layered warm/cyan Doppler photon ring.
+      float rawEase = smoothstep(0.0, 0.92, progress);
+      float openEase = 1.0 - pow(1.0 - rawEase, 2.15);
+      float openRadius = mix(0.015, maxCorner * 1.14, openEase);
+      float rimWidth = mix(0.036, 0.092, sin(progress * FX_PI));
+      float noiseJit = abs(r - openRadius) < 0.22
+        ? (fxFbm(p * 11.5 + vec2(time * 0.55, -time * 0.38), seed) - 0.5) * 0.036 * (1.0 - progress * 0.45)
+        : 0.0;
       float distFromRim = r + noiseJit - openRadius;
-      float veilMask = smoothstep(-0.028, 0.068, distFromRim);
-      float rimBand = exp(-abs(distFromRim) / max(rimWidth * 0.28, 0.006));
-      float innerSpark = exp(-abs(distFromRim - 0.008) / 0.008);
+      float veilMask = smoothstep(-0.026, 0.066, distFromRim);
+      float rimBand = exp(-abs(distFromRim) / max(rimWidth * 0.27, 0.006));
+      float outerCorona = exp(-max(distFromRim, 0.0) / max(rimWidth * 0.52, 0.012)) * smoothstep(-0.04, 0.02, distFromRim);
+      float innerSpark = exp(-abs(distFromRim - 0.007) / 0.0075);
       float theta = atan(p.y, p.x);
       vec2 radialDir = vec2(cos(theta), sin(theta));
-      vec2 streakCoord = fxRot(swirl * 1.1 * (1.0 - progress) + time * 1.2) * radialDir * (2.2 + r * 3.0);
-      float streak = 0.6 + 0.4 * fxRidgeFbm(streakCoord + vec2(r * 5.0 - time * 1.6), seed + 7.0);
-      float fadeOut = 1.0 - smoothstep(0.82, 1.0, progress);
+      vec2 streakCoord = fxRot(swirl * 1.15 * (1.0 - progress) + time * 1.25) * radialDir * (2.3 + r * 3.1);
+      float streak = (rimBand + outerCorona > 0.01)
+        ? 0.58 + 0.42 * fxRidgeFbm(streakCoord + vec2(r * 5.2 - time * 1.65), seed + 7.0)
+        : 0.58;
+      float dopplerArc = pow(0.5 + 0.5 * cos(theta + 0.65 - progress * 0.9), 1.35);
+      float fadeOut = 1.0 - smoothstep(0.8, 1.0, progress);
 
-      vec3 veilColor = vec3(0.01, 0.014, 0.024);
-      vec3 warmRim = mix(colorMid, colorCore, clamp(rimBand * 0.85, 0.0, 1.0)) * rimBand * (0.9 * streak);
-      vec3 blueRim = colorEdge * innerSpark * 0.72;
-      vec3 rimColor = (warmRim + blueRim) / (vec3(1.0) + (warmRim + blueRim) * 0.35);
+      vec3 veilColor = vec3(0.008, 0.012, 0.022);
+      vec3 warmRim = mix(colorMid, colorCore, clamp(rimBand * 0.88, 0.0, 1.0)) * (rimBand * 0.96 + outerCorona * 0.34) * streak * mix(0.75, 1.18, dopplerArc);
+      vec3 blueRim = colorEdge * (innerSpark * 0.85 + rimBand * 0.16 * (1.0 - dopplerArc));
+      vec3 rimColor = (warmRim + blueRim) / (vec3(1.0) + (warmRim + blueRim) * 0.32);
       vec3 finalRgb = veilColor * veilMask + rimColor * fadeOut;
-      float finalAlpha = clamp(max(veilMask * fadeOut * 0.95, rimBand * fadeOut * 0.88), 0.0, 1.0);
+      float finalAlpha = clamp(max(veilMask * fadeOut * 0.96, max(rimBand, outerCorona * 0.55) * fadeOut * 0.9), 0.0, 1.0);
       gl_FragColor = vec4(finalRgb, finalAlpha);
       #include <colorspace_fragment>
       return;
@@ -130,9 +137,9 @@ export const blackHoleFragment = `${fragmentOutput}
         float spiralPhase = dAngle + 5.2 / (dR + 0.065) - time * (2.6 + swirl * 0.9);
         float plasma = fxFbm(vec2(dR * 16.0 - time * 1.2, spiralPhase * 1.35), seed);
         float filaments = fxRidgeFbm(vec2(dR * 28.0, spiralPhase * 2.2), seed + 31.0);
-        dustLanes = 0.52 + 0.48 * smoothstep(0.22, 0.78, plasma);
-        float doppler = mix(0.68, 1.16, 0.5 + 0.5 * cos(dAngle + 0.55));
-        diskIntensity = radialBand * (0.28 + 0.52 * plasma + 0.58 * filaments) * doppler * rearOcclusion * dustLanes;
+        dustLanes = 0.5 + 0.5 * smoothstep(0.22, 0.78, plasma);
+        float doppler = mix(0.62, 1.24, pow(0.5 + 0.5 * cos(dAngle + 0.55), 1.35));
+        diskIntensity = radialBand * (0.3 + 0.52 * plasma + 0.6 * filaments) * doppler * rearOcclusion * dustLanes;
         diskOcclusion = max(diskOcclusion, clamp(radialBand * rearOcclusion * 0.84, 0.0, 0.84));
       }
 
@@ -147,16 +154,17 @@ export const blackHoleFragment = `${fragmentOutput}
         diskOcclusion = max(diskOcclusion, clamp(haloIntensity * 0.65, 0.0, 0.72));
       }
 
-      // Crisp blue-white photon ring edge highlight
+      // Crisp blue-white photon ring + inner Einstein crescent edge highlight
       float photonRing = exp(-abs(r - horizonR * 1.02) / max(0.009 * (0.5 + warpDrive), 0.0045));
+      float innerCrescent = exp(-abs(r - horizonR * 0.96) / max(0.006 * (0.5 + warpDrive), 0.0035)) * (0.55 + 0.45 * sin(atan(p.y, p.x) * 2.0 + time * 1.4));
       if (photonRing > 0.005) {
-        photonRing *= 0.7 + 0.3 * fxNoise(p * 20.0 + time * 2.0, seed);
-        diskOcclusion = max(diskOcclusion, clamp(photonRing * 0.7, 0.0, 0.75));
+        photonRing *= 0.72 + 0.28 * fxNoise(p * 20.0 + time * 2.0, seed);
+        diskOcclusion = max(diskOcclusion, clamp(photonRing * 0.72, 0.0, 0.76));
       }
 
-      vec3 rawPlasma = mix(colorMid * 0.82, colorCore, clamp(diskIntensity * 0.58, 0.0, 1.0)) * diskIntensity * 0.78
-                     + mix(colorMid * 0.85, colorCore, 0.35) * haloIntensity * 0.54
-                     + colorEdge * photonRing * 0.78;
+      vec3 rawPlasma = mix(colorMid * 0.82, colorCore, clamp(diskIntensity * 0.6, 0.0, 1.0)) * diskIntensity * 0.82
+                     + mix(colorMid * 0.85, colorCore, 0.35) * haloIntensity * 0.58
+                     + colorEdge * (photonRing * 0.82 + innerCrescent * 0.42);
 
       // Confined warm/blue relativistic streaks close to the gravity well
       float streakMask = smoothstep(horizonR * 1.0, horizonR * 1.85, r) * (1.0 - smoothstep(horizonR * 1.85, horizonR * 2.8, r));

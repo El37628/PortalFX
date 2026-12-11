@@ -42,7 +42,7 @@ Session metadata is limited to current capture leases, ten-second commit/handoff
 
 Native integration is tested on the named Chrome for Testing build in the phase report. Retail installation and mouse-toolbar invocation, other platforms, physical GPUs and representative public-site QA remain the later release matrix. No universal or seamless browser transition is promised.
 
-## Experimental left-click & URL-path transitions (1.0.0)
+## Experimental left-click & URL-path transitions (1.1.0)
 
 Enable **Left-click effects (experimental)** in the popup or Studio and either approve individual source sites with **Allow left-click site** in Studio, or turn on **All websites & URL path changes** / **Allow left-click snapshots** to grant optional `<all_urls>`. Granting `<all_urls>` automatically activates `leftClickEnabled`, registers the lightweight loader on `http://*/*` and `https://*/*` (respecting `excludeMatches` for **Skip this site** rules), enables procedural & snapshot outgoing transitions, and activates automatic URL `origin + pathname` route reveals (`>= 510 ms`) including SPA updates and Back/Forward / `history.back()` navigation while ignoring query-parameter-only and `#hash`-only changes. Site exclusions and the master switch override all modes, and **Revoke all-sites permission** or toggling switches immediately reconciles active registrations without reload.
 
