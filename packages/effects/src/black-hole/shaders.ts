@@ -93,7 +93,7 @@ export const blackHoleFragment = `${fragmentOutput}
     float radialFactor = clamp(pull * (0.28 + 0.68 * distortion) * warpDrive * edgeDamp, 0.0, 0.9);
     float twistAngle = swirl * warpDrive * edgeDamp * (0.45 + 0.75 * distortion) * exp(-r * 1.9) / (softR + 0.11);
 
-    vec2 bentP = fxRot(twistAngle) * (p * (1.0 - radialFactor));
+    vec2 bentP = fxRot(twistAngle) * (p * (1.0 - radialFactor) * (1.0 - 0.032 * warpDrive * edgeDamp));
     vec2 warpedUv = origin + bentP / vec2(aspect, 1.0);
 
     // Subtle chromatic lensing offset near high-curvature Einstein ring
@@ -137,10 +137,11 @@ export const blackHoleFragment = `${fragmentOutput}
         float spiralPhase = dAngle + 5.2 / (dR + 0.065) - time * (2.6 + swirl * 0.9);
         float plasma = fxFbm(vec2(dR * 16.0 - time * 1.2, spiralPhase * 1.35), seed);
         float filaments = fxRidgeFbm(vec2(dR * 28.0, spiralPhase * 2.2), seed + 31.0);
-        dustLanes = 0.5 + 0.5 * smoothstep(0.22, 0.78, plasma);
-        float doppler = mix(0.62, 1.24, pow(0.5 + 0.5 * cos(dAngle + 0.55), 1.35));
-        diskIntensity = radialBand * (0.3 + 0.52 * plasma + 0.6 * filaments) * doppler * rearOcclusion * dustLanes;
-        diskOcclusion = max(diskOcclusion, clamp(radialBand * rearOcclusion * 0.84, 0.0, 0.84));
+        dustLanes = 0.46 + 0.54 * smoothstep(0.22, 0.78, plasma);
+        float doppler = mix(0.48, 1.42, pow(0.5 + 0.5 * cos(dAngle + 0.55), 1.45));
+        float iscoCore = exp(-abs(dR - diskScale * 0.95) / max(0.024 * warpDrive, 0.008)) * 0.48;
+        diskIntensity = (radialBand * (0.3 + 0.52 * plasma + 0.6 * filaments) + iscoCore) * doppler * rearOcclusion * dustLanes;
+        diskOcclusion = max(diskOcclusion, clamp(radialBand * rearOcclusion * 0.86, 0.0, 0.86));
       }
 
       // Secondary bent upper/lower gravitational halo (far-side disk light curved over/under shadow)

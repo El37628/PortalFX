@@ -62,6 +62,15 @@ export function selectQuality(requested: Quality, capabilities: Capabilities): Q
 
 const TIER_ORDER: readonly QualityTier[] = ['high', 'medium', 'low'];
 
+/** Memory footprint (bytes) of SelectiveBloom's full-res scene target + half/quarter Dual-Kawase pyramid. */
+export function bloomMemoryBytes(width: number, height: number, floatTargets: boolean): number {
+  const colorBpp = floatTargets ? 8 : 4;
+  const full = width * height * (colorBpp + 4);
+  const half = Math.max(1, width >> 1) * Math.max(1, height >> 1) * colorBpp;
+  const quarter = Math.max(1, width >> 2) * Math.max(1, height >> 2) * colorBpp;
+  return full + half + quarter + 360;
+}
+
 /** Estimate worst-case renderer allocation for a tier and step down transparently to fit caller caps. */
 export function fitQualityToBudget(
   requested: QualityTier,
@@ -80,7 +89,7 @@ export function fitQualityToBudget(
     const render = renderDimensions(width, height, dpr, budget);
     const mainBytes = render.width * render.height * 8;
     const bloomBytes =
-      budget.postPasses > 0 ? render.width * render.height * ((floatTargets ? 8 : 4) + 4) + 120 : 0;
+      budget.postPasses > 0 ? bloomMemoryBytes(render.width, render.height, floatTargets) : 0;
     const sourcePixels = Math.min(width * dpr * height * dpr, budget.texturePixels);
     const sourceBytes = hasSource ? Math.ceil(sourcePixels) * 4 : 0;
     const meshReserve = 2 * 1024 * 1024;

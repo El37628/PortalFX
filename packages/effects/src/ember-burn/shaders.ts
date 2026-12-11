@@ -79,15 +79,23 @@ export const emberBurnFragment = `${fragmentOutput}
     float rimMask = exp(-abs(sdf) / max(charWidth * 0.42, 0.009));
     vec2 dir = r > 0.001 ? p / r : vec2(0.0, 1.0);
     vec2 heatShift = dir * (sin(r * 45.0 - time * 8.0) * 0.006 * rimMask * activeCurve) / vec2(aspect, 1.0);
-    vec3 pageRgb = samplePage(vUv + heatShift);
+    float singeShadow = 1.0 - exp(-max(sdf - charWidth * 0.1, 0.0) / max(charWidth * 0.8, 0.014)) * smoothstep(0.0, 0.026, sdf) * 0.24 * smoothstep(0.02, 0.18, activeCurve);
+    vec3 pageRgb = samplePage(vUv + heatShift) * mix(1.0, 0.82, 1.0 - singeShadow);
 
     float scorched = 1.0 - smoothstep(0.0, charWidth, sdf);
     float burnedHole = 1.0 - smoothstep(-0.018, 0.018, sdf);
     float hotRim = exp(-abs(sdf) / 0.009);
-    vec3 charRgb = mix(pageRgb, colorAsh * 0.45, scorched * 0.82);
-    vec3 insideVoid = mix(charRgb, colorAsh * 0.55, burnedHole);
+    float emberCrack = 0.0;
+    if (sdf < -0.014) {
+      vec2 warpP = fxRot(0.75) * p * 11.0;
+      warpP += vec2(fxNoise(warpP * 0.7 + time * 0.15, seed + 23.0), fxNoise(warpP * 0.7 + vec2(4.2, 1.9), seed + 37.0)) * 2.1;
+      float vein = 1.0 - abs(fxFbm(warpP, seed + 29.0) * 2.0 - 1.0);
+      emberCrack = pow(vein, 4.5) * exp(sdf * 6.5) * 0.52 * activeCurve;
+    }
+    vec3 charRgb = mix(pageRgb, colorAsh * 0.45, scorched * 0.84);
+    vec3 insideVoid = mix(charRgb, colorAsh * 0.55, burnedHole) + colorFlame * emberCrack * heat;
 
-    vec3 glow = (colorFlame * rimMask * 0.98 + colorCore * hotRim * 1.45) * heat * smoothstep(0.0, 0.08, activeCurve);
+    vec3 glow = (colorFlame * rimMask * 1.02 + colorCore * hotRim * 1.52) * heat * smoothstep(0.0, 0.08, activeCurve);
     if (stage == 2) glow *= (1.0 - smoothstep(0.88, 1.0, clamped));
     glow = glow / (vec3(1.0) + glow * 0.34);
 
@@ -107,17 +115,21 @@ export const emberParticleVertex = `
   uniform vec2 origin;
   out vec2 vLocal;
   out float vAlpha;
+  out float vBokeh;
 
   void main() {
     float p = clamp(progress, 0.0, 1.0);
     float life = fract(time * 0.9 + seedVec.y);
     float theta = seedVec.x + direction * (time * 0.45 + life * 0.5);
-    float r = max(0.02, frontR + (life - 0.35) * 0.14);
+    float bokeh = step(0.78, seedVec.z);
+    float r = max(0.02, frontR + (life - 0.35) * (0.14 + 0.16 * bokeh));
     vec2 rimPos = vec2(cos(theta), sin(theta)) * r;
-    vec2 drift = vec2(sin(life * 8.0 + seedVec.x) * 0.025 * direction, life * 0.11);
-    vec2 screenPos = origin + (rimPos + drift + position.xy * seedVec.w) / vec2(aspect, 1.0);
+    vec2 drift = vec2(sin(life * 8.0 + seedVec.x) * 0.025 * direction, life * (0.11 + 0.09 * bokeh));
+    float sizeScale = seedVec.w * mix(1.0, 3.2, bokeh);
+    vec2 screenPos = origin + (rimPos + drift + position.xy * sizeScale) / vec2(aspect, 1.0);
     vLocal = position.xy;
-    vAlpha = amplitude * sin(life * 3.14159265) * (1.0 - smoothstep(0.85, 1.0, p));
+    vAlpha = amplitude * sin(life * 3.14159265) * (1.0 - smoothstep(0.85, 1.0, p)) * mix(1.0, 0.36, bokeh);
+    vBokeh = bokeh;
     gl_Position = vec4(screenPos * 2.0 - 1.0, 0.0, 1.0);
   }
 `;
@@ -125,13 +137,15 @@ export const emberParticleVertex = `
 export const emberParticleFragment = `${fragmentOutput}
   in vec2 vLocal;
   in float vAlpha;
+  in float vBokeh;
   uniform vec3 colorCore;
   uniform vec3 colorFlame;
 
   void main() {
     float d2 = dot(vLocal, vLocal);
-    float alpha = exp(-d2 * 4.2) * vAlpha;
-    vec3 col = mix(colorFlame, colorCore, exp(-d2 * 6.0));
+    float falloff = mix(4.2, 1.85, vBokeh);
+    float alpha = exp(-d2 * falloff) * vAlpha;
+    vec3 col = mix(colorFlame, colorCore, exp(-d2 * mix(6.0, 2.2, vBokeh)));
     gl_FragColor = vec4(col * alpha * 1.4, alpha);
     #include <colorspace_fragment>
   }

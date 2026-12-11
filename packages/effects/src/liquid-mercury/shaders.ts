@@ -23,6 +23,16 @@ export const liquidMercuryFragment = `${fragmentOutput}
     return texture(source, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
   }
 
+  vec3 sampleStudioEnv(vec3 R) {
+    // Analytical studio softbox strips & dark horizon for realistic liquid-metal reflections
+    float overhead = smoothstep(0.32, 0.88, R.y) * smoothstep(0.68, 0.08, abs(R.x));
+    float keyStrip = exp(-pow((R.y - 0.36) * 4.8, 2.0)) * smoothstep(0.85, 0.1, abs(R.x - 0.35 * direction));
+    float rimStrip = exp(-pow((R.y + 0.24) * 5.2, 2.0)) * smoothstep(0.9, 0.15, abs(R.x + 0.48 * direction));
+    float horizon = exp(-abs(R.y) * 9.0);
+    vec3 sky = mix(colorBase * 0.24, colorHighlight * 1.08, clamp(overhead * 0.72 + keyStrip * 0.95 + horizon * 0.28, 0.0, 1.0));
+    return sky + colorHighlight * (rimStrip * 0.65);
+  }
+
   void main() {
     vec2 p = (vUv - origin) * vec2(aspect, 1.0);
     float r = length(p);
@@ -83,18 +93,24 @@ export const liquidMercuryFragment = `${fragmentOutput}
       pageRgb = samplePage(refrUv);
     }
 
-    vec3 N = normalize(vec3(-radial * dWaveDr * 0.16 * amplitude * activeCurve, 1.0));
+    vec3 N = normalize(vec3(-radial * dWaveDr * 0.19 * amplitude * activeCurve, 1.0));
     vec3 L1 = normalize(vec3(0.45 * direction, 0.65, 0.85));
     vec3 L2 = normalize(vec3(-0.6 * direction, -0.35, 0.72));
     vec3 V = vec3(0.0, 0.0, 1.0);
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
-    float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 36.0) * 1.25
-               + pow(max(dot(N, normalize(L2 + V)), 0.0), 22.0) * 0.65;
-    float causticRibbon = caustics ? pow(max(0.0, waveH), 2.0) * 0.75 * amplitude : 0.0;
+    vec3 R = reflect(-V, N);
+    vec3 studioEnv = sampleStudioEnv(R);
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.9);
+    float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 48.0) * 1.35
+               + pow(max(dot(N, normalize(L2 + V)), 0.0), 26.0) * 0.7;
+    float shockRim = exp(-abs(r - frontR) * 28.0) * activeCurve;
+    float causticRibbon = caustics
+      ? (pow(max(0.0, waveH), 2.0) * 0.8 + shockRim * 0.65) * amplitude
+      : shockRim * 0.45 * amplitude;
 
-    float mercuryMask = clamp(envelope * activeCurve * metallic * (0.35 + 0.65 * fresnel), 0.0, 0.92);
-    vec3 chromeSurface = mix(colorBase, colorHighlight, clamp(fresnel * 0.8 + causticRibbon, 0.0, 1.0));
-    vec3 composed = mix(pageRgb, chromeSurface, mercuryMask) + colorHighlight * (spec * activeCurve * 0.85 + causticRibbon * 0.45);
+    float mercuryMask = clamp(envelope * activeCurve * metallic * (0.38 + 0.62 * fresnel), 0.0, 0.94);
+    vec3 chromeSurface = mix(studioEnv, colorHighlight, clamp(fresnel * 0.62 + causticRibbon * 0.72, 0.0, 1.0));
+    vec3 composed = mix(pageRgb, chromeSurface, mercuryMask)
+                  + colorHighlight * (spec * activeCurve * 0.92 + causticRibbon * 0.48 + studioEnv * fresnel * 0.28);
 
     if (stage == 2) {
       float cover = smoothstep(0.78, 1.0, clamped);

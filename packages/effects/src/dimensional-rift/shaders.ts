@@ -93,15 +93,22 @@ export const dimensionalRiftFragment = `${fragmentOutput}
     float depth = 0.8 / (r + 0.085) - time * (1.85 + cameraIntensity * 1.45);
     vec2 twistedDir = fxRot(depth * 0.38 - time * 0.55) * radialDir;
     float ribs = fxRidgeFbm(twistedDir * 2.6 + vec2(depth * 0.42, -depth * 0.36), seed + 41.0);
+    float nearFilaments = fxRidgeFbm(fxRot(depth * 0.62) * radialDir * 4.4 - vec2(time * 1.4 * direction, depth * 0.85), seed + 61.0);
+    vec2 starCoord = tp * 26.0 + twistedDir * (depth * 0.45) - vec2(0.0, time * 0.6);
+    vec2 starCell = floor(starCoord);
+    vec2 starF = fract(starCoord) - 0.5;
+    float starRnd = fxHash(starCell, seed + 11.0);
+    float deepStars = step(0.93, starRnd) * smoothstep(0.32, 0.04, length(starF)) * smoothstep(0.05, 0.35, r) * 1.25;
     float fWave = 0.5 + 0.5 * sin(depth * 6.4 + ribs * 3.0 - time * 1.4);
     float fineFilaments = fWave * fWave;
     float nebula = fxFbm(fxRot(-depth * 0.22) * radialDir * 1.9 + vec2(-time * 0.35, depth * 0.28), seed + 79.0);
     float ringWave = 0.5 + 0.5 * sin(depth * 5.1 + ribs * 2.4);
-    float coreGlow = exp(-r * 4.0) * 0.46;
-    vec3 darkVoid = vec3(0.01, 0.012, 0.032);
+    float coreGlow = exp(-r * 3.8) * 0.52;
+    vec3 darkVoid = vec3(0.008, 0.01, 0.028);
     vec3 tunnel = darkVoid
-                + tunnelAccent * ((ribs * ribs) * 0.68 + fineFilaments * 0.22 + ringWave * 0.2 * smoothstep(0.04, 0.45, r) + coreGlow)
-                + rimColor * (nebula * 0.36 * smoothstep(0.04, 0.55, r));
+                + tunnelAccent * ((ribs * ribs) * 0.65 + nearFilaments * 0.28 + fineFilaments * 0.2 + ringWave * 0.18 * smoothstep(0.04, 0.45, r) + coreGlow)
+                + rimColor * (nebula * 0.38 * smoothstep(0.04, 0.55, r))
+                + rimCore * deepStars;
     return tunnel;
   }
 

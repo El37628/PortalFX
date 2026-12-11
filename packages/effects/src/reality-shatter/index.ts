@@ -166,6 +166,8 @@ export const realityShatterEffect: RuntimeDefinition<ThreeStage> = {
           request.stage === 'in-place'
             ? Math.sin(Math.PI * frame.progress)
             : 1 - Math.max(0, (frame.progress - 0.78) / 0.22);
+        stage.postOrigin = request.originUv;
+        stage.postTime = frame.elapsedMs / 1000;
         stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, bloomAmp) * 0.45 : 0;
       },
       dispose() {

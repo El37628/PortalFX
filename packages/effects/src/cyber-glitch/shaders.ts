@@ -71,16 +71,18 @@ export const cyberGlitchFragment = `${fragmentOutput}
     float fineIdx = floor(vUv.y * (sliceDensity * 2.5));
     float h1 = fxHash(vec2(bandIdx, timeBucket), seed * 0.013);
     float h2 = fxHash(vec2(fineIdx, timeBucket * 1.3), seed * 0.031);
+    float blockHash = fxHash(floor(vUv * vec2(10.0, 8.0)), floor(time * 16.0) + seed * 0.07);
 
     // Proximity to click/action origin boosts the focal tear around origin.y
     float dyOrigin = abs(vUv.y - origin.y);
     float originFocus = 1.0 + exp(-dyOrigin * 6.5) * 0.65;
     float shearMask = step(0.62 - 0.18 * activeCurve, h1);
     float jitterMask = step(0.76, h2);
+    float blockMask = step(0.84 - 0.14 * activeCurve, blockHash) * activeCurve;
     float dirShift = ((h1 - 0.5) * 2.0 + direction * 0.35) * shearMask * 0.075 * intensity * activeCurve * originFocus;
-    float microShift = (h2 - 0.5) * jitterMask * 0.022 * intensity * activeCurve;
+    float microShift = ((h2 - 0.5) * jitterMask * 0.022 + (blockHash - 0.5) * blockMask * 0.05) * intensity * activeCurve;
 
-    vec2 sampleUv = vUv + vec2(dirShift + microShift, 0.0);
+    vec2 sampleUv = vUv + vec2(dirShift + microShift, (h2 - 0.5) * blockMask * 0.015 * intensity);
     vec2 distFromOrigin = (vUv - origin) * vec2(aspect, 1.0);
     float chromaRad = 0.004 + 0.014 * chromaShift * intensity * activeCurve * (0.55 + 0.65 * shearMask);
     vec2 splitOffset = vec2(chromaRad * direction, 0.002 * chromaShift * (h2 - 0.5));
@@ -95,10 +97,11 @@ export const cyberGlitchFragment = `${fragmentOutput}
       pageRgb = baseTone + colorPrimary * shearMask * 0.24 * activeCurve + colorSecondary * jitterMask * 0.2 * activeCurve;
     }
 
-    // Phosphor scanlines and edge signal arc around shear boundaries
+    // Phosphor scanlines, aperture grille subpixel sheen, and edge signal arc around shear boundaries
     float edgeLine = abs(fract(vUv.y * sliceDensity) - 0.5);
     float sliceSpark = smoothstep(0.42, 0.5, edgeLine) * shearMask * activeCurve;
-    float scanMod = 1.0 - scanlines * 0.22 * activeCurve * (0.5 + 0.5 * sin(vUv.y * 280.0 + time * 14.0));
+    float scanMod = (1.0 - scanlines * 0.22 * activeCurve * (0.5 + 0.5 * sin(vUv.y * 280.0 + time * 14.0)))
+                  * (1.0 - scanlines * 0.08 * activeCurve * (0.5 + 0.5 * sin(vUv.x * 420.0)));
     float originPulse = exp(-length(distFromOrigin) * 3.8) * activeCurve * 0.32;
 
     vec3 neonAccent = colorPrimary * (sliceSpark * 0.88 + originPulse * 0.7)

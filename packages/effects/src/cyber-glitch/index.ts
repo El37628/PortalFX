@@ -87,6 +87,8 @@ export const cyberGlitchEffect: RuntimeDefinition<ThreeStage> = {
         const activeNonZero =
           request.stage === 'arrival' ||
           (request.stage === 'in-place' ? activeInPlace : frame.progress > 0.0005);
+        stage.postOrigin = request.originUv;
+        stage.postTime = frame.elapsedMs / 1000;
         stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, curve) * 0.44 : 0;
       },
       dispose() {

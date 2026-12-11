@@ -67,7 +67,11 @@ export const shatterFragmentShader = `${fragmentOutput}
 
     float ndv = abs(dot(N, V));
     float fresnel = pow(1.0 - ndv, 2.6);
-    float spec = pow(max(dot(N, H1), 0.0), 42.0) * 1.35 + pow(max(dot(N, H2), 0.0), 28.0) * 0.7;
+    vec3 R = reflect(-V, N);
+    float studioStrip = smoothstep(0.48, 0.92, abs(R.y + R.x * 0.38)) * (0.28 + 0.72 * fresnel);
+    float spec = pow(max(dot(N, H1), 0.0), 46.0) * 1.45
+               + pow(max(dot(N, H2), 0.0), 28.0) * 0.72
+               + studioStrip * 0.62;
 
     // Active fracture timing for crack glow & impact flash
     float activeCurve = stage == 0
@@ -86,33 +90,34 @@ export const shatterFragmentShader = `${fragmentOutput}
       baseColor = hasSource ? texture(source, vUv).rgb : vec3(0.025, 0.04, 0.055);
     }
 
-    // Crack propagation line along shard perimeter during early break (0-30%)
-    float crackWave = smoothstep(0.015, 0.12, progress) * (1.0 - smoothstep(0.28, 0.55, progress));
-    float crackReach = smoothstep(vDist - 0.18, vDist + 0.04, progress * 2.2);
-    float crackLine = smoothstep(0.92, 0.995, vEdgeProx) * crackWave * crackReach;
+    // Crack propagation line along shard perimeter during early break (0-28% anticipation)
+    float crackWave = smoothstep(0.01, 0.09, progress) * (1.0 - smoothstep(0.24, 0.5, progress));
+    float crackReach = smoothstep(vDist - 0.18, vDist + 0.03, progress * 2.4);
+    float crackLine = smoothstep(0.91, 0.995, vEdgeProx) * crackWave * crackReach;
+    float crackStress = smoothstep(0.78, 0.95, vEdgeProx) * crackWave * crackReach * 0.28;
 
-    // Impact highlight flash (20-35%) and arrival radial shockwave rim, strictly 0 at t = 0
+    // Impact highlight flash (18-32%) and arrival radial shockwave rim, strictly 0 at t = 0
     float shockwave = stage == 1
-      ? exp(-pow((vDist - progress * 1.45) / 0.14, 2.0)) * (1.0 - smoothstep(0.65, 1.0, progress)) * 0.34
+      ? exp(-pow((vDist - progress * 1.45) / 0.14, 2.0)) * (1.0 - smoothstep(0.65, 1.0, progress)) * 0.36
       : 0.0;
     float flash = stage == 1
-      ? exp(-pow((progress - 0.1) / 0.12, 2.0)) * 0.32 + shockwave
-      : exp(-pow((progress - 0.22) / 0.09, 2.0)) * 0.38 * impact * smoothstep(0.02, 0.12, progress);
+      ? exp(-pow((progress - 0.1) / 0.12, 2.0)) * 0.34 + shockwave
+      : exp(-pow((progress - 0.2) / 0.085, 2.0)) * 0.42 * impact * smoothstep(0.015, 0.1, progress);
 
     vec3 glassTint = vec3(0.48, 0.86, 0.8);
     vec3 prismAccent = mix(glassTint, vec3(0.72, 0.78, 1.0), clamp(fresnel * 1.2, 0.0, 1.0));
-    vec3 glintColor = mix(prismAccent, vec3(1.0), 0.65);
+    vec3 glintColor = mix(prismAccent, vec3(1.0), 0.68);
 
     vec3 shaded;
     if (vEdgeFlag > 0.5) {
-      // Smoked tempered-glass bevel edge with sharp prismatic Fresnel & anisotropic glint
+      // Smoked tempered-glass bevel edge with sharp prismatic Fresnel & studio-strip glint
       vec3 darkBevel = mix(vec3(0.03, 0.072, 0.088), vec3(0.16, 0.36, 0.38), fresnel * 0.85);
-      shaded = darkBevel + prismAccent * (fresnel * 0.48) + glintColor * (spec * glints * 1.42);
+      shaded = darkBevel + prismAccent * (fresnel * 0.52) + glintColor * (spec * glints * 1.48);
     } else {
-      vec3 fresnelRim = prismAccent * fresnel * 0.5 * glints * (stage == 1 ? 1.05 : smoothstep(0.02, 0.2, activeCurve));
-      vec3 specGlint = glintColor * spec * glints * (stage == 1 ? 0.94 : smoothstep(0.04, 0.24, activeCurve));
-      vec3 crackGlow = mix(glassTint, vec3(0.95, 1.0, 0.98), 0.72) * crackLine * (0.88 + 0.62 * impact);
-      shaded = baseColor + fresnelRim + specGlint + crackGlow + glintColor * flash * (0.25 + 0.75 * vEdgeProx);
+      vec3 fresnelRim = prismAccent * fresnel * 0.52 * glints * (stage == 1 ? 1.05 : smoothstep(0.02, 0.18, activeCurve));
+      vec3 specGlint = glintColor * spec * glints * (stage == 1 ? 0.94 : smoothstep(0.04, 0.22, activeCurve));
+      vec3 crackGlow = mix(glassTint, vec3(0.96, 1.0, 0.98), 0.74) * (crackLine + crackStress) * (0.94 + 0.65 * impact);
+      shaded = baseColor + fresnelRim + specGlint + crackGlow + glintColor * flash * (0.28 + 0.72 * vEdgeProx);
     }
 
     float finalAlpha = stage == 1 ? vOpacity * mix(0.7, 0.9, fresnel + vEdgeFlag * 0.32) : vOpacity;

@@ -25,6 +25,7 @@ export function createFullscreenQuadGeometry(resources: ResourceScope): BufferGe
 }
 import {
   AdaptiveQuality,
+  bloomMemoryBytes,
   fitQualityToBudget,
   qualityBudgets,
   renderDimensions,
@@ -62,6 +63,8 @@ export class ThreeStage implements RendererPort {
   aspect = 1;
   postGain = 0;
   postRequested = false;
+  postOrigin: readonly [number, number] = [0.5, 0.5];
+  postTime = 0;
   private bloom: SelectiveBloom | undefined;
   private input: TextureSource;
   private closed = false;
@@ -151,8 +154,11 @@ export class ThreeStage implements RendererPort {
     await ready;
     check();
     if (this.postRequested && qualityBudgets[this.tier].postPasses > 0) {
-      const bloomBytes =
-        this.bufferWidth * this.bufferHeight * ((this.capabilities.floatTargets ? 8 : 4) + 4) + 120;
+      const bloomBytes = bloomMemoryBytes(
+        this.bufferWidth,
+        this.bufferHeight,
+        this.capabilities.floatTargets,
+      );
       const stats = this.options.resources.stats();
       if (stats.bytes + bloomBytes <= this.options.resources.limitBytes) {
         this.compileMs += await this.ensureBloom().prepare(
@@ -221,7 +227,14 @@ export class ThreeStage implements RendererPort {
     if (this.closed) throw new Error('Disposed renderer');
     this.renderer.info.reset();
     if (this.postRequested && qualityBudgets[this.tier].postPasses > 0 && this.postGain > 0) {
-      this.ensureBloom().render(this.renderer, this.scene, this.camera, this.postGain);
+      this.ensureBloom().render(
+        this.renderer,
+        this.scene,
+        this.camera,
+        this.postGain,
+        this.postOrigin,
+        this.postTime,
+      );
     } else {
       this.renderer.setRenderTarget(null);
       this.renderer.render(this.scene, this.camera);

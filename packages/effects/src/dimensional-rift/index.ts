@@ -287,6 +287,8 @@ export const dimensionalRiftEffect: RuntimeDefinition<ThreeStage> = {
               ? 0.22 + 0.62 * openDrive
               : 0.24 + 1.1 * frame.progress;
 
+        stage.postOrigin = request.originUv;
+        stage.postTime = frame.elapsedMs / 1000;
         stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, openDrive) * 0.38 : 0;
         sparks?.update(frame, sparkAmp, contourScale);
       },

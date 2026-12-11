@@ -27,9 +27,9 @@ Status: **local release candidate prepared and verified; manual smoke test, poli
 
 ## Evidence record
 
-Candidate ZIP: `apps/extension/.output/portalfx-1.2.0-chrome.zip` — `579,634` bytes, `20` entries; exact build audit and independent unzip check passed.
+Candidate ZIP: `apps/extension/.output/portalfx-1.2.0-chrome.zip` — `583,709` bytes, `20` entries; exact build audit and independent unzip check passed.
 
-SHA-256: `0b66285653b9dadf63413adf23b4133a56bbbb0ead94f5fd9d01c02e099e9f19`. Clean frozen build reproduced this ZIP. Actual test counts: `122` unit (`12` files) / `32` headless (`85` native skipped) / `117` native (`0` failed, `0` skipped, `0` flaky) passed. See `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/1.2.0/provenance.json`.
+SHA-256: `ec3e03d21a7c55e0aa7adb4d59b335d19635e1d173623658bea69a1452d62a1b`. Clean frozen build reproduced this ZIP. Actual test counts: `122` unit (`12` files) / `32` headless (`85` native skipped) / `117` native (`0` failed, `0` skipped, `0` flaky) passed. See `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/1.2.0/provenance.json`.
 
 Publisher/support/privacy URL/store ID: pending owner configuration and manual Netlify/Pages upload.
 
