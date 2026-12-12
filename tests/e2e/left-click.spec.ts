@@ -5,6 +5,7 @@ import {
   native,
   nativeFocus,
   nativeKeys,
+  openDetails,
   type ExtensionHarness,
 } from './support/extension';
 
@@ -153,6 +154,7 @@ async function grant(h: ExtensionHarness, enabled = true) {
   await expect(studio.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
   if (enabled) await studio.getByLabel('Enable left-click effects', { exact: true }).check();
   await expect(studio.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
+  await openDetails(studio, 'left-click-origins-details');
   await nativeFocus(studio);
   await studio
     .getByRole('textbox', { name: 'Left-click origin', exact: true })
@@ -266,6 +268,7 @@ test.describe('experimental left-click mode in real Chrome with native permissio
   test('declining the actual site prompt adds no grant or loader', async () => {
     const studio = await h.context.newPage();
     await studio.goto(h.optionsUrl);
+    await openDetails(studio, 'left-click-origins-details');
     await nativeFocus(studio);
     await studio
       .getByRole('textbox', { name: 'Left-click origin', exact: true })
@@ -506,6 +509,7 @@ test.describe('experimental left-click mode in real Chrome with native permissio
 
   test('permission is shared safely with arrivals and the master pause disarms both modes', async () => {
     const studio = await grant(h);
+    await openDetails(studio, 'advanced-settings-details');
     await studio.locator('#origin').fill('http://localhost:4173');
     await studio.getByRole('button', { name: 'Allow arrival', exact: true }).click();
     await expect(studio.locator('#status')).toContainText('Arrival enabled');

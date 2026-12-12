@@ -139,11 +139,10 @@ export function StudioSettingsPanel({
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
               <h2 id="studio-global-heading" className="text-lg font-semibold tracking-[-0.015em]">
-                Playback, accessibility &amp; audio
+                General settings &amp; sound
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Safe defaults remain in control: explicit triggers, reduced motion respected, and
-                local audio muted until you opt in.
+                Control how transitions look, how fast they play, and whether sound effects are on.
               </p>
             </div>
             {preferences.onboardingDismissed && (
@@ -162,10 +161,10 @@ export function StudioSettingsPanel({
             <div className="pfx-inset-well flex items-center justify-between gap-3 rounded-xl border border-border/80 p-3.5">
               <div className="min-w-0">
                 <div className="text-sm font-medium text-foreground">
-                  {preferences.enabled ? 'Explicit playback enabled' : 'Extension paused'}
+                  {preferences.enabled ? 'PortalFX is active' : 'PortalFX is paused'}
                 </div>
                 <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                  Master switch for explicit playback, approved arrivals and left-click effects.
+                  Turn all transitions across Chrome on or off at once.
                 </p>
               </div>
               <input
@@ -182,8 +181,8 @@ export function StudioSettingsPanel({
               <div className="min-w-0">
                 <div className="text-sm font-medium text-foreground">Use page pixels</div>
                 <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                  Process one visible page frame locally in memory during explicit playback. Never
-                  saved or uploaded. Sensitive-page checks cannot identify every private page.
+                  Blend the actual webpage you are viewing into the effect (kept temporarily in
+                  memory only, never saved or sent anywhere).
                 </p>
               </div>
               <input
@@ -198,7 +197,8 @@ export function StudioSettingsPanel({
               <div className="min-w-0">
                 <div className="text-sm font-medium text-foreground">Respect reduced motion</div>
                 <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                  Skip browser animations automatically when prefers-reduced-motion is enabled.
+                  Automatically skip motion animations if your computer has Reduced Motion turned
+                  on.
                 </p>
               </div>
               <input
@@ -213,8 +213,7 @@ export function StudioSettingsPanel({
               <div className="min-w-0">
                 <div className="text-sm font-medium text-foreground">Shuffle effects</div>
                 <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                  Rotate across available effects automatically unless an origin has a pinned
-                  favorite.
+                  Play a different random style each time unless a website has a pinned favorite.
                 </p>
               </div>
               <input
@@ -228,7 +227,7 @@ export function StudioSettingsPanel({
 
             <div className="pfx-inset-well space-y-2 rounded-xl border border-border/80 p-3.5">
               <label htmlFor="quality-tier" className="block text-sm font-medium text-foreground">
-                Quality tier
+                Graphics detail
               </label>
               <select
                 id="quality-tier"
@@ -237,24 +236,25 @@ export function StudioSettingsPanel({
                 onChange={(event) => void onUpdate({ quality: event.target.value as Quality })}
                 className="min-h-9 w-full rounded-lg border border-border bg-input px-2.5 text-xs"
               >
-                <option value="auto">Auto (adapt to GPU)</option>
-                <option value="low">Low (minimal shaders)</option>
-                <option value="medium">Medium (selective glow)</option>
-                <option value="high">High (full detail)</option>
+                <option value="auto">Auto (Recommended)</option>
+                <option value="low">Fast (Battery saver)</option>
+                <option value="medium">Balanced (With cinema glow)</option>
+                <option value="high">Ultra (Maximum detail)</option>
               </select>
             </div>
 
             <div className="pfx-inset-well space-y-2 rounded-xl border border-border/80 p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor="duration-ms" className="text-sm font-medium text-foreground">
-                  Studio / base duration
+                  Animation speed
                 </label>
                 <span className="rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-xs tabular-nums text-primary">
-                  {preferences.durationMs} ms
+                  {(preferences.durationMs / 1000).toFixed(2)}s
                 </span>
               </div>
               <input
                 id="duration-ms"
+                aria-label="Studio / base duration"
                 type="range"
                 min={400}
                 max={800}
@@ -264,12 +264,16 @@ export function StudioSettingsPanel({
                 onChange={(event) => void onUpdate({ durationMs: Number(event.target.value) })}
                 className="w-full"
               />
+              <div className="flex justify-between text-[10px] text-muted-foreground/75">
+                <span>Quick (0.4s)</span>
+                <span>Cinematic (0.8s)</span>
+              </div>
             </div>
 
-            <div className="pfx-inset-well space-y-2.5 rounded-xl border border-border/80 p-3.5">
+            <div className="pfx-inset-well space-y-2.5 rounded-xl border border-border/80 p-3.5 sm:col-span-2">
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor="sound-enabled" className="text-sm font-medium text-foreground">
-                  Local sound cues (muted by default)
+                  Sound effects (muted by default)
                 </label>
                 <input
                   id="sound-enabled"
@@ -311,7 +315,7 @@ export function StudioSettingsPanel({
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3">
             <span className="text-xs text-muted-foreground">
-              All textures and preferences remain strictly local to this browser profile.
+              Everything stays 100% inside this Chrome profile — nothing leaves your device.
             </span>
             <a
               href="privacy.html"
@@ -328,11 +332,10 @@ export function StudioSettingsPanel({
           <Card className="space-y-4 p-5">
             <div>
               <h2 className="text-lg font-semibold tracking-[-0.015em]">
-                Left-click &amp; automatic routes
+                Automatic transitions while browsing
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Control automatic left-click captures and URL pathname route transitions across
-                websites.
+                Play effects automatically when clicking links or navigating Back and Forward.
               </p>
             </div>
             <LeftClickSettings
@@ -345,129 +348,33 @@ export function StudioSettingsPanel({
         </div>
       </div>
 
-      <Card aria-labelledby="studio-actions-heading" className="space-y-4 p-5">
-        <div>
-          <h2 id="studio-actions-heading" className="text-lg font-semibold tracking-[-0.015em]">
-            Action map &amp; browser guarantees
-          </h2>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Clear capability boundaries keep ordinary browsing responsive and protect restricted
-            contexts.
-          </p>
-        </div>
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
-            <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
-              <span>Toolbar popup / Play shortcut</span>
-              <Badge variant="default">In-place</Badge>
-            </div>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Plays directly on the active normal HTTP(S) tab using activeTab without persistent
-              site permissions.
-            </p>
-          </div>
-          <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
-            <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
-              <span>Left-click &amp; URL routes</span>
-              <Badge variant="outline">Opt-in</Badge>
-            </div>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Opt in via the popup or Studio to animate eligible left-click links and origin +
-              pathname route or Back-button transitions.
-            </p>
-          </div>
-          <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
-            <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
-              <span>Approved origin arrivals</span>
-              <Badge variant="outline">Opt-in</Badge>
-            </div>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Runs the arrival settle stage only on exact origins you explicitly authorize below.
-            </p>
-          </div>
-          <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
-            <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
-              <span>Sensitive &amp; internal pages</span>
-              <Badge variant="outline">Skipped cleanly</Badge>
-            </div>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Without left-click opt-in, ordinary clicks keep native behavior. Restricted pages and
-              known sensitive contexts are skipped; safety checks cannot identify every private
-              page.
-            </p>
-          </div>
-        </div>
-      </Card>
-
       <Card
         id="studio-permissions-section"
         aria-labelledby="studio-permissions-heading"
-        className="space-y-4 p-5"
+        className="space-y-5 p-5"
       >
         <div>
           <h2 id="studio-permissions-heading" className="text-lg font-semibold tracking-[-0.015em]">
-            Site permissions &amp; exclusions
+            Website preferences
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Arrival permissions are requested strictly for the exact origin you submit. Exclusions
-            override all browser effects on listed origins.
+            Disable PortalFX completely on specific sites, or pin a favorite transition style for a
+            website.
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           <div className="space-y-3">
-            <form onSubmit={(e) => void addOrigin(e)} className="flex flex-wrap items-end gap-2">
-              <div className="min-w-[180px] flex-1 space-y-1.5">
-                <label htmlFor="origin" className="block text-xs font-medium text-foreground">
-                  Arrival origin
-                </label>
-                <Input
-                  id="origin"
-                  value={originInput}
-                  onChange={(event) => setOriginInput(event.target.value)}
-                  placeholder="https://example.com"
-                />
-              </div>
-              <Button type="submit" size="sm" className="min-h-10">
-                Allow arrival
-              </Button>
-            </form>
-            <p id="status" role="status" className="text-xs text-muted-foreground">
-              {originStatus ||
-                (preferences.enabled
-                  ? 'Explicit playback is enabled.'
-                  : 'Extension playback is paused.')}
-            </p>
-            <ul id="origins" className="space-y-2">
-              {preferences.arrivalOrigins.map((origin) => (
-                <li
-                  key={origin}
-                  className="pfx-inset-well flex items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2 text-xs"
-                >
-                  <span className="min-w-0 truncate font-mono text-foreground">{origin}</span>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => void removeOrigin(origin)}
-                  >
-                    Remove access
-                  </Button>
-                </li>
-              ))}
-            </ul>
-            {preferences.arrivalOrigins.length === 0 && (
-              <p className="rounded-xl border border-dashed border-border/80 bg-background/30 px-3.5 py-3 text-xs text-muted-foreground">
-                No optional site origins approved.
+            <div>
+              <h3 className="text-sm font-medium text-foreground">Disable on a website</h3>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Keep specific sites 100% untouched by PortalFX.
               </p>
-            )}
-          </div>
-
-          <div className="space-y-3">
+            </div>
             <form onSubmit={(e) => void addSkip(e)} className="flex flex-wrap items-end gap-2">
               <div className="min-w-[180px] flex-1 space-y-1.5">
                 <label htmlFor="skip-origin" className="block text-xs font-medium text-foreground">
-                  Origin to skip
+                  Website address
                 </label>
                 <Input
                   id="skip-origin"
@@ -519,131 +426,259 @@ export function StudioSettingsPanel({
               </p>
             )}
           </div>
-        </div>
 
-        <div className="h-px bg-border/60" />
-
-        <div className="space-y-3">
-          <div>
-            <h3 className="text-sm font-medium text-foreground">Per-site favorite effect</h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-              Pin a preferred effect to a specific site origin. Pinned sites override Shuffle and
-              your global default effect.
-            </p>
-          </div>
-          <form onSubmit={(e) => void pinSiteEffect(e)} className="flex flex-wrap items-end gap-2">
-            <div className="min-w-[180px] flex-1 space-y-1.5">
-              <label htmlFor="pin-origin" className="block text-xs font-medium text-foreground">
-                Origin to pin
-              </label>
-              <Input
-                id="pin-origin"
-                aria-label="Origin to pin"
-                value={pinOriginInput}
-                onChange={(event) => setPinOriginInput(event.target.value)}
-                placeholder="https://example.com"
-              />
+          <div className="space-y-3">
+            <div>
+              <h3 className="text-sm font-medium text-foreground">Favorite effect for a website</h3>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Always play your chosen effect on a site, even when Shuffle is turned on.
+              </p>
             </div>
-            <div className="min-w-[170px] space-y-1.5">
-              <label htmlFor="pin-effect" className="block text-xs font-medium text-foreground">
-                Favorite effect
-              </label>
-              <select
-                id="pin-effect"
-                aria-label="Favorite effect"
-                value={pinEffect}
-                disabled={pending}
-                onChange={(event) => setPinEffect(event.target.value as EffectId)}
-                className="pfx-control-surface h-10 w-full rounded-lg border border-input px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {effects.map((effect) => (
-                  <option key={effect.id} value={effect.id}>
-                    {effect.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <Button
-              type="submit"
-              size="sm"
-              variant="outline"
-              className="min-h-10"
-              disabled={pending}
+            <form
+              onSubmit={(e) => void pinSiteEffect(e)}
+              className="flex flex-wrap items-end gap-2"
             >
-              Pin site effect
-            </Button>
-          </form>
-          {pinStatus && (
-            <p role="status" className="text-xs text-muted-foreground">
-              {pinStatus}
-            </p>
-          )}
-          <ul aria-label="Pinned site effects" className="space-y-2">
-            {pinnedRules.map((rule) => (
-              <li
-                key={rule.origin}
-                className="pfx-inset-well flex items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2 text-xs"
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="min-w-0 truncate font-mono text-foreground">{rule.origin}</span>
-                  {rule.effectId && (
-                    <Badge variant="outline" className="shrink-0">
-                      {effectName(rule.effectId)}
-                    </Badge>
-                  )}
-                </div>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => void unpinSiteEffect(rule.origin)}
+              <div className="min-w-[180px] flex-1 space-y-1.5">
+                <label htmlFor="pin-origin" className="block text-xs font-medium text-foreground">
+                  Website address
+                </label>
+                <Input
+                  id="pin-origin"
+                  aria-label="Origin to pin"
+                  value={pinOriginInput}
+                  onChange={(event) => setPinOriginInput(event.target.value)}
+                  placeholder="https://example.com"
+                />
+              </div>
+              <div className="min-w-[160px] space-y-1.5">
+                <label htmlFor="pin-effect" className="block text-xs font-medium text-foreground">
+                  Favorite effect
+                </label>
+                <select
+                  id="pin-effect"
+                  aria-label="Favorite effect"
+                  value={pinEffect}
+                  disabled={pending}
+                  onChange={(event) => setPinEffect(event.target.value as EffectId)}
+                  className="pfx-control-surface h-10 w-full rounded-lg border border-input px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Unpin effect
-                </Button>
-              </li>
-            ))}
-          </ul>
-          {pinnedRules.length === 0 && (
-            <p className="rounded-xl border border-dashed border-border/80 bg-background/30 px-3.5 py-3 text-xs text-muted-foreground">
-              No per-site favorite effects pinned.
-            </p>
-          )}
+                  {effects.map((effect) => (
+                    <option key={effect.id} value={effect.id}>
+                      {effect.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <Button
+                type="submit"
+                size="sm"
+                variant="outline"
+                className="min-h-10"
+                disabled={pending}
+              >
+                Pin site effect
+              </Button>
+            </form>
+            {pinStatus && (
+              <p role="status" className="text-xs text-muted-foreground">
+                {pinStatus}
+              </p>
+            )}
+            <ul aria-label="Pinned site effects" className="space-y-2">
+              {pinnedRules.map((rule) => (
+                <li
+                  key={rule.origin}
+                  className="pfx-inset-well flex items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2 text-xs"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="min-w-0 truncate font-mono text-foreground">
+                      {rule.origin}
+                    </span>
+                    {rule.effectId && (
+                      <Badge variant="outline" className="shrink-0">
+                        {effectName(rule.effectId)}
+                      </Badge>
+                    )}
+                  </div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => void unpinSiteEffect(rule.origin)}
+                  >
+                    Unpin effect
+                  </Button>
+                </li>
+              ))}
+            </ul>
+            {pinnedRules.length === 0 && (
+              <p className="rounded-xl border border-dashed border-border/80 bg-background/30 px-3.5 py-3 text-xs text-muted-foreground">
+                No per-site favorite effects pinned.
+              </p>
+            )}
+          </div>
         </div>
       </Card>
 
-      <Card aria-labelledby="studio-diagnostics-heading" className="space-y-3 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h2
-              id="studio-diagnostics-heading"
-              className="text-lg font-semibold tracking-[-0.015em]"
-            >
-              Runtime diagnostics
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              Validated state stored locally in chrome.storage.local (schema v
-              {preferences.schemaVersion}).
-            </p>
+      <Card className="p-5">
+        <details data-testid="advanced-settings-details" className="space-y-5">
+          <summary className="cursor-pointer select-none text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">
+            Advanced &amp; developer options (per-site arrival permissions, browser guarantees &amp;
+            diagnostics)
+          </summary>
+
+          <div className="space-y-6 pt-2">
+            <div className="space-y-3" aria-labelledby="studio-actions-heading">
+              <div>
+                <h3
+                  id="studio-actions-heading"
+                  className="text-base font-semibold tracking-[-0.015em]"
+                >
+                  How PortalFX stays safe
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Clear boundaries keep ordinary browsing fast and protect private pages.
+                </p>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+                <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
+                  <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
+                    <span>Play button / shortcut</span>
+                    <Badge variant="default">In-place</Badge>
+                  </div>
+                  <p className="mt-1.5 leading-relaxed text-muted-foreground">
+                    Plays on the open tab only when you trigger it — no broad permissions needed.
+                  </p>
+                </div>
+                <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
+                  <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
+                    <span>Automatic link transitions</span>
+                    <Badge variant="outline">Opt-in</Badge>
+                  </div>
+                  <p className="mt-1.5 leading-relaxed text-muted-foreground">
+                    Turn on above to animate same-tab link clicks, path changes, and Back/Forward.
+                  </p>
+                </div>
+                <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
+                  <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
+                    <span>Destination reveal sites</span>
+                    <Badge variant="outline">Opt-in</Badge>
+                  </div>
+                  <p className="mt-1.5 leading-relaxed text-muted-foreground">
+                    Plays a reveal animation upon arriving at websites you specifically approve
+                    below.
+                  </p>
+                </div>
+                <div className="pfx-inset-well rounded-xl border border-border/80 p-3.5 text-xs">
+                  <div className="flex items-center justify-between gap-2 font-semibold text-foreground">
+                    <span>Private &amp; browser pages</span>
+                    <Badge variant="outline">Always skipped</Badge>
+                  </div>
+                  <p className="mt-1.5 leading-relaxed text-muted-foreground">
+                    Chrome internal pages, downloads, forms, and sensitive contexts remain
+                    untouched.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="h-px bg-border/60" />
+
+            <div className="space-y-3">
+              <div>
+                <h3 className="text-base font-semibold tracking-[-0.015em]">
+                  Destination reveal permissions (per site)
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Optional: grant Chrome permission to one exact website origin so PortalFX can play
+                  an arrival settle animation when opening links there.
+                </p>
+              </div>
+              <form onSubmit={(e) => void addOrigin(e)} className="flex flex-wrap items-end gap-2">
+                <div className="min-w-[180px] flex-1 space-y-1.5">
+                  <label htmlFor="origin" className="block text-xs font-medium text-foreground">
+                    Arrival origin
+                  </label>
+                  <Input
+                    id="origin"
+                    value={originInput}
+                    onChange={(event) => setOriginInput(event.target.value)}
+                    placeholder="https://example.com"
+                  />
+                </div>
+                <Button type="submit" size="sm" className="min-h-10">
+                  Allow arrival
+                </Button>
+              </form>
+              <p id="status" role="status" className="text-xs text-muted-foreground">
+                {originStatus ||
+                  (preferences.enabled
+                    ? 'Explicit playback is enabled.'
+                    : 'Extension playback is paused.')}
+              </p>
+              <ul id="origins" className="space-y-2">
+                {preferences.arrivalOrigins.map((origin) => (
+                  <li
+                    key={origin}
+                    className="pfx-inset-well flex items-center justify-between gap-2 rounded-xl border border-border/80 px-3 py-2 text-xs"
+                  >
+                    <span className="min-w-0 truncate font-mono text-foreground">{origin}</span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => void removeOrigin(origin)}
+                    >
+                      Remove access
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+              {preferences.arrivalOrigins.length === 0 && (
+                <p className="rounded-xl border border-dashed border-border/80 bg-background/30 px-3.5 py-3 text-xs text-muted-foreground">
+                  No optional site origins approved.
+                </p>
+              )}
+            </div>
+
+            <div className="h-px bg-border/60" />
+
+            <div className="space-y-3" aria-labelledby="studio-diagnostics-heading">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3
+                    id="studio-diagnostics-heading"
+                    className="text-base font-semibold tracking-[-0.015em]"
+                  >
+                    Runtime diagnostics
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    Local extension state in chrome.storage.local (schema v
+                    {preferences.schemaVersion}).
+                  </p>
+                </div>
+                <Button
+                  id="refresh"
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => void onRefresh()}
+                >
+                  Refresh diagnostics
+                </Button>
+              </div>
+              <pre
+                id="diagnostics"
+                tabIndex={0}
+                role="region"
+                aria-label="Runtime diagnostics JSON"
+                className="pfx-inset-well max-h-72 overflow-auto rounded-xl border border-border/85 p-3.5 font-mono text-xs leading-relaxed text-foreground"
+              >
+                {JSON.stringify(diagnostics, null, 2)}
+              </pre>
+            </div>
           </div>
-          <Button
-            id="refresh"
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => void onRefresh()}
-          >
-            Refresh diagnostics
-          </Button>
-        </div>
-        <pre
-          id="diagnostics"
-          tabIndex={0}
-          role="region"
-          aria-label="Runtime diagnostics JSON"
-          className="pfx-inset-well max-h-72 overflow-auto rounded-xl border border-border/85 p-3.5 font-mono text-xs leading-relaxed text-foreground"
-        >
-          {JSON.stringify(diagnostics, null, 2)}
-        </pre>
+        </details>
       </Card>
     </div>
   );

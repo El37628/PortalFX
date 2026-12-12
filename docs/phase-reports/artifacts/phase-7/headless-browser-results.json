@@ -116,12 +116,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 592,
+                  "duration": 605,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:46:43.782Z",
+                  "startTime": "2026-12-12T13:27:48.960Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -150,12 +150,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 551,
+                  "duration": 573,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:46:44.407Z",
+                  "startTime": "2026-12-12T13:27:49.593Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -207,7 +207,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:44.967Z",
+                      "startTime": "2026-12-12T13:27:50.176Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -261,7 +261,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:44.967Z",
+                      "startTime": "2026-12-12T13:27:50.176Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -315,7 +315,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:44.968Z",
+                      "startTime": "2026-12-12T13:27:50.176Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -369,7 +369,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:44.968Z",
+                      "startTime": "2026-12-12T13:27:50.176Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -423,7 +423,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:44.968Z",
+                      "startTime": "2026-12-12T13:27:50.176Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -479,12 +479,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2901,
+                      "duration": 3128,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:44.989Z",
+                      "startTime": "2026-12-12T13:27:50.198Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -513,12 +513,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3916,
+                      "duration": 4150,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:47.965Z",
+                      "startTime": "2026-12-12T13:27:55.375Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -547,12 +547,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2032,
+                      "duration": 2093,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:51.890Z",
+                      "startTime": "2026-12-12T13:27:59.535Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -581,12 +581,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2534,
+                      "duration": 2494,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:53.935Z",
+                      "startTime": "2026-12-12T13:28:01.637Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -615,12 +615,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2927,
+                      "duration": 2974,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:56.480Z",
+                      "startTime": "2026-12-12T13:28:04.138Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -649,12 +649,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2620,
+                      "duration": 2530,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:46:59.417Z",
+                      "startTime": "2026-12-12T13:28:07.122Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -683,12 +683,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 736,
+                      "duration": 731,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:04.448Z",
+                      "startTime": "2026-12-12T13:28:09.661Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -717,12 +717,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 22998,
+                      "duration": 23431,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:05.191Z",
+                      "startTime": "2026-12-12T13:28:10.402Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -774,7 +774,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:28.200Z",
+                      "startTime": "2026-12-12T13:28:35.881Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -823,12 +823,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 960,
+                  "duration": 895,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:28.209Z",
+                  "startTime": "2026-12-12T13:28:35.891Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -857,12 +857,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 389,
+                  "duration": 420,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:29.175Z",
+                  "startTime": "2026-12-12T13:28:36.793Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -891,12 +891,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 903,
+                  "duration": 923,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:29.570Z",
+                  "startTime": "2026-12-12T13:28:37.218Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -933,12 +933,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 292,
+                  "duration": 337,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:30.529Z",
+                  "startTime": "2026-12-12T13:28:38.205Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -948,7 +948,7 @@
           ],
           "id": "4c8f7e420cc033ba00ea-cecdb8755d6c16a55d34",
           "file": "integration.spec.ts",
-          "line": 107,
+          "line": 108,
           "column": 1
         },
         {
@@ -967,12 +967,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 656,
+                  "duration": 643,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:30.826Z",
+                  "startTime": "2026-12-12T13:28:38.548Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -982,7 +982,7 @@
           ],
           "id": "4c8f7e420cc033ba00ea-76d03b18189182c9f93e",
           "file": "integration.spec.ts",
-          "line": 131,
+          "line": 132,
           "column": 1
         }
       ],
@@ -990,7 +990,7 @@
         {
           "title": "production native browser integration",
           "file": "integration.spec.ts",
-          "line": 154,
+          "line": 155,
           "column": 6,
           "specs": [
             {
@@ -1006,7 +1006,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1024,14 +1024,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1044,7 +1044,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-489c646f246deab90022",
               "file": "integration.spec.ts",
-              "line": 165,
+              "line": 166,
               "column": 3
             },
             {
@@ -1060,7 +1060,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1078,14 +1078,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1098,7 +1098,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-f8b119f0698fd8b5ab27",
               "file": "integration.spec.ts",
-              "line": 238,
+              "line": 239,
               "column": 3
             },
             {
@@ -1114,7 +1114,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1132,14 +1132,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1152,7 +1152,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-ac57dc5debb410fedb40",
               "file": "integration.spec.ts",
-              "line": 267,
+              "line": 268,
               "column": 5
             },
             {
@@ -1168,7 +1168,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1186,14 +1186,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1206,7 +1206,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-e2339c739f9b0e86f9fe",
               "file": "integration.spec.ts",
-              "line": 267,
+              "line": 268,
               "column": 5
             },
             {
@@ -1222,7 +1222,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1240,14 +1240,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1260,7 +1260,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-56d14c300f33bed37c7c",
               "file": "integration.spec.ts",
-              "line": 267,
+              "line": 268,
               "column": 5
             },
             {
@@ -1276,7 +1276,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1294,14 +1294,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1314,7 +1314,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-d61d5470fbfdf3d53a94",
               "file": "integration.spec.ts",
-              "line": 267,
+              "line": 268,
               "column": 5
             },
             {
@@ -1330,7 +1330,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1348,14 +1348,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1368,7 +1368,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-17298adeea9c79e8152e",
               "file": "integration.spec.ts",
-              "line": 267,
+              "line": 268,
               "column": 5
             },
             {
@@ -1384,7 +1384,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1402,14 +1402,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1422,7 +1422,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-a26330bf134924563e40",
               "file": "integration.spec.ts",
-              "line": 267,
+              "line": 268,
               "column": 5
             },
             {
@@ -1438,7 +1438,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1456,14 +1456,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1476,7 +1476,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-142cfc77ad3adfe7185f",
               "file": "integration.spec.ts",
-              "line": 290,
+              "line": 291,
               "column": 5
             },
             {
@@ -1492,7 +1492,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1510,14 +1510,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1530,7 +1530,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-de97c05d3bfef8dc8067",
               "file": "integration.spec.ts",
-              "line": 290,
+              "line": 291,
               "column": 5
             },
             {
@@ -1546,7 +1546,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1564,14 +1564,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1584,7 +1584,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-8ff7bfbdf3845469896a",
               "file": "integration.spec.ts",
-              "line": 310,
+              "line": 311,
               "column": 3
             },
             {
@@ -1600,7 +1600,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1618,14 +1618,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1638,7 +1638,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-bdac2e1dcb496531199c",
               "file": "integration.spec.ts",
-              "line": 325,
+              "line": 326,
               "column": 3
             },
             {
@@ -1654,7 +1654,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1672,14 +1672,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1692,7 +1692,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-d546d5a01cfadb024169",
               "file": "integration.spec.ts",
-              "line": 342,
+              "line": 343,
               "column": 3
             },
             {
@@ -1708,7 +1708,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1726,14 +1726,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1746,7 +1746,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-65ac548ebb0cea104dd0",
               "file": "integration.spec.ts",
-              "line": 359,
+              "line": 360,
               "column": 3
             },
             {
@@ -1762,7 +1762,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1780,14 +1780,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1800,7 +1800,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-4161abd66060fb716192",
               "file": "integration.spec.ts",
-              "line": 381,
+              "line": 382,
               "column": 3
             },
             {
@@ -1816,7 +1816,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1834,14 +1834,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1854,7 +1854,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-afde70f2fef0d9e1fd84",
               "file": "integration.spec.ts",
-              "line": 403,
+              "line": 404,
               "column": 3
             },
             {
@@ -1870,7 +1870,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1888,14 +1888,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1908,7 +1908,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-e29ba54fa5b2051eaa83",
               "file": "integration.spec.ts",
-              "line": 426,
+              "line": 427,
               "column": 3
             },
             {
@@ -1924,7 +1924,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1942,14 +1942,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -1962,7 +1962,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-a35978ce0bdbf30a80be",
               "file": "integration.spec.ts",
-              "line": 474,
+              "line": 475,
               "column": 3
             },
             {
@@ -1978,7 +1978,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -1996,14 +1996,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -2016,7 +2016,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-89082a0a32b75153eb5f",
               "file": "integration.spec.ts",
-              "line": 493,
+              "line": 494,
               "column": 3
             },
             {
@@ -2032,7 +2032,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -2050,14 +2050,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -2070,7 +2070,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-b08e493e4d2a16c25d5c",
               "file": "integration.spec.ts",
-              "line": 507,
+              "line": 508,
               "column": 3
             },
             {
@@ -2086,7 +2086,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -2104,14 +2104,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -2124,7 +2124,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-b94f3c4b02940e284a59",
               "file": "integration.spec.ts",
-              "line": 521,
+              "line": 523,
               "column": 3
             },
             {
@@ -2140,7 +2140,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -2158,14 +2158,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -2178,7 +2178,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-490c092d1abff121e8f2",
               "file": "integration.spec.ts",
-              "line": 554,
+              "line": 556,
               "column": 3
             },
             {
@@ -2194,7 +2194,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -2212,14 +2212,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -2232,7 +2232,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-ee23a34daff1ce9cf40e",
               "file": "integration.spec.ts",
-              "line": 572,
+              "line": 574,
               "column": 3
             },
             {
@@ -2248,7 +2248,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -2266,14 +2266,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -2286,7 +2286,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-29637ea92ab1871bffdb",
               "file": "integration.spec.ts",
-              "line": 584,
+              "line": 586,
               "column": 3
             },
             {
@@ -2302,7 +2302,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -2320,14 +2320,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -2340,7 +2340,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-8f0d9b01b31190871979",
               "file": "integration.spec.ts",
-              "line": 607,
+              "line": 609,
               "column": 3
             },
             {
@@ -2356,7 +2356,7 @@
                       "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                        "line": 155,
+                        "line": 156,
                         "column": 8
                       }
                     }
@@ -2374,14 +2374,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.487Z",
+                      "startTime": "2026-12-12T13:28:39.197Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Real Chrome shortcut/menu/permission grants require the native phase pass.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/integration.spec.ts",
-                            "line": 155,
+                            "line": 156,
                             "column": 8
                           }
                         }
@@ -2394,7 +2394,7 @@
               ],
               "id": "4c8f7e420cc033ba00ea-23091b978554393fccfd",
               "file": "integration.spec.ts",
-              "line": 628,
+              "line": 630,
               "column": 3
             }
           ]
@@ -2420,7 +2420,7 @@
                   "description": "Requires a native Chrome Back shortcut and site-access prompt.",
                   "location": {
                     "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                    "line": 871,
+                    "line": 875,
                     "column": 10
                   }
                 }
@@ -2438,14 +2438,14 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:31.566Z",
+                  "startTime": "2026-12-12T13:28:39.270Z",
                   "annotations": [
                     {
                       "type": "skip",
                       "description": "Requires a native Chrome Back shortcut and site-access prompt.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 871,
+                        "line": 875,
                         "column": 10
                       }
                     }
@@ -2458,7 +2458,7 @@
           ],
           "id": "aeb36caa3a6d735adc58-43fd4568760b5e07f9d0",
           "file": "left-click.spec.ts",
-          "line": 870,
+          "line": 874,
           "column": 3
         },
         {
@@ -2474,7 +2474,7 @@
                   "description": "Requires a native Chrome Back shortcut and site-access prompt.",
                   "location": {
                     "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                    "line": 871,
+                    "line": 875,
                     "column": 10
                   }
                 }
@@ -2492,14 +2492,14 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:31.572Z",
+                  "startTime": "2026-12-12T13:28:39.276Z",
                   "annotations": [
                     {
                       "type": "skip",
                       "description": "Requires a native Chrome Back shortcut and site-access prompt.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 871,
+                        "line": 875,
                         "column": 10
                       }
                     }
@@ -2512,7 +2512,7 @@
           ],
           "id": "aeb36caa3a6d735adc58-803dd5a01f44243f163b",
           "file": "left-click.spec.ts",
-          "line": 870,
+          "line": 874,
           "column": 3
         }
       ],
@@ -2520,7 +2520,7 @@
         {
           "title": "experimental left-click mode in real Chrome with native permission prompts",
           "file": "left-click.spec.ts",
-          "line": 200,
+          "line": 202,
           "column": 6,
           "specs": [
             {
@@ -2536,7 +2536,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2554,14 +2554,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -2574,7 +2574,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-d6e0965d62bce48a9de8",
               "file": "left-click.spec.ts",
-              "line": 219,
+              "line": 221,
               "column": 5
             },
             {
@@ -2590,7 +2590,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2608,14 +2608,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -2628,7 +2628,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-ac5fb76d657315376c64",
               "file": "left-click.spec.ts",
-              "line": 219,
+              "line": 221,
               "column": 5
             },
             {
@@ -2644,7 +2644,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2662,14 +2662,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -2682,7 +2682,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-34e9258e4c2d2cd7d6fd",
               "file": "left-click.spec.ts",
-              "line": 219,
+              "line": 221,
               "column": 5
             },
             {
@@ -2698,7 +2698,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2716,14 +2716,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -2736,7 +2736,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-d969e60d0719c4f741bb",
               "file": "left-click.spec.ts",
-              "line": 219,
+              "line": 221,
               "column": 5
             },
             {
@@ -2752,7 +2752,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2770,14 +2770,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -2790,7 +2790,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-ac7763e2744f430eb8d2",
               "file": "left-click.spec.ts",
-              "line": 219,
+              "line": 221,
               "column": 5
             },
             {
@@ -2806,7 +2806,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2824,14 +2824,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -2844,7 +2844,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-b0e0ed213d69cac468af",
               "file": "left-click.spec.ts",
-              "line": 219,
+              "line": 221,
               "column": 5
             },
             {
@@ -2860,7 +2860,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2878,14 +2878,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -2898,7 +2898,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-c6e3cc5166ade5050190",
               "file": "left-click.spec.ts",
-              "line": 247,
+              "line": 249,
               "column": 3
             },
             {
@@ -2914,7 +2914,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2932,14 +2932,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -2952,7 +2952,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-1c21193c30f36ae15f38",
               "file": "left-click.spec.ts",
-              "line": 266,
+              "line": 268,
               "column": 3
             },
             {
@@ -2968,7 +2968,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -2986,14 +2986,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3006,7 +3006,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-6439eef8563dd6791e68",
               "file": "left-click.spec.ts",
-              "line": 285,
+              "line": 288,
               "column": 3
             },
             {
@@ -3022,7 +3022,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3040,14 +3040,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3060,7 +3060,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-8d7eaf51a937f1604c0c",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3076,7 +3076,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3094,14 +3094,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3114,7 +3114,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-f537ddbcbdfd3b84c367",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3130,7 +3130,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3148,14 +3148,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3168,7 +3168,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-7fc44c09374844d19c67",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3184,7 +3184,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3202,14 +3202,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3222,7 +3222,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-061c3ea4679227066cb5",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3238,7 +3238,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3256,14 +3256,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3276,7 +3276,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-ec1d25de314425009e8b",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3292,7 +3292,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3310,14 +3310,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3330,7 +3330,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-dfec82225b7ee927dcf5",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3346,7 +3346,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3364,14 +3364,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3384,7 +3384,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-4523f9e34c5c734e89ac",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3400,7 +3400,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3418,14 +3418,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.564Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3438,7 +3438,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-bebdd25415a61ab8a04d",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3454,7 +3454,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3472,14 +3472,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3492,7 +3492,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-f0d19736d29e999b2090",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3508,7 +3508,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3526,14 +3526,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3546,7 +3546,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-3cf53c6b6381802590e9",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3562,7 +3562,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3580,14 +3580,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3600,7 +3600,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-9c64bcc10e67b6d71920",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3616,7 +3616,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3634,14 +3634,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3654,7 +3654,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-844a5ea6f66ffb0e21c1",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3670,7 +3670,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3688,14 +3688,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3708,7 +3708,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-c0c36ce1907d30881c89",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3724,7 +3724,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3742,14 +3742,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3762,7 +3762,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-41b6826a95c14d750ef9",
               "file": "left-click.spec.ts",
-              "line": 323,
+              "line": 326,
               "column": 5
             },
             {
@@ -3778,7 +3778,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3796,14 +3796,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3816,7 +3816,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-3d1a26d417bf7f073c59",
               "file": "left-click.spec.ts",
-              "line": 376,
+              "line": 379,
               "column": 5
             },
             {
@@ -3832,7 +3832,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3850,14 +3850,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3870,7 +3870,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-8ac5242d87bf4d0c0a5b",
               "file": "left-click.spec.ts",
-              "line": 376,
+              "line": 379,
               "column": 5
             },
             {
@@ -3886,7 +3886,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3904,14 +3904,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3924,7 +3924,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-477b6932f7394a22400b",
               "file": "left-click.spec.ts",
-              "line": 376,
+              "line": 379,
               "column": 5
             },
             {
@@ -3940,7 +3940,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -3958,14 +3958,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -3978,7 +3978,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-055aa0f353dbdecf0dbb",
               "file": "left-click.spec.ts",
-              "line": 400,
+              "line": 403,
               "column": 5
             },
             {
@@ -3994,7 +3994,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4012,14 +4012,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4032,7 +4032,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-ab8add273bcb0f897202",
               "file": "left-click.spec.ts",
-              "line": 400,
+              "line": 403,
               "column": 5
             },
             {
@@ -4048,7 +4048,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4066,14 +4066,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4086,7 +4086,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-5a264f1fdd59d4fbbdc3",
               "file": "left-click.spec.ts",
-              "line": 400,
+              "line": 403,
               "column": 5
             },
             {
@@ -4102,7 +4102,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4120,14 +4120,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4140,7 +4140,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-ca3f43e67102da9ec154",
               "file": "left-click.spec.ts",
-              "line": 400,
+              "line": 403,
               "column": 5
             },
             {
@@ -4156,7 +4156,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4174,14 +4174,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4194,7 +4194,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-2150a4865357c3f48859",
               "file": "left-click.spec.ts",
-              "line": 400,
+              "line": 403,
               "column": 5
             },
             {
@@ -4210,7 +4210,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4228,14 +4228,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4248,7 +4248,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-d0a03e0e5ad1ba648de4",
               "file": "left-click.spec.ts",
-              "line": 400,
+              "line": 403,
               "column": 5
             },
             {
@@ -4264,7 +4264,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4282,14 +4282,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4302,7 +4302,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-be07aab8eac409fad9e5",
               "file": "left-click.spec.ts",
-              "line": 452,
+              "line": 455,
               "column": 3
             },
             {
@@ -4318,7 +4318,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4336,14 +4336,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4356,7 +4356,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-3e4545aedee17d5b79db",
               "file": "left-click.spec.ts",
-              "line": 489,
+              "line": 492,
               "column": 3
             },
             {
@@ -4372,7 +4372,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4390,14 +4390,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4410,7 +4410,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-2f06733fcce51314057f",
               "file": "left-click.spec.ts",
-              "line": 507,
+              "line": 510,
               "column": 3
             },
             {
@@ -4426,7 +4426,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4444,14 +4444,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4464,7 +4464,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-555d527288a001ed31e4",
               "file": "left-click.spec.ts",
-              "line": 525,
+              "line": 529,
               "column": 3
             },
             {
@@ -4480,7 +4480,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4498,14 +4498,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4518,7 +4518,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-fa3e6f7a5e215a76769c",
               "file": "left-click.spec.ts",
-              "line": 545,
+              "line": 549,
               "column": 3
             },
             {
@@ -4534,7 +4534,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4552,14 +4552,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.269Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4572,7 +4572,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-89b2ed466bb81e400f67",
               "file": "left-click.spec.ts",
-              "line": 573,
+              "line": 577,
               "column": 3
             },
             {
@@ -4588,7 +4588,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4606,14 +4606,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.270Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4626,7 +4626,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-a9e89cd79642bc3f8b30",
               "file": "left-click.spec.ts",
-              "line": 614,
+              "line": 618,
               "column": 3
             },
             {
@@ -4642,7 +4642,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4660,14 +4660,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.270Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4680,7 +4680,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-5ef10ceda248152d2d13",
               "file": "left-click.spec.ts",
-              "line": 713,
+              "line": 717,
               "column": 3
             },
             {
@@ -4696,7 +4696,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4714,14 +4714,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.565Z",
+                      "startTime": "2026-12-12T13:28:39.270Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4734,7 +4734,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-b18a744060137c0c57ad",
               "file": "left-click.spec.ts",
-              "line": 791,
+              "line": 795,
               "column": 3
             },
             {
@@ -4750,7 +4750,7 @@
                       "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                       "location": {
                         "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                        "line": 201,
+                        "line": 203,
                         "column": 8
                       }
                     }
@@ -4768,14 +4768,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:47:31.566Z",
+                      "startTime": "2026-12-12T13:28:39.270Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "Requires X11 and real Chrome host-permission approval; no mocked grants.",
                           "location": {
                             "file": "/home/findteam/portalfx/tests/e2e/left-click.spec.ts",
-                            "line": 201,
+                            "line": 203,
                             "column": 8
                           }
                         }
@@ -4788,7 +4788,7 @@
               ],
               "id": "aeb36caa3a6d735adc58-6ed1d9617829e65cddbe",
               "file": "left-click.spec.ts",
-              "line": 840,
+              "line": 844,
               "column": 3
             }
           ]
@@ -4817,12 +4817,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 279,
+                  "duration": 265,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:31.696Z",
+                  "startTime": "2026-12-12T13:28:39.389Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -4851,12 +4851,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4941,
+                  "duration": 4928,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:31.983Z",
+                  "startTime": "2026-12-12T13:28:39.663Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -4885,12 +4885,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2553,
+                  "duration": 2573,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:39.542Z",
+                  "startTime": "2026-12-12T13:28:44.597Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -4942,7 +4942,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.106Z",
+                  "startTime": "2026-12-12T13:28:47.180Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -4996,7 +4996,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.107Z",
+                  "startTime": "2026-12-12T13:28:47.182Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5050,7 +5050,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.109Z",
+                  "startTime": "2026-12-12T13:28:47.183Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5104,7 +5104,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.112Z",
+                  "startTime": "2026-12-12T13:28:47.185Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5158,7 +5158,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.113Z",
+                  "startTime": "2026-12-12T13:28:47.187Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5212,7 +5212,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.115Z",
+                  "startTime": "2026-12-12T13:28:47.190Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5266,7 +5266,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.117Z",
+                  "startTime": "2026-12-12T13:28:47.191Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5320,7 +5320,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.118Z",
+                  "startTime": "2026-12-12T13:28:47.193Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5367,12 +5367,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1346,
+                  "duration": 1330,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:42.126Z",
+                  "startTime": "2026-12-12T13:28:47.198Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5401,12 +5401,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 617,
+                  "duration": 586,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:43.478Z",
+                  "startTime": "2026-12-12T13:28:48.534Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5435,12 +5435,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2231,
+                  "duration": 2287,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:44.100Z",
+                  "startTime": "2026-12-12T13:28:49.125Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5477,12 +5477,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 554,
+                  "duration": 622,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:46.342Z",
+                  "startTime": "2026-12-12T13:28:51.423Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5511,12 +5511,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1270,
+                  "duration": 1262,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:46.901Z",
+                  "startTime": "2026-12-12T13:28:52.050Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5560,7 +5560,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:48.179Z",
+                  "startTime": "2026-12-12T13:28:53.318Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -5607,12 +5607,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1041,
+                  "duration": 1078,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:48.190Z",
+                  "startTime": "2026-12-12T13:28:53.328Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5646,12 +5646,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 872,
+                  "duration": 870,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:49.241Z",
+                  "startTime": "2026-12-12T13:28:54.416Z",
                   "annotations": [
                     {
                       "type": "coverage",
@@ -5685,12 +5685,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 738,
+                  "duration": 693,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:50.122Z",
+                  "startTime": "2026-12-12T13:28:55.298Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5719,12 +5719,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1109,
+                  "duration": 1158,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:50.869Z",
+                  "startTime": "2026-12-12T13:28:55.999Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5753,12 +5753,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 20675,
+                  "duration": 20787,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:47:51.986Z",
+                  "startTime": "2026-12-12T13:28:57.166Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5795,12 +5795,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1011,
+                  "duration": 1040,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:48:14.922Z",
+                  "startTime": "2026-12-12T13:29:19.976Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5829,12 +5829,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 982,
+                  "duration": 2236,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:48:15.939Z",
+                  "startTime": "2026-12-12T13:29:21.022Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5844,7 +5844,7 @@
           ],
           "id": "64bdea7002f9c9cea9f4-5cac4fe87577f50143fc",
           "file": "studio.spec.ts",
-          "line": 65,
+          "line": 68,
           "column": 1
         },
         {
@@ -5863,12 +5863,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 745,
+                  "duration": 674,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:48:16.927Z",
+                  "startTime": "2026-12-12T13:29:23.264Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5878,7 +5878,7 @@
           ],
           "id": "64bdea7002f9c9cea9f4-5b8b0ebafa200f962992",
           "file": "studio.spec.ts",
-          "line": 158,
+          "line": 164,
           "column": 1
         },
         {
@@ -5897,12 +5897,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 752,
+                  "duration": 675,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T10:48:17.678Z",
+                  "startTime": "2026-12-12T13:29:23.943Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -5912,7 +5912,7 @@
           ],
           "id": "64bdea7002f9c9cea9f4-5b205bf0e0f981f536af",
           "file": "studio.spec.ts",
-          "line": 205,
+          "line": 212,
           "column": 1
         }
       ]
@@ -5920,8 +5920,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T10:46:43.216Z",
-    "duration": 88027.436,
+    "startTime": "2026-12-12T13:27:48.402Z",
+    "duration": 90256.761,
     "expected": 32,
     "skipped": 85,
     "unexpected": 0,

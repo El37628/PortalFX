@@ -1,23 +1,57 @@
+import { useState } from 'react';
 import { Badge, Button, Card } from '@portalfx/ui';
 
 export interface StudioOnboardingProps {
   dismissed: boolean;
   onDismiss(): void;
   onJumpTo(sectionId: string): void;
+  onTryPreview(): void;
 }
 
-export function StudioOnboarding({ dismissed, onDismiss, onJumpTo }: StudioOnboardingProps) {
+const STEPS = [
+  {
+    num: '1',
+    short: 'Pick & preview',
+    title: '1. Choose a transition & see it live',
+    body: 'Pick any of the 6 styles below — Black Hole, Dimensional Rift, Reality Shatter, Cyber Glitch, Ember Burn, or Liquid Mercury. Click the button here to watch it animate on a safe sample page.',
+    tip: 'Whenever you move a slider later, the preview updates automatically so you always see what changed.',
+  },
+  {
+    num: '2',
+    short: 'How it plays',
+    title: '2. Choose manual or automatic browsing',
+    body: 'By default, PortalFX plays only when you click the toolbar icon or press Ctrl+Shift+Y (Cmd+Shift+Y on Mac). Want transitions on link clicks and page changes automatically? Turn on "Work on all websites" under Browsing.',
+    tip: 'Press Esc anytime to cancel a transition instantly. Restricted pages and private forms are always skipped.',
+  },
+  {
+    num: '3',
+    short: 'Make it yours',
+    title: '3. Shuffle, pin favorite sites, stay private',
+    body: 'Turn on Shuffle to rotate effects automatically, pin a favorite style to specific websites, or disable PortalFX on sites you want untouched. Everything runs 100% locally on your device — zero servers, zero tracking.',
+    tip: 'You can reopen this quick tour anytime from the top bar.',
+  },
+] as const;
+
+export function StudioOnboarding({
+  dismissed,
+  onDismiss,
+  onJumpTo,
+  onTryPreview,
+}: StudioOnboardingProps) {
+  const [stepIndex, setStepIndex] = useState(0);
   if (dismissed) return null;
+
+  const step = STEPS[stepIndex] ?? STEPS[0];
 
   return (
     <Card
       aria-labelledby="studio-onboarding-title"
-      className="border-primary/30 bg-[linear-gradient(135deg,rgba(139,218,199,0.08),rgba(14,21,34,0.94)_58%)] p-5"
+      className="border-primary/35 bg-[linear-gradient(135deg,rgba(139,218,199,0.1),rgba(14,21,34,0.95)_60%)] p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 space-y-1.5">
+        <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <Badge variant="default">Quick start</Badge>
+            <Badge variant="default">Quick tour</Badge>
             <h2
               id="studio-onboarding-title"
               className="text-base font-semibold tracking-[-0.015em]"
@@ -26,8 +60,8 @@ export function StudioOnboarding({ dismissed, onDismiss, onJumpTo }: StudioOnboa
             </h2>
           </div>
           <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
-            PortalFX runs completely on this device. No external servers, no telemetry, and no broad
-            site access on install.
+            New to PortalFX? Walk through these 3 short steps to see how transitions work, try a
+            live preview, and choose how they trigger while you browse.
           </p>
         </div>
         <Button type="button" size="sm" variant="outline" onClick={onDismiss}>
@@ -35,68 +69,87 @@ export function StudioOnboarding({ dismissed, onDismiss, onJumpTo }: StudioOnboa
         </Button>
       </div>
 
-      <ol className="mt-4 grid gap-3 md:grid-cols-3">
-        <li className="pfx-inset-well flex flex-col justify-between rounded-xl border border-border/80 p-3.5 text-xs">
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-foreground">1. Pick &amp; preview an effect</span>
-              <span className="font-mono text-[11px] tabular-nums text-primary/80">01</span>
-            </div>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Choose Black Hole, Dimensional Rift, or Reality Shatter, then start live WebGL preview
-              on synthetic artwork.
-            </p>
-          </div>
-          <div className="mt-3">
+      <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Quick tour steps">
+        {STEPS.map((item, idx) => {
+          const active = idx === stepIndex;
+          return (
             <button
+              key={item.num}
               type="button"
-              onClick={() => onJumpTo('studio-preview-section')}
-              className="font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setStepIndex(idx)}
+              className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                active
+                  ? 'border-primary/70 bg-primary/15 text-foreground'
+                  : 'border-border/75 bg-background/40 text-muted-foreground hover:text-foreground'
+              }`}
             >
-              Go to preview
+              <span className="font-mono text-[11px] text-primary">0{item.num}</span>
+              <span>{item.short}</span>
             </button>
-          </div>
-        </li>
+          );
+        })}
+      </div>
 
-        <li className="pfx-inset-well flex flex-col justify-between rounded-xl border border-border/80 p-3.5 text-xs">
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-foreground">
-                2. Approve optional arrival sites
-              </span>
-              <span className="font-mono text-[11px] tabular-nums text-primary/80">02</span>
-            </div>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Leave origins empty for toolbar-only playback, or grant exact-origin Chrome access for
-              cross-page arrival effects.
-            </p>
+      <div className="pfx-inset-well mt-3.5 rounded-xl border border-border/80 p-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-1 space-y-2">
+            <h3 className="text-sm font-semibold text-foreground">{step.title}</h3>
+            <p className="text-xs leading-relaxed text-muted-foreground">{step.body}</p>
+            <p className="text-[11px] text-primary/90">{step.tip}</p>
           </div>
-          <div className="mt-3">
-            <button
-              type="button"
-              onClick={() => onJumpTo('studio-permissions-section')}
-              className="font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              Review site permissions
-            </button>
-          </div>
-        </li>
 
-        <li className="pfx-inset-well flex flex-col justify-between rounded-xl border border-border/80 p-3.5 text-xs">
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-foreground">3. Trigger intentionally</span>
-              <span className="font-mono text-[11px] tabular-nums text-primary/80">03</span>
-            </div>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              Open a supported web page and click Play on this page in the toolbar popup, press
-              Ctrl+Shift+Y (Command on macOS), or enable optional left-click &amp; URL-path
-              transitions. Explicit playback can process one visible page image locally in memory.
-              Turn off Use page pixels in settings to use procedural rendering instead.
-            </p>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {stepIndex === 0 && (
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => {
+                  onTryPreview();
+                  onJumpTo('studio-preview-section');
+                }}
+              >
+                Try live preview
+              </Button>
+            )}
+            {stepIndex === 1 && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => onJumpTo('studio-settings-section')}
+              >
+                Go to browsing settings
+              </Button>
+            )}
+            {stepIndex > 0 && (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
+              >
+                Back
+              </Button>
+            )}
+            {stepIndex < STEPS.length - 1 ? (
+              <Button
+                type="button"
+                size="sm"
+                variant={stepIndex === 0 ? 'outline' : 'default'}
+                onClick={() => setStepIndex((i) => Math.min(STEPS.length - 1, i + 1))}
+              >
+                Next step
+              </Button>
+            ) : (
+              <Button type="button" size="sm" onClick={onDismiss}>
+                Done — start customizing
+              </Button>
+            )}
           </div>
-        </li>
-      </ol>
+        </div>
+      </div>
     </Card>
   );
 }

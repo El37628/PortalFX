@@ -155,7 +155,7 @@ export function Popup() {
             htmlFor="popup-quality"
             className="block text-[11px] font-medium text-muted-foreground"
           >
-            Quality
+            Graphics
           </label>
           <select
             id="popup-quality"
@@ -166,9 +166,9 @@ export function Popup() {
             className="min-h-9 w-full rounded-lg border border-border bg-input px-2.5 py-1 text-xs"
           >
             <option value="auto">Auto</option>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
+            <option value="low">Fast</option>
+            <option value="medium">Balanced</option>
+            <option value="high">Ultra</option>
           </select>
         </div>
       </div>
@@ -200,7 +200,7 @@ export function Popup() {
         <div className="h-px bg-border/60" />
 
         <label className="flex cursor-pointer items-center justify-between gap-3 text-xs">
-          <span className="text-muted-foreground">Studio audio cues</span>
+          <span className="text-muted-foreground">Sound effects</span>
           <input
             type="checkbox"
             aria-label="Studio audio cues"
@@ -250,8 +250,8 @@ export function Popup() {
       </div>
 
       <p className="text-[11px] leading-relaxed text-muted-foreground">
-        When page pixels are enabled, Play processes one visible page frame locally in memory.
-        Frames are never saved or uploaded.{' '}
+        Tip: press Ctrl+Shift+Y to play anytime, or Esc to cancel. Effects render 100% locally on
+        your device.{' '}
         <a
           href="privacy.html"
           target="_blank"

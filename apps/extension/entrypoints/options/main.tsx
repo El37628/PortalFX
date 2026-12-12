@@ -9,27 +9,32 @@ import { StudioEffectGallery } from '../../components/StudioEffectGallery';
 import { StudioOnboarding } from '../../components/StudioOnboarding';
 import { StudioParameterInspector } from '../../components/StudioParameterInspector';
 import { StudioPresetLibrary } from '../../components/StudioPresetLibrary';
-import { StudioPreviewPanel } from '../../components/StudioPreviewPanel';
+import { StudioPreviewPanel, type LivePreviewSignal } from '../../components/StudioPreviewPanel';
 import { StudioSettingsPanel } from '../../components/StudioSettingsPanel';
 
 type NavTarget = { id: string; label: string };
 const studioSections: readonly NavTarget[] = [
   { id: 'studio-gallery-section', label: 'Effects' },
   { id: 'studio-preview-section', label: 'Preview' },
-  { id: 'studio-parameters-section', label: 'Parameters' },
+  { id: 'studio-parameters-section', label: 'Customize' },
   { id: 'studio-presets-section', label: 'Presets' },
-  { id: 'studio-settings-section', label: 'Permissions' },
+  { id: 'studio-settings-section', label: 'Browsing & Sites' },
 ];
 
 export function Studio() {
   const { preferences, diagnostics, pending, error, refresh, update, resetEffectParameters } =
     useExtensionState();
   const [theme, setTheme] = useState<FixtureTheme>('light');
+  const [liveSignal, setLiveSignal] = useState<LivePreviewSignal | null>(null);
   const [previewOverride, setPreviewOverride] = useState<{
     effectId: EffectId;
     params: Record<string, number | boolean | string>;
     label: string;
   } | null>(null);
+
+  const pulsePreview = (mode: 'replay' | 'peak', note?: string) => {
+    setLiveSignal((prev) => ({ nonce: (prev?.nonce ?? 0) + 1, mode, ...(note ? { note } : {}) }));
+  };
 
   useEffect(() => connectUiState(), []);
 
@@ -77,6 +82,7 @@ export function Studio() {
       >,
       label: preset.label,
     });
+    pulsePreview('replay', `Trying "${preset.label}"`);
     jumpTo('studio-preview-section');
   };
 
@@ -103,7 +109,7 @@ export function Studio() {
                 </Badge>
               </div>
               <p className="hidden text-xs text-muted-foreground sm:block">
-                Local WebGL transition workbench, schema v{preferences.schemaVersion}
+                Customize page transitions · 100% local on your device
               </p>
             </div>
           </div>
@@ -125,6 +131,18 @@ export function Studio() {
                 </a>
               ))}
             </nav>
+
+            {preferences.onboardingDismissed && (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                disabled={pending}
+                onClick={() => void update({ onboardingDismissed: false })}
+              >
+                Quick tour
+              </Button>
+            )}
 
             <Button
               type="button"
@@ -153,9 +171,10 @@ export function Studio() {
           dismissed={preferences.onboardingDismissed}
           onDismiss={() => void update({ onboardingDismissed: true })}
           onJumpTo={jumpTo}
+          onTryPreview={() => pulsePreview('replay', `Playing ${activeEffectMeta.name}`)}
         />
 
-        {/* Asymmetric Workbench Stage: effect selector rail + optical WebGL preview stage */}
+        {/* Asymmetric Workbench Stage: effect selector rail + live WebGL preview */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           <div id="studio-gallery-section" className="min-w-0 lg:col-span-4">
             <StudioEffectGallery
@@ -177,6 +196,7 @@ export function Studio() {
               onChangeTheme={setTheme}
               previewOverride={previewOverride}
               onClearOverride={() => setPreviewOverride(null)}
+              liveSignal={liveSignal}
             />
           </div>
         </div>
@@ -188,13 +208,19 @@ export function Studio() {
               effectName={activeEffectMeta.name}
               rawParams={activeParams}
               disabled={pending}
-              onChange={(nextParams) => {
+              onChange={(nextParams, changedLabel) => {
                 setPreviewOverride(null);
                 void update({ effectParameters: { [activeEffect]: nextParams } });
+                pulsePreview('peak', changedLabel);
               }}
               onReset={() => {
                 setPreviewOverride(null);
                 void resetEffectParameters(activeEffect);
+                pulsePreview('peak', 'Reset to balanced defaults');
+              }}
+              onPlayPreview={() => {
+                pulsePreview('replay', `Playing ${activeEffectMeta.name}`);
+                jumpTo('studio-preview-section');
               }}
             />
           </div>

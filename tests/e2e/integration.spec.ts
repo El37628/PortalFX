@@ -6,6 +6,7 @@ import {
   native,
   nativeFocus,
   nativeKeys,
+  openDetails,
   type ExtensionHarness,
 } from './support/extension';
 import { phaseArtifacts } from './support/evidence';
@@ -508,6 +509,7 @@ test.describe('production native browser integration', () => {
     const { context, worker, optionsUrl } = harness;
     const settings = await context.newPage();
     await settings.goto(optionsUrl);
+    await openDetails(settings, 'advanced-settings-details');
     await nativeFocus(settings);
     await settings.getByLabel('Arrival origin', { exact: true }).fill('http://localhost:4174');
     await settings.getByRole('button', { name: 'Allow arrival', exact: true }).click();

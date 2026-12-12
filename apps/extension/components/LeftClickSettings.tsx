@@ -185,7 +185,7 @@ export function LeftClickSettings({
       aria-label="Left-click transitions"
     >
       <label className="flex cursor-pointer items-center justify-between gap-3 text-xs font-medium text-foreground">
-        <span>Left-click effects (experimental)</span>
+        <span>Animate links automatically</span>
         <input
           type="checkbox"
           aria-label="Enable left-click effects"
@@ -196,11 +196,11 @@ export function LeftClickSettings({
       </label>
       <p className="text-[11px] leading-relaxed text-muted-foreground">
         {allSitesAllowed
-          ? 'Active automatically on every visited site (use Skip this site to disable a specific page). Escape cancels.'
-          : 'Enable once to animate links and URL route changes automatically across every visited site. Escape cancels.'}
+          ? 'Active automatically across websites (use Disable on a site if you want a page left untouched). Press Esc to cancel.'
+          : 'Turn on "Work on all websites" below to play transitions when clicking links or moving forward and back. Press Esc to cancel.'}
       </p>
       <label className="flex cursor-pointer items-center justify-between gap-3 text-xs font-medium text-foreground">
-        <span>All websites &amp; URL path changes</span>
+        <span>Work on all websites</span>
         <input
           type="checkbox"
           aria-label="Enable left-click on all websites"
@@ -219,6 +219,10 @@ export function LeftClickSettings({
       >
         {snapshotAllowed ? 'Disable left-click snapshots' : 'Allow left-click snapshots'}
       </Button>
+      <p className="text-[11px] leading-relaxed text-muted-foreground">
+        Optional: blends the clicked page frame smoothly into the outgoing transition (kept in
+        memory only).
+      </p>
       {snapshotPermission && !snapshotPreference && !allSitesPreference && (
         <Button
           type="button"
@@ -232,55 +236,64 @@ export function LeftClickSettings({
         </Button>
       )}
       {!origin && (
-        <form
-          className="flex flex-wrap gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void updateOrigin(input, true);
-          }}
+        <details
+          data-testid="left-click-origins-details"
+          open={preferences.leftClickOrigins.length > 0 ? true : undefined}
+          className="rounded-lg border border-border/70 bg-background/30 p-2.5"
         >
-          <Input
-            aria-label="Left-click origin"
-            placeholder="https://example.com"
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-            className="min-w-[160px] flex-1"
-          />
-          <Button
-            type="submit"
-            size="sm"
-            variant="outline"
-            disabled={pending || busy}
-            className="min-h-10"
-          >
-            Allow left-click site
-          </Button>
-        </form>
-      )}
-      {!origin && (
-        <ul aria-label="Left-click approved origins" className="space-y-2">
-          {preferences.leftClickOrigins.map((site) => (
-            <li
-              key={site}
-              className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/45 px-2.5 py-1.5 text-xs"
+          <summary className="cursor-pointer select-none text-[11px] font-medium text-muted-foreground hover:text-foreground">
+            Or allow specific websites one by one ({preferences.leftClickOrigins.length})
+          </summary>
+          <div className="mt-2.5 space-y-2.5">
+            <form
+              className="flex flex-wrap gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void updateOrigin(input, true);
+              }}
             >
-              <span className="min-w-0 truncate font-mono text-foreground">{site}</span>
+              <Input
+                aria-label="Left-click origin"
+                placeholder="https://example.com"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                className="min-w-[160px] flex-1"
+              />
               <Button
-                type="button"
+                type="submit"
                 size="sm"
-                variant="ghost"
+                variant="outline"
                 disabled={pending || busy}
-                onClick={() => void updateOrigin(site, false)}
+                className="min-h-10"
               >
-                Remove left-click site
+                Allow left-click site
               </Button>
-            </li>
-          ))}
-        </ul>
+            </form>
+            <ul aria-label="Left-click approved origins" className="space-y-2">
+              {preferences.leftClickOrigins.map((site) => (
+                <li
+                  key={site}
+                  className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/45 px-2.5 py-1.5 text-xs"
+                >
+                  <span className="min-w-0 truncate font-mono text-foreground">{site}</span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    disabled={pending || busy}
+                    onClick={() => void updateOrigin(site, false)}
+                  >
+                    Remove left-click site
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
       )}
       {!preferences.enabled && (
         <p className="text-xs text-muted-foreground">
-          The master switch is paused. Left-click effects are inactive.
+          PortalFX is currently paused. Turn it back on to play link transitions.
         </p>
       )}
       {notice && (

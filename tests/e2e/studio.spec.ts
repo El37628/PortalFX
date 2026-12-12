@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { MAX_PRESET_BYTES } from '@portalfx/contracts';
-import { launchExtension } from './support/extension';
+import { launchExtension, openDetails } from './support/extension';
 
 test('onboarding dismisses persistently and WebGL loads lazily only while visible', async () => {
   const { context, optionsUrl, worker } = await launchExtension();
@@ -11,6 +11,9 @@ test('onboarding dismisses persistently and WebGL loads lazily only while visibl
     await expect(
       page.getByRole('heading', { name: 'Get started in three local steps' }),
     ).toBeVisible();
+    // Interactive 3-step tour navigation before dismissing.
+    await page.getByRole('button', { name: 'Next step', exact: true }).click();
+    await expect(page.getByRole('heading', { name: /Choose manual or automatic/ })).toBeVisible();
     await page.getByRole('button', { name: 'Dismiss guide' }).click();
     await expect(
       page.getByRole('heading', { name: 'Get started in three local steps' }),
@@ -72,6 +75,8 @@ test('schema parameter editing, preset export/import preview, and strict bounds 
     await expect(page.getByRole('heading', { name: 'Black Hole parameters' })).toBeVisible();
 
     await page.getByLabel('Disk palette').selectOption('violet');
+    // Changing a look control immediately updates the live preview so users see what changed.
+    await expect(page.getByLabel('Live WebGL effect preview.')).toBeVisible();
     await page.getByLabel('Spiral dust particles').uncheck();
     await expect
       .poll(() =>
@@ -92,6 +97,7 @@ test('schema parameter editing, preset export/import preview, and strict bounds 
     await page.getByRole('button', { name: 'Save preset' }).click();
     await expect(page.getByText('Saved presets (1/32)')).toBeVisible();
 
+    await openDetails(page, 'preset-json-details');
     await page.getByRole('button', { name: 'Export JSON' }).click();
     const exported = await page.getByLabel('Exported preset JSON').inputValue();
     expect(JSON.parse(exported)).toMatchObject({
@@ -193,6 +199,7 @@ test('popup stays lightweight, keyboard-accessible, and updates settings cleanly
     expect(overflow).toBe(false);
 
     // Invalid permission origin is rejected without adding any scripts.
+    await openDetails(studio, 'advanced-settings-details');
     await studio.locator('#origin').fill('not-an-origin');
     await studio.getByRole('button', { name: 'Allow arrival' }).click();
     await expect(studio.getByText('Enter a clean http:// or https:// origin.')).toBeVisible();

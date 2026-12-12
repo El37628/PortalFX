@@ -1,6 +1,8 @@
 import {
+  defaultEffectParams,
   effectParameterDescriptors,
   parseEffectParams,
+  starterPresets,
   type EffectId,
   type ParameterDescriptor,
 } from '@portalfx/contracts';
@@ -11,8 +13,9 @@ export interface StudioParameterInspectorProps {
   effectName: string;
   rawParams: Record<string, number | boolean | string> | undefined;
   disabled?: boolean;
-  onChange(nextParams: Record<string, number | boolean | string>): void;
+  onChange(nextParams: Record<string, number | boolean | string>, changedLabel?: string): void;
   onReset(): void;
+  onPlayPreview?(): void;
 }
 
 function ParameterRow({
@@ -30,14 +33,17 @@ function ParameterRow({
 
   if (descriptor.type === 'number') {
     const num = typeof value === 'number' ? value : descriptor.defaultValue;
+    const pct = Math.round(
+      ((num - descriptor.min) / Math.max(descriptor.max - descriptor.min, 0.0001)) * 100,
+    );
     return (
-      <div className="pfx-inset-well flex flex-col justify-between gap-2.5 rounded-xl border border-border/80 p-3.5">
+      <div className="pfx-inset-well flex flex-col justify-between gap-2 rounded-xl border border-border/80 p-3.5">
         <div className="flex items-center justify-between gap-2">
           <label htmlFor={inputId} className="text-xs font-medium text-foreground">
             {descriptor.label}
           </label>
-          <span className="rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-xs tabular-nums text-primary">
-            {num}
+          <span className="rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[11px] tabular-nums text-primary">
+            {pct}%
           </span>
         </div>
         <input
@@ -51,6 +57,10 @@ function ParameterRow({
           onChange={(event) => onUpdate(Number(event.target.value))}
           className="w-full"
         />
+        <div className="flex items-center justify-between text-[10px] text-muted-foreground/75">
+          <span>Subtle</span>
+          <span>Strong</span>
+        </div>
         <p className="text-[11px] leading-relaxed text-muted-foreground">
           {descriptor.description}
         </p>
@@ -116,12 +126,18 @@ export function StudioParameterInspector({
   disabled,
   onChange,
   onReset,
+  onPlayPreview,
 }: StudioParameterInspectorProps) {
   const descriptors = effectParameterDescriptors[effectId];
   const resolved = parseEffectParams(effectId, rawParams ?? {}) as Record<
     string,
     number | boolean | string
   >;
+  const defaultsForEffect = defaultEffectParams(effectId) as Record<
+    string,
+    number | boolean | string
+  >;
+  const effectStarters = starterPresets.filter((preset) => preset.effectId === effectId);
 
   return (
     <Card aria-labelledby="studio-params-heading" className="space-y-4 p-5">
@@ -131,12 +147,53 @@ export function StudioParameterInspector({
             {effectName} parameters
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Generated from strict effect schemas. Changes save immediately and sync to preview.
+            Pick a quick style or move any slider — the preview above updates automatically so you
+            see what changed right away.
           </p>
         </div>
-        <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={onReset}>
-          Reset defaults
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {onPlayPreview && (
+            <Button type="button" size="sm" variant="outline" onClick={onPlayPreview}>
+              Play animation
+            </Button>
+          )}
+          <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={onReset}>
+            Reset defaults
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-[11px] font-medium text-muted-foreground">Quick styles:</span>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={disabled}
+          onClick={() => onChange(defaultsForEffect, `${effectName}: Balanced default`)}
+        >
+          Balanced
         </Button>
+        {effectStarters.map((preset) => (
+          <Button
+            key={preset.label}
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            onClick={() =>
+              onChange(
+                parseEffectParams(effectId, preset.params) as Record<
+                  string,
+                  number | boolean | string
+                >,
+                preset.label,
+              )
+            }
+          >
+            {preset.label}
+          </Button>
+        ))}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -151,7 +208,7 @@ export function StudioParameterInspector({
                 ...resolved,
                 [descriptor.key]: next,
               }) as Record<string, number | boolean | string>;
-              onChange(updated);
+              onChange(updated, `Updated ${descriptor.label}`);
             }}
           />
         ))}

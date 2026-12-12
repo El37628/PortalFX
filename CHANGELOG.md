@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 — 12 December 2026 — local release candidate
+
+Release `1.3.0` redesigns PortalFX Studio and the toolbar popup into an approachable, consumer-friendly interface without sacrificing developer controls:
+
+- **Interactive 3-step Quick Tour:** Added a tabbed guided tour (`01 Pick & preview`, `02 How it plays`, `03 Make it yours`) with a direct **Try live preview** trigger and a **Quick tour** button in the top bar to reopen anytime.
+- **Instant live preview feedback & Quick Styles:** Adjusting any effect slider, toggle, or palette in Studio now automatically reveals the updated transition at peak impact, paired with 1-click **Quick styles** pills, `0%–100%` slider badges (`Subtle` ↔ `Strong`), and a **Play animation** button.
+- **Plain-English copy & collapsed developer panels:** Rewrote technical parameter labels (`Horizon radius` → `Center size`, `Chroma shift` → `Color split`, `Caustics` → `Water shimmer`, `Duration` → `Animation speed` in seconds, etc.), organized presets cleanly per effect with a filter toggle, moved JSON import/export, preview phase/sharpness/VRAM stats, per-origin left-click forms, arrival grants, and runtime diagnostics into collapsible advanced drawers, and simplified Popup terminology (`Graphics: Auto / Fast / Balanced / Ultra`, `Sound effects`).
+- **Packaging & media:** Built deterministic `portalfx-1.3.0-chrome.zip`, synchronized `site/privacy.html` & `apps/extension/public/privacy.html`, and updated store media under `assets/release/1.3.0/`.
+
 ## 1.2.0 — 11 December 2026 — local release candidate
 
 Release `1.2.0` delivers Phase 8 expansions (#1–#4) alongside an upgraded 6-effect Studio gallery and local release package:

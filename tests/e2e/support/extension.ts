@@ -15,6 +15,12 @@ export function nativeKeys(...keys: string[]) {
   execFileSync('xdotool', ['key', '--clearmodifiers', ...keys]);
 }
 
+export async function openDetails(page: Page, testId: string): Promise<void> {
+  const details = page.getByTestId(testId);
+  const isOpen = await details.evaluate((el) => (el as HTMLDetailsElement).open);
+  if (!isOpen) await details.locator('> summary').click();
+}
+
 export async function nativeFocus(page: Page) {
   await page.bringToFront();
   const title = await page.title();
@@ -101,6 +107,7 @@ export async function launchExtension(
     const page = await context.newPage();
     await page.goto(optionsUrl);
     await expect(page.locator('#enabled')).toBeEnabled();
+    await openDetails(page, 'advanced-settings-details');
     await page.getByRole('button', { name: 'Refresh diagnostics' }).click();
     await expect(page.locator('#enabled')).toBeEnabled();
     const text = await page.locator('#diagnostics').textContent();
@@ -109,6 +116,7 @@ export async function launchExtension(
   }
   async function grantArrival(page: Page, origin: string) {
     await page.goto(optionsUrl);
+    await openDetails(page, 'advanced-settings-details');
     await nativeFocus(page);
     await page.locator('#origin').fill(origin);
     await page.getByRole('button', { name: 'Allow arrival', exact: true }).click();
@@ -121,6 +129,7 @@ export async function launchExtension(
     await expect(page.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
     await page.getByLabel('Enable left-click effects', { exact: true }).check();
     await expect(page.getByLabel('Enable left-click effects', { exact: true })).toBeEnabled();
+    await openDetails(page, 'left-click-origins-details');
     await nativeFocus(page);
     await page.getByRole('textbox', { name: 'Left-click origin', exact: true }).fill(origin);
     await page.getByRole('button', { name: 'Allow left-click site', exact: true }).click();
