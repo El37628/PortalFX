@@ -29,34 +29,42 @@ export const blackHoleFragment = `${fragmentOutput}
     float maxCorner = length(max(origin, vec2(1.0) - origin) * vec2(aspect, 1.0)) + 0.15;
 
     if (stage == 1) {
-      // Arrival: ease-out dark singularity opens with layered warm/cyan Doppler photon ring.
-      float rawEase = smoothstep(0.0, 0.92, progress);
-      float openEase = 1.0 - pow(1.0 - rawEase, 2.15);
-      float openRadius = mix(0.015, maxCorner * 1.14, openEase);
-      float rimWidth = mix(0.036, 0.092, sin(progress * FX_PI));
+      // Arrival: 100% opaque singularity veil opens along the timeline with a feathered Doppler photon ring.
+      float clamped = clamp(progress, 0.0, 1.0);
+      float t = smoothstep(0.0, 0.94, clamped);
+      float openRadius = mix(-0.08, maxCorner * 1.18, t);
+      float rimWidth = mix(0.036, 0.092, sin(clamped * FX_PI));
+      float noiseScale = smoothstep(0.0, 0.08, clamped);
       float noiseJit = abs(r - openRadius) < 0.22
-        ? (fxFbm(p * 11.5 + vec2(time * 0.55, -time * 0.38), seed) - 0.5) * 0.036 * (1.0 - progress * 0.45)
+        ? (fxFbm(p * 11.5 + vec2(time * 0.55, -time * 0.38), seed) - 0.5) * 0.036 * (1.0 - clamped * 0.45) * noiseScale
         : 0.0;
       float distFromRim = r + noiseJit - openRadius;
-      float veilMask = smoothstep(-0.026, 0.066, distFromRim);
+      float feather = mix(0.045, 0.11, sin(clamped * FX_PI));
+      float veilMask = smoothstep(-feather * 0.55, feather * 0.85, distFromRim);
       float rimBand = exp(-abs(distFromRim) / max(rimWidth * 0.27, 0.006));
       float outerCorona = exp(-max(distFromRim, 0.0) / max(rimWidth * 0.52, 0.012)) * smoothstep(-0.04, 0.02, distFromRim);
       float innerSpark = exp(-abs(distFromRim - 0.007) / 0.0075);
       float theta = atan(p.y, p.x);
       vec2 radialDir = vec2(cos(theta), sin(theta));
-      vec2 streakCoord = fxRot(swirl * 1.15 * (1.0 - progress) + time * 1.25) * radialDir * (2.3 + r * 3.1);
+      vec2 streakCoord = fxRot(swirl * 1.15 * (1.0 - clamped) + time * 1.25) * radialDir * (2.3 + r * 3.1);
       float streak = (rimBand + outerCorona > 0.01)
         ? 0.58 + 0.42 * fxRidgeFbm(streakCoord + vec2(r * 5.2 - time * 1.65), seed + 7.0)
         : 0.58;
-      float dopplerArc = pow(0.5 + 0.5 * cos(theta + 0.65 - progress * 0.9), 1.35);
-      float fadeOut = 1.0 - smoothstep(0.8, 1.0, progress);
+      float dopplerArc = pow(0.5 + 0.5 * cos(theta + 0.65 - clamped * 0.9), 1.35);
+      float rimFade = smoothstep(0.0, 0.08, clamped) * (1.0 - smoothstep(0.86, 1.0, clamped));
+
+      if (veilMask <= 0.001 && rimFade <= 0.001) {
+        gl_FragColor = vec4(0.0);
+        #include <colorspace_fragment>
+        return;
+      }
 
       vec3 veilColor = vec3(0.008, 0.012, 0.022);
       vec3 warmRim = mix(colorMid, colorCore, clamp(rimBand * 0.88, 0.0, 1.0)) * (rimBand * 0.96 + outerCorona * 0.34) * streak * mix(0.75, 1.18, dopplerArc);
       vec3 blueRim = colorEdge * (innerSpark * 0.85 + rimBand * 0.16 * (1.0 - dopplerArc));
       vec3 rimColor = (warmRim + blueRim) / (vec3(1.0) + (warmRim + blueRim) * 0.32);
-      vec3 finalRgb = veilColor * veilMask + rimColor * fadeOut;
-      float finalAlpha = clamp(max(veilMask * fadeOut * 0.96, max(rimBand, outerCorona * 0.55) * fadeOut * 0.9), 0.0, 1.0);
+      vec3 finalRgb = veilColor * veilMask + rimColor * rimFade;
+      float finalAlpha = clamp(max(veilMask, max(rimBand, outerCorona * 0.55) * rimFade * 0.92), 0.0, 1.0);
       gl_FragColor = vec4(finalRgb, finalAlpha);
       #include <colorspace_fragment>
       return;

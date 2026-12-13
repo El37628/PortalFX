@@ -19,6 +19,11 @@ import { buildVoronoiFracture } from './fracture';
 import { ShatterSimulation } from './physics';
 import { shatterBackdropFragment, shatterFragmentShader, shatterVertexShader } from './shaders';
 
+function smoothstep01(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 export const realityShatterEffect: RuntimeDefinition<ThreeStage> = {
   id: 'reality-shatter',
   stages: ['in-place', 'outgoing', 'arrival'],
@@ -146,17 +151,22 @@ export const realityShatterEffect: RuntimeDefinition<ThreeStage> = {
         material.uniforms['progress']!.value = frame.progress;
         material.uniforms['aspect']!.value = stage.aspect;
 
-        const activeInPlace = frame.progress > 0.0005 && frame.progress < 0.9995;
+        const p = Math.max(0, Math.min(1, frame.progress));
+        const activeInPlace = p > 0.0005 && p < 0.9995;
+        const arrivalEnvelope = smoothstep01(0, 0.06, p) * (1 - smoothstep01(0.84, 1, p));
         const activeNonZero =
-          request.stage === 'arrival' ||
-          (request.stage === 'in-place' ? activeInPlace : frame.progress > 0.0005);
+          request.stage === 'arrival'
+            ? arrivalEnvelope > 0.002
+            : request.stage === 'in-place'
+              ? activeInPlace
+              : p > 0.0005;
 
         if (backdropMesh && backdropMaterial) {
           const backdropAlpha = !activeNonZero
             ? 0
             : request.stage === 'in-place'
-              ? Math.min(1, Math.sin(Math.PI * frame.progress) * 3.2)
-              : Math.min(1, frame.progress * 5.0);
+              ? Math.min(1, Math.sin(Math.PI * p) * 3.2)
+              : Math.min(1, p * 5.0);
           backdropMesh.visible = backdropAlpha > 0.002;
           backdropMaterial.uniforms['opacity']!.value = backdropAlpha;
           backdropMaterial.uniforms['aspect']!.value = stage.aspect;
@@ -164,8 +174,10 @@ export const realityShatterEffect: RuntimeDefinition<ThreeStage> = {
 
         const bloomAmp =
           request.stage === 'in-place'
-            ? Math.sin(Math.PI * frame.progress)
-            : 1 - Math.max(0, (frame.progress - 0.78) / 0.22);
+            ? Math.sin(Math.PI * p)
+            : request.stage === 'arrival'
+              ? arrivalEnvelope
+              : 1 - Math.max(0, (p - 0.78) / 0.22);
         stage.postOrigin = request.originUv;
         stage.postTime = frame.elapsedMs / 1000;
         stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, bloomAmp) * 0.45 : 0;

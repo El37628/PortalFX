@@ -20,6 +20,11 @@ const PALETTES = {
   },
 } as const;
 
+function smoothstep01(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 export const liquidMercuryEffect: RuntimeDefinition<ThreeStage> = {
   id: 'liquid-mercury',
   stages: ['in-place', 'outgoing', 'arrival'],
@@ -75,16 +80,21 @@ export const liquidMercuryEffect: RuntimeDefinition<ThreeStage> = {
         material.uniforms['progress']!.value = frame.progress;
         material.uniforms['time']!.value = frame.elapsedMs / 1000;
         material.uniforms['aspect']!.value = stage.aspect;
+        const p = Math.max(0, Math.min(1, frame.progress));
+        const arrivalEnvelope = smoothstep01(0, 0.06, p) * (1 - smoothstep01(0.86, 1, p));
         const curve =
           request.stage === 'in-place'
-            ? Math.sin(Math.PI * frame.progress) ** 1.15
+            ? Math.sin(Math.PI * p) ** 1.15
             : request.stage === 'arrival'
-              ? 1 - Math.max(0, (frame.progress - 0.6) / 0.4)
-              : Math.min(1, frame.progress * 1.3);
-        const activeInPlace = frame.progress > 0.0005 && frame.progress < 0.9995;
+              ? arrivalEnvelope
+              : Math.min(1, p * 1.3);
+        const activeInPlace = p > 0.0005 && p < 0.9995;
         const activeNonZero =
-          request.stage === 'arrival' ||
-          (request.stage === 'in-place' ? activeInPlace : frame.progress > 0.0005);
+          request.stage === 'arrival'
+            ? arrivalEnvelope > 0.002
+            : request.stage === 'in-place'
+              ? activeInPlace
+              : p > 0.0005;
         stage.postOrigin = request.originUv;
         stage.postTime = frame.elapsedMs / 1000;
         stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, curve) * 0.42 : 0;

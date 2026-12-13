@@ -44,6 +44,11 @@ const EMBER_CAPS = {
   high: 1800,
 } as const;
 
+function smoothstep01(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 function createEmbers(
   stage: ThreeStage,
   resources: ResourceScope,
@@ -188,20 +193,27 @@ export const emberBurnEffect: RuntimeDefinition<ThreeStage> = {
             Math.max(request.originUv[0], 1 - request.originUv[0]) * stage.aspect,
             Math.max(request.originUv[1], 1 - request.originUv[1]),
           ) + 0.25;
+        const p = Math.max(0, Math.min(1, frame.progress));
+        const arrivalEnvelope = smoothstep01(0, 0.06, p) * (1 - smoothstep01(0.86, 1, p));
         const curve =
           request.stage === 'in-place'
-            ? Math.sin(Math.PI * frame.progress) ** 1.1
+            ? Math.sin(Math.PI * p) ** 1.1
             : request.stage === 'arrival'
-              ? 1 - Math.max(0, (frame.progress - 0.65) / 0.35)
-              : Math.min(1, frame.progress * 1.25);
+              ? arrivalEnvelope
+              : Math.min(1, p * 1.25);
         const frontR =
-          request.stage === 'in-place'
-            ? maxCorner * 0.58 * curve
-            : maxCorner * 1.15 * frame.progress;
-        const activeInPlace = frame.progress > 0.0005 && frame.progress < 0.9995;
+          request.stage === 'arrival'
+            ? Math.max(0.02, -0.1 + (maxCorner * 1.28 + 0.1) * smoothstep01(0, 0.94, p))
+            : request.stage === 'in-place'
+              ? maxCorner * 0.58 * curve
+              : maxCorner * 1.15 * p;
+        const activeInPlace = p > 0.0005 && p < 0.9995;
         const activeNonZero =
-          request.stage === 'arrival' ||
-          (request.stage === 'in-place' ? activeInPlace : frame.progress > 0.0005);
+          request.stage === 'arrival'
+            ? arrivalEnvelope > 0.002
+            : request.stage === 'in-place'
+              ? activeInPlace
+              : p > 0.0005;
         stage.postOrigin = request.originUv;
         stage.postTime = frame.elapsedMs / 1000;
         stage.postGain = request.params.bloom && activeNonZero ? Math.max(0, curve) * 0.46 : 0;

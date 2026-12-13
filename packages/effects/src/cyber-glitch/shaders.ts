@@ -27,29 +27,35 @@ export const cyberGlitchFragment = `${fragmentOutput}
   void main() {
     float p = clamp(progress, 0.0, 1.0);
     if (stage == 1) {
-      // Arrival: horizontal digital lock-in bars sweep open to reveal the live destination.
-      float ease = 1.0 - pow(1.0 - smoothstep(0.0, 0.92, p), 2.1);
-      float rowId = floor(vUv.y * sliceDensity);
-      float rowRand = fxHash(vec2(rowId, floor(time * 22.0)), seed * 0.01);
-      float rowLag = fxHash(vec2(rowId, seed * 0.13), seed) * 0.35;
-      float bandProgress = clamp((ease - rowLag * 0.45) / max(1.0 - rowLag * 0.45, 0.01), 0.0, 1.0);
-      float fadeEnd = 1.0 - smoothstep(0.78, 1.0, p);
-      if (fadeEnd <= 0.002) {
+      // Arrival: 100% opaque scanline curtain sweeps open per row to reveal the live destination.
+      if (p >= 0.999) {
         gl_FragColor = vec4(0.0);
         #include <colorspace_fragment>
         return;
       }
+      float t = smoothstep(0.0, 0.92, p);
+      float rowId = floor(vUv.y * sliceDensity);
+      float rowRand = fxHash(vec2(rowId, floor(time * 22.0)), seed * 0.01);
+      float rowLag = fxHash(vec2(rowId, seed * 0.13), seed) * 0.34;
+      float bandT = clamp((t - rowLag * 0.45) / max(1.0 - rowLag * 0.45, 0.01), 0.0, 1.0);
+      float bandProgress = mix(-0.08, 1.14, bandT);
+      float rimFade = smoothstep(0.0, 0.06, p) * (1.0 - smoothstep(0.86, 1.0, p));
       float sweepX = direction > 0.0 ? vUv.x : (1.0 - vUv.x);
       float frontDist = sweepX - bandProgress;
-      float veilMask = smoothstep(-0.04, 0.05, frontDist);
-      float lockEdge = exp(-abs(frontDist) / 0.022) * (1.0 - p * 0.65);
+      float veilMask = smoothstep(-0.045, 0.055, frontDist);
+      if (veilMask <= 0.001 && rimFade <= 0.001) {
+        gl_FragColor = vec4(0.0);
+        #include <colorspace_fragment>
+        return;
+      }
+      float lockEdge = exp(-abs(frontDist) / 0.022) * (1.0 - p * 0.45);
       float scan = 1.0 - scanlines * 0.28 * (0.5 + 0.5 * sin(vUv.y * 260.0));
       float noiseBar = step(0.84, rowRand) * lockEdge;
       vec3 sweepGlow = (colorPrimary * lockEdge * 1.15 + colorSecondary * noiseBar * 0.9) * intensity;
       sweepGlow = sweepGlow / (vec3(1.0) + sweepGlow * 0.32);
       vec3 darkBg = vec3(0.012, 0.018, 0.032) * scan;
-      vec3 rgb = darkBg * veilMask + sweepGlow * fadeEnd;
-      float alpha = clamp(max(veilMask * fadeEnd * 0.92, lockEdge * fadeEnd * 0.95), 0.0, 1.0);
+      vec3 rgb = darkBg * veilMask + sweepGlow * rimFade;
+      float alpha = clamp(max(veilMask, lockEdge * rimFade * 0.95), 0.0, 1.0);
       gl_FragColor = vec4(rgb, alpha);
       #include <colorspace_fragment>
       return;

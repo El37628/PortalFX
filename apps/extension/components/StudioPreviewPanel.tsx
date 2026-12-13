@@ -298,9 +298,18 @@ export function StudioPreviewPanel({
         <canvas
           ref={staticCanvasRef}
           aria-label="Original synthetic sample page. No real browsing data."
-          className={`h-full w-full object-cover ${liveActive ? 'hidden' : 'block'}`}
+          className={`h-full w-full object-cover ${liveActive && stage !== 'arrival' ? 'hidden' : 'block'}`}
         />
-        <div ref={liveHostRef} className={`h-full w-full ${liveActive ? 'block' : 'hidden'}`} />
+        <div
+          ref={liveHostRef}
+          className={
+            liveActive
+              ? stage === 'arrival'
+                ? 'pointer-events-none absolute inset-0 block'
+                : 'block h-full w-full'
+              : 'hidden'
+          }
+        />
         {!liveActive && (
           <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center">
             <span className="rounded-full border border-white/15 bg-background/85 px-3 py-1 text-center text-[11px] font-medium text-foreground shadow-lg backdrop-blur-md">

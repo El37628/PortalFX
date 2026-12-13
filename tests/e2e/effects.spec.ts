@@ -101,13 +101,20 @@ test.describe('Phase 3 flagship effects in standalone playground', () => {
         path: path.join(artifactDir, `${effectId}-outgoing-100.png`),
       });
 
-      // Arrival stage reveal snapshot
+      // Arrival stage progressive reveal snapshots (opaque t=0 -> mid frontier -> cleared t=100%)
       await page.getByLabel('Stage', { exact: true }).selectOption('arrival');
       await expect.poll(async () => (await metrics(page)).state).toBe('paused');
+      await seek(page, 0);
+      const arrival000 = await page.getByTestId('engine-viewport').screenshot();
       await seek(page, 600);
-      await page.getByTestId('engine-viewport').screenshot({
+      const arrival040 = await page.getByTestId('engine-viewport').screenshot({
         path: path.join(artifactDir, `${effectId}-arrival-040.png`),
       });
+      await seek(page, 1500);
+      const arrival100 = await page.getByTestId('engine-viewport').screenshot();
+      expect(arrival000.equals(arrival040)).toBe(false);
+      expect(arrival040.equals(arrival100)).toBe(false);
+      expect(arrival000.equals(arrival100)).toBe(false);
 
       // Low-tier fallback plays & cancels cleanly with zero retained resources
       await page.getByLabel('Stage', { exact: true }).selectOption('in-place');

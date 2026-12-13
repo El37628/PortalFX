@@ -1,8 +1,8 @@
 {
   "version": "1.3.0",
   "archive": "/home/findteam/portalfx/apps/extension/.output/portalfx-1.3.0-chrome.zip",
-  "bytes": 585649,
-  "zipSha256": "9551e1c45ec06dcf8086c3e8ba065267492a2b9fb64f768d26cecd48f9d3c3a9",
+  "bytes": 587189,
+  "zipSha256": "a802f42d90cec619eac47b261894a5d812c12be006684fb58011d7a7af262c7a",
   "manifestVersion": "1.3.0",
   "localCandidateAudit": "passed",
   "reproducibleArchive": true,

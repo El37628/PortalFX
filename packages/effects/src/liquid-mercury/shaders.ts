@@ -40,23 +40,35 @@ export const liquidMercuryFragment = `${fragmentOutput}
     float maxCorner = length(max(origin, vec2(1.0) - origin) * vec2(aspect, 1.0)) + 0.2;
 
     if (stage == 1) {
-      float fadeOut = 1.0 - smoothstep(0.82, 1.0, clamped);
-      if (fadeOut <= 0.002) {
+      if (clamped >= 0.999) {
         gl_FragColor = vec4(0.0);
         #include <colorspace_fragment>
         return;
       }
-      float openEase = 1.0 - pow(1.0 - smoothstep(0.0, 0.92, clamped), 2.1);
-      float frontR = mix(0.01, maxCorner * 1.15, openEase);
+      float t = smoothstep(0.0, 0.94, clamped);
+      float frontR = mix(-0.10, maxCorner * 1.24, t);
       float ringDist = r - frontR;
-      float veilMask = smoothstep(-0.045, 0.05, ringDist);
-      float wave = sin(r * frequency * 1.9 - time * 10.5 * direction) * exp(-abs(ringDist) * 8.5);
-      float crest = pow(max(0.0, wave), 3.0);
+      float feather = mix(0.04, 0.09, sin(clamped * FX_PI));
+      float veilMask = smoothstep(-feather * 0.55, feather * 0.8, ringDist);
+      float rimFade = smoothstep(0.0, 0.06, clamped) * (1.0 - smoothstep(0.86, 1.0, clamped));
+      if (veilMask <= 0.001 && rimFade <= 0.001) {
+        gl_FragColor = vec4(0.0);
+        #include <colorspace_fragment>
+        return;
+      }
+      float envFactor = rimFade;
+      float wave = sin(r * frequency * 1.9 - time * 10.5 * direction) * exp(-max(ringDist, 0.0) * 3.5);
+      float dWave = cos(r * frequency * 1.9 - time * 10.5 * direction) * exp(-max(ringDist, 0.0) * 3.5);
+      vec2 radial = r > 0.0005 ? p / r : vec2(0.0, 1.0);
+      vec3 N = normalize(vec3(-radial * dWave * 0.24 * amplitude * envFactor, 1.0));
+      vec3 R = reflect(vec3(0.0, 0.0, -1.0), N);
+      vec3 studioEnv = sampleStudioEnv(R);
+      float crest = pow(max(0.0, wave), 3.0) * exp(-abs(ringDist) * 5.0);
       float rimBand = exp(-abs(ringDist) / 0.03);
-      vec3 metalColor = mix(colorBase, colorHighlight, clamp(crest * 0.9 + rimBand * 0.45, 0.0, 1.0));
-      vec3 spec = metalColor * (rimBand * 0.92 + crest * 0.75 * float(caustics));
-      vec3 rgb = mix(colorBase * 0.25, metalColor * 0.65, rimBand) * veilMask + spec * fadeOut;
-      float alpha = clamp(max(veilMask * fadeOut * 0.92, rimBand * fadeOut * 0.94), 0.0, 1.0);
+      vec3 metalColor = mix(colorBase * 0.35 + studioEnv * 0.45, colorHighlight, clamp(crest * 0.85 + rimBand * 0.4, 0.0, 1.0));
+      vec3 spec = mix(metalColor, colorHighlight, 0.45) * (rimBand * 0.92 + crest * 0.75 * float(caustics));
+      vec3 rgb = mix(colorBase * 0.22 + studioEnv * 0.35, metalColor * 0.65, rimBand) * veilMask + spec * rimFade;
+      float alpha = clamp(max(veilMask, rimBand * rimFade * 0.95), 0.0, 1.0);
       gl_FragColor = vec4(rgb, alpha);
       #include <colorspace_fragment>
       return;

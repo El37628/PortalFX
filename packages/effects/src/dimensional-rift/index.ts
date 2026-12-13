@@ -44,6 +44,11 @@ const SPARK_TIER_CAPS = {
   high: 2000,
 } as const;
 
+function smoothstep01(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 function sampleSpineContour(
   shape: RiftShape,
   u: number,
@@ -266,26 +271,29 @@ export const dimensionalRiftEffect: RuntimeDefinition<ThreeStage> = {
         material.uniforms['time']!.value = frame.elapsedMs / 1000;
         material.uniforms['aspect']!.value = stage.aspect;
 
+        const p = Math.max(0, Math.min(1, frame.progress));
+        const arrivalEnvelope = smoothstep01(0, 0.08, p) * (1 - smoothstep01(0.86, 1, p));
         const openDrive =
           request.stage === 'in-place'
-            ? Math.sin(Math.PI * frame.progress) ** 1.15
+            ? Math.sin(Math.PI * p) ** 1.15
             : request.stage === 'arrival'
-              ? 1 - Math.max(0, (frame.progress - 0.72) / 0.28)
-              : Math.min(1, frame.progress * 1.45) *
-                (1 - Math.max(0, (frame.progress - 0.85) / 0.15));
+              ? arrivalEnvelope
+              : Math.min(1, p * 1.45) * (1 - Math.max(0, (p - 0.85) / 0.15));
 
-        const activeInPlace = frame.progress > 0.0005 && frame.progress < 0.9995;
+        const activeInPlace = p > 0.0005 && p < 0.9995;
         const activeNonZero =
-          request.stage === 'arrival' ||
-          (request.stage === 'in-place' ? activeInPlace : frame.progress > 0.0005);
+          request.stage === 'arrival'
+            ? arrivalEnvelope > 0.002
+            : request.stage === 'in-place'
+              ? activeInPlace
+              : p > 0.0005;
         const sparkAmp = activeNonZero ? Math.max(0, openDrive) * 0.92 : 0;
-        const openRatio = Math.min(1, frame.progress / 0.9);
         const contourScale =
           request.stage === 'arrival'
-            ? 0.32 + 1.55 * Math.pow(openRatio, 0.85)
+            ? 0.08 + 1.65 * smoothstep01(0, 0.94, p)
             : request.stage === 'in-place'
               ? 0.22 + 0.62 * openDrive
-              : 0.24 + 1.1 * frame.progress;
+              : 0.24 + 1.1 * p;
 
         stage.postOrigin = request.originUv;
         stage.postTime = frame.elapsedMs / 1000;

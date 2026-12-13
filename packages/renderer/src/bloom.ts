@@ -160,7 +160,7 @@ export class SelectiveBloom implements Disposable {
         glslVersion: GLSL3,
         depthTest: false,
         depthWrite: false,
-        transparent: true,
+        transparent: false,
         uniforms: {
           image: { value: this.target.texture },
           halfBloom: { value: this.half.texture },
@@ -205,16 +205,25 @@ export class SelectiveBloom implements Disposable {
           vec3 bQuarter = texture(quarterBloom, clamp(vUv, vec2(0.001), vec2(0.999))).rgb;
           vec3 halo = bHalf * 0.62 + bQuarter * 0.92;
 
-          // Subtle cinematic vignette anchored on effect origin + dark-void anti-banding dither
+          float baseAlpha = clamp(c.a, 0.0, 1.0);
+          float haloAlpha = clamp(dot(halo, vec3(0.3333)) * gain * 0.42, 0.0, 1.0);
+          float outAlpha = clamp(baseAlpha + haloAlpha * (1.0 - baseAlpha), 0.0, 1.0);
+          if (outAlpha <= 0.001) {
+            gl_FragColor = vec4(0.0);
+            #include <colorspace_fragment>
+            return;
+          }
+
+          // Un-premultiply before vignette/dither so revealed transparent regions stay 100% clear.
+          vec3 straightBase = baseAlpha > 0.001 ? c.rgb / baseAlpha : vec3(0.0);
           float vigDist = length(vUv - origin);
           float vignette = 1.0 - smoothstep(0.35, 1.18, vigDist) * 0.14 * gain;
-          float shadowMask = 1.0 - smoothstep(0.04, 0.42, dot(c.rgb, vec3(0.3333)));
-          float dither = hashGrain(vUv * 640.0, time) * 0.008 * gain * shadowMask;
+          float shadowMask = 1.0 - smoothstep(0.04, 0.42, dot(straightBase, vec3(0.3333)));
+          float dither = hashGrain(vUv * 640.0, time) * 0.008 * gain * shadowMask * baseAlpha;
 
-          vec3 hdr = max(c.rgb * vignette + halo * gain * 1.18 + vec3(dither), vec3(0.0));
-          vec3 rgb = filmicShoulder(hdr);
-          float haloAlpha = dot(halo, vec3(0.3333)) * gain * 0.42;
-          gl_FragColor = vec4(rgb, clamp(c.a + haloAlpha, 0.0, 1.0));
+          vec3 premulHdr = max(straightBase * vignette + vec3(dither), vec3(0.0)) * baseAlpha + halo * gain * 1.18;
+          vec3 rgb = filmicShoulder(premulHdr);
+          gl_FragColor = vec4(rgb, outAlpha);
           #include <colorspace_fragment>
         }`,
       }),

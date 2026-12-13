@@ -1,37 +1,37 @@
 {
   "node": "v22.20.0",
   "frozenOfflineInstall": true,
-  "zipSha256": "9551e1c45ec06dcf8086c3e8ba065267492a2b9fb64f768d26cecd48f9d3c3a9",
+  "zipSha256": "a802f42d90cec619eac47b261894a5d812c12be006684fb58011d7a7af262c7a",
   "outputs": {
     "apps/extension/.output/chrome-mv3": {
-      "assets/LeftClickSettings-KiOsOOUz.css": "a2ecdb34771f21f58440f9b4b5eee66c6562487916e6b5a9dd989d89ad76f365",
+      "assets/LeftClickSettings-BTdEWF58.css": "5914b5b6c7ccf280acdb0c2d9d04966fb84ea81228ec2bc4df7875c7ba8b2ad9",
       "background.js": "c44f03f92b34362202ce227189fe2569f9fda86ff5e0b919264a0dcef6ecd99a",
-      "chunks/LeftClickSettings-D-k7CjMP.js": "b58384a6a35a29adea08c928d63e4df271a59cd4f287123163bfdb1199960842",
-      "chunks/options-Cqz3bujU.js": "4a18c6f0343b6f15fc7a6f4aebfe736864b7ecb512ace8a3bd442ba027a6e880",
-      "chunks/popup-J7cUHQZq.js": "722869632e1af033223be12f9fe1c0e2c16b272a5591e49d91e331ff7c8bc1b9",
-      "chunks/studio-preview-CHET4UL8.js": "fd4665bff461750ef057ae1f9f75b0893996ad4e8f07f818f5de7567518c119a",
+      "chunks/LeftClickSettings-D5V0c31b.js": "b58384a6a35a29adea08c928d63e4df271a59cd4f287123163bfdb1199960842",
+      "chunks/options-CnOBKPL9.js": "64c31f8b97dd985128bec1d4daa6a39ef98a81468eac5d05cfb9568afcea9c48",
+      "chunks/popup-B9b2gYZX.js": "e3806d1509b9c0137648a58ae659d53b61d7d7ae04ed6655b0dd719a5abaf97a",
+      "chunks/studio-preview-BRrFUh_u.js": "544c44ae22661ee43bc94ea25d0ff2c5954165732ebce4b1ba16cfbb93bda412",
       "content-scripts/arrival.js": "4295654e0836cbfdd6e514028c4c3f229121ac0f6c2e029e7ed5720709148542",
       "content-scripts/controller.js": "11d045ce80d048cc70abb2032ad5fe8e36f3e1c2a8873bed29c0f7fb7c573a9c",
       "content-scripts/left-click.js": "c8dab3889044b96af8875afb277abd2685622fa8b633f7cc855b2132716ef3ea",
-      "content-scripts/overlay.js": "88b0c058bdcf527defb23db4657d99ff1eb9f8dcfde3f75d29e3de067947f858",
+      "content-scripts/overlay.js": "af291cfb1d6875457178dc23746589e791b6f271a4d393f4f7d9d9fa7f9fc43d",
       "icons/128.png": "5cf820e6f2a2a1a211f7e7d0320f28c71a3771a890490a60cbab1c4cb46b9c96",
       "icons/16.png": "f9150ad6c53cfb4894841a0177b1f77d3e99a291621d320be88c6c6c84da6c2c",
       "icons/32.png": "efebd64d617e2d3610e68ff6cf5ccdf477c36f1c12d8a4228e05891f767c163b",
       "icons/48.png": "c6d94b225a820d80aefae599d1a6b14b4649b732afb969192886867362a56fcf",
       "LICENSE.txt": "209d55a8c9134314e08a4b72bd946af96540e8844841a0cf6278e8cce9341563",
       "manifest.json": "58ed21ff5016cb25a2716da6c396631c856d21cb0f4de95b985d3b6ce9d575dc",
-      "options.html": "3167745eb009f7435250fecab62a89f01639026c6979d0e090ac6f36140723e5",
-      "popup.html": "a27aac85c8fed415a7138a9f0adf38df712a033d7148fe0ad4491ae2541ed642",
+      "options.html": "0145795489840c01cca36b71a12468f7f69ac936c52b142e5dfb87016186d6ff",
+      "popup.html": "f96b2ed5a18fdefc3f8b1fd36bbcbcc9f532cc384b6f964264c01a2d05f1cbe7",
       "privacy.html": "83d881696a901d893b3e29cfa8104096a197224c0ee0f166b6502fd95122ce30",
       "THIRD_PARTY_NOTICES.txt": "fc2ed3a637ef94dd21de25ace2eaaf945a3be2155a7d6295d290f26ff8cf53c5"
     },
     "apps/playground/dist": {
-      "assets/benchmark-DmSSzYWP.js": "ad951ed14c0238250ff32a27c51b04973837b0acafcc4db7c93a24818e2aa132",
-      "assets/main-BuMLE7f9.js": "2570a0ee0da0f309d3c77816387bbc89252e3e782b41bca2040f61e52a1d68b5",
-      "assets/main-KiOsOOUz.css": "a2ecdb34771f21f58440f9b4b5eee66c6562487916e6b5a9dd989d89ad76f365",
-      "assets/src-Br_kYoig.js": "b418efc2eb60f71f843b9d77d59d55e7082e83a43b12b7e2627ef5108477a280",
-      "benchmark.html": "35d73992321dee19d5fa001e2042cac629ea059aaf2306369e08c892a957bff9",
-      "index.html": "01120b7e4cc4df18e8436222992f7b7a6ee92406d41b9178d6c190ca67c37368"
+      "assets/benchmark-CUXI6Q7h.js": "769cb685cc5e72db35dcc3b664afb25dbd7a5c1d3a3b33abb92ce6130ad6baae",
+      "assets/main-BTdEWF58.css": "5914b5b6c7ccf280acdb0c2d9d04966fb84ea81228ec2bc4df7875c7ba8b2ad9",
+      "assets/main-YDxbN-Pl.js": "68b0e304322841aebfcff127e0e484365a0a99b6ee4f077686cff0c69bbebda9",
+      "assets/src-CuawyK5P.js": "0f2bac7f661ed8cf25671035ae336b45bb7f6c8e58b0c9d3bebfb18571055ab0",
+      "benchmark.html": "bd949b608c97fa0fffc9a75398c6afd77480f670865110e513d14088cffae4ed",
+      "index.html": "b5021b55c1fc494c3fd83e0e89a32fa11617f68e900df1e11b8a5ae74d1c3c18"
     }
   }
 }

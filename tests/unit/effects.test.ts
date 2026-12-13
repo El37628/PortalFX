@@ -188,4 +188,69 @@ describe('Reality Shatter deterministic analytic and impulse solvers', () => {
     }
     expect(maxDiff).toBeGreaterThan(0.001);
   });
+
+  it('reveals arrival shards progressively from origin to corners along the timeline in analytic and impulse modes', () => {
+    const fracture = buildVoronoiFracture(48, 16 / 9, [0.5, 0.5], 0.02, seededRandom(159));
+    const analytic = new ShatterSimulation(
+      fracture.shards,
+      16 / 9,
+      [0.5, 0.5],
+      0.9,
+      0.95,
+      'analytic',
+      seededRandom(159),
+    );
+    const impulse = new ShatterSimulation(
+      fracture.shards,
+      16 / 9,
+      [0.5, 0.5],
+      0.9,
+      0.95,
+      'impulse',
+      seededRandom(159),
+    );
+
+    let closestIdx = 0;
+    let farthestIdx = 0;
+    for (let i = 1; i < analytic.inits.length; i++) {
+      if (analytic.inits[i]!.normDist < analytic.inits[closestIdx]!.normDist) closestIdx = i;
+      if (analytic.inits[i]!.normDist > analytic.inits[farthestIdx]!.normDist) farthestIdx = i;
+    }
+
+    for (const sim of [analytic, impulse]) {
+      // At t = 0: 100% opaque intact barrier with zero displacement and identity quaternion
+      sim.evaluate(0, 1500, 'arrival');
+      for (let i = 0; i < fracture.shards.length; i++) {
+        expect(sim.texels[i * 4]).toBe(0);
+        expect(sim.texels[i * 4 + 1]).toBe(0);
+        expect(sim.texels[i * 4 + 2]).toBe(0);
+        expect(sim.texels[i * 4 + 3]).toBe(1);
+        expect(sim.texels[(256 + i) * 4 + 3]).toBe(1);
+      }
+
+      // At t = 0.35: closest shard has detached while farthest corner shard remains intact & opaque
+      sim.evaluate(0.35, 1500, 'arrival');
+      const mid35 = Float32Array.from(sim.texels);
+      const closestDisp = Math.hypot(
+        sim.texels[closestIdx * 4]!,
+        sim.texels[closestIdx * 4 + 1]!,
+        sim.texels[closestIdx * 4 + 2]!,
+      );
+      expect(closestDisp).toBeGreaterThan(0.01);
+      expect(sim.texels[farthestIdx * 4]).toBe(0);
+      expect(sim.texels[farthestIdx * 4 + 1]).toBe(0);
+      expect(sim.texels[farthestIdx * 4 + 2]).toBe(0);
+      expect(sim.texels[farthestIdx * 4 + 3]).toBe(1);
+
+      // At t = 1: all shards have cleared to opacity 0
+      sim.evaluate(1, 1500, 'arrival');
+      for (let i = 0; i < fracture.shards.length; i++) {
+        expect(sim.texels[i * 4 + 3]).toBe(0);
+      }
+
+      // Deterministic backward scrub back to t = 0.35
+      sim.evaluate(0.35, 1500, 'arrival');
+      expect(sim.texels).toEqual(mid35);
+    }
+  });
 });

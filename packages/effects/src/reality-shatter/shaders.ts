@@ -78,10 +78,10 @@ export const shatterFragmentShader = `${fragmentOutput}
       ? pow(sin(3.14159265 * clamp(progress, 0.0, 1.0)), 1.0)
       : smoothstep(0.0, 0.9, progress);
 
-    // Arrival uses translucent stylized jade-glass shards (never claims target screenshot)
+    // Arrival uses opaque dark obsidian-jade shards that open outward along the timeline
     vec3 baseColor;
     if (stage == 1) {
-      vec3 jadeBody = mix(vec3(0.05, 0.1, 0.13), vec3(0.18, 0.38, 0.36), fresnel * 0.75 + 0.15);
+      vec3 jadeBody = mix(vec3(0.012, 0.018, 0.028), vec3(0.09, 0.22, 0.25), fresnel * 0.72 + 0.08);
       baseColor = jadeBody;
     } else if (!gl_FrontFacing) {
       vec3 texColor = hasSource ? texture(source, vUv).rgb : vec3(0.025, 0.04, 0.055);
@@ -97,11 +97,12 @@ export const shatterFragmentShader = `${fragmentOutput}
     float crackStress = smoothstep(0.78, 0.95, vEdgeProx) * crackWave * crackReach * 0.28;
 
     // Impact highlight flash (18-32%) and arrival radial shockwave rim, strictly 0 at t = 0
+    float arrivalEnv = smoothstep(0.0, 0.06, progress) * (1.0 - smoothstep(0.86, 1.0, progress));
     float shockwave = stage == 1
-      ? exp(-pow((vDist - progress * 1.45) / 0.14, 2.0)) * (1.0 - smoothstep(0.65, 1.0, progress)) * 0.36
+      ? exp(-pow((vDist - progress * 1.45) / 0.14, 2.0)) * arrivalEnv * 0.42
       : 0.0;
     float flash = stage == 1
-      ? exp(-pow((progress - 0.1) / 0.12, 2.0)) * 0.34 + shockwave
+      ? exp(-pow((progress - 0.1) / 0.12, 2.0)) * arrivalEnv * 0.34 + shockwave
       : exp(-pow((progress - 0.2) / 0.085, 2.0)) * 0.42 * impact * smoothstep(0.015, 0.1, progress);
 
     vec3 glassTint = vec3(0.48, 0.86, 0.8);
@@ -114,13 +115,14 @@ export const shatterFragmentShader = `${fragmentOutput}
       vec3 darkBevel = mix(vec3(0.03, 0.072, 0.088), vec3(0.16, 0.36, 0.38), fresnel * 0.85);
       shaded = darkBevel + prismAccent * (fresnel * 0.52) + glintColor * (spec * glints * 1.48);
     } else {
-      vec3 fresnelRim = prismAccent * fresnel * 0.52 * glints * (stage == 1 ? 1.05 : smoothstep(0.02, 0.18, activeCurve));
-      vec3 specGlint = glintColor * spec * glints * (stage == 1 ? 0.94 : smoothstep(0.04, 0.22, activeCurve));
+      float activeLight = stage == 1 ? arrivalEnv : smoothstep(0.02, 0.18, activeCurve);
+      vec3 fresnelRim = prismAccent * fresnel * 0.52 * glints * (stage == 1 ? arrivalEnv * 1.05 : activeLight);
+      vec3 specGlint = glintColor * spec * glints * (stage == 1 ? arrivalEnv * 0.94 : smoothstep(0.04, 0.22, activeCurve));
       vec3 crackGlow = mix(glassTint, vec3(0.96, 1.0, 0.98), 0.74) * (crackLine + crackStress) * (0.94 + 0.65 * impact);
       shaded = baseColor + fresnelRim + specGlint + crackGlow + glintColor * flash * (0.28 + 0.72 * vEdgeProx);
     }
 
-    float finalAlpha = stage == 1 ? vOpacity * mix(0.7, 0.9, fresnel + vEdgeFlag * 0.32) : vOpacity;
+    float finalAlpha = vOpacity;
     gl_FragColor = vec4(shaded, clamp(finalAlpha, 0.0, 1.0));
     #include <colorspace_fragment>
   }

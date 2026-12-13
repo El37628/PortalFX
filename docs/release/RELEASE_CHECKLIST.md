@@ -10,7 +10,7 @@ Status: **local release candidate prepared and verified; manual smoke test, poli
 - [x] Implement deterministic ZIP packaging, exact-build archive audit, and repeatable clean-build archive hashes.
 - [x] Prepare installation/update/removal instructions, known issues, changelog, store copy/disclosures, permissions matrix, and voluntary feedback guide for `1.3.0`.
 - [x] Prepare static `site/` directory (`site/privacy.html`, `site/index.html`, `.nojekyll`) ready for manual Netlify or GitHub Pages HTTPS deployment; no push or hosting upload performed.
-- [x] Run consolidated `1.3.0` verification including actual ZIP installation, upgrade, disable/uninstall, consumer-friendly Studio/Popup redesign, interactive 3-step quick tour, instant live preview feedback, Shuffle/per-site pinning, click-origin focal UV, directional history cues, all six flagship effects, and left-click/route E2E coverage (`122` unit / `32` headless / `117` native Chrome tests passed with `0` failed, `0` skipped, `0` flaky in the native run).
+- [x] Run consolidated `1.3.0` verification including actual ZIP installation, upgrade, disable/uninstall, consumer-friendly Studio/Popup redesign, interactive 3-step quick tour, instant live preview feedback, Shuffle/per-site pinning, click-origin focal UV, directional history cues, timeline-synchronized opaque-to-clear arrival reveals, all six flagship effects, and left-click/route E2E coverage (`123` unit / `32` headless / `117` native Chrome tests passed with `0` failed, `0` skipped, `0` flaky in the native run).
 - [x] Generate and visually inspect five built `1.3.0` Studio screenshots, two promotional images, and the unretimed synthetic native demo under `assets/release/1.3.0/`.
 - [x] Record candidate hash, sizes, and automated audit outcomes in `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/1.3.0/provenance.json`.
 
@@ -27,9 +27,9 @@ Status: **local release candidate prepared and verified; manual smoke test, poli
 
 ## Evidence record
 
-Candidate ZIP: `apps/extension/.output/portalfx-1.3.0-chrome.zip` — `585,649` bytes, `20` entries; exact build audit and independent unzip check passed.
+Candidate ZIP: `apps/extension/.output/portalfx-1.3.0-chrome.zip` — `587,189` bytes, `20` entries; exact build audit and independent unzip check passed.
 
-SHA-256: `9551e1c45ec06dcf8086c3e8ba065267492a2b9fb64f768d26cecd48f9d3c3a9`. Clean frozen build reproduced this ZIP. Actual test counts: `122` unit (`12` files) / `32` headless (`85` native skipped) / `117` native (`0` failed, `0` skipped, `0` flaky) passed. See `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/1.3.0/provenance.json`.
+SHA-256: `a802f42d90cec619eac47b261894a5d812c12be006684fb58011d7a7af262c7a`. Clean frozen build reproduced this ZIP. Actual test counts: `123` unit (`12` files) / `32` headless (`85` native skipped) / `117` native (`0` failed, `0` skipped, `0` flaky) passed. See `docs/phase-reports/artifacts/phase-7/release-candidate.json` and `assets/release/1.3.0/provenance.json`.
 
 Publisher/support/privacy URL/store ID: pending owner configuration and manual Netlify/Pages upload.
 

@@ -10,6 +10,7 @@ export interface ShardMotionInit {
   readonly spinZ: number;
   readonly spinSpeed: number;
   readonly crackDelay: number;
+  readonly normDist: number;
   readonly mass: number;
 }
 
@@ -58,6 +59,7 @@ export class ShatterSimulation {
   ) {
     const ox = originUv[0] * aspect;
     const oy = originUv[1];
+    const maxCorner = Math.hypot(Math.max(ox, aspect - ox), Math.max(oy, 1 - oy)) || 1;
     const inits: ShardMotionInit[] = [];
     const pairs: [number, number][] = [];
     const seenPairs = new Set<number>();
@@ -86,6 +88,7 @@ export class ShatterSimulation {
         spinZ: spinZ * direction,
         spinSpeed: (2.2 + random() * 5.8) * (0.6 + 0.55 * impact),
         crackDelay: Math.min(0.2, dist * 0.14),
+        normDist: Math.min(1, dist / maxCorner),
         mass: Math.max(0.002, s.area),
       });
 
@@ -121,14 +124,16 @@ export class ShatterSimulation {
     }
   }
 
-  private stepImpulse(dt: number): void {
+  private stepImpulse(dt: number, stage: EffectStage, effectiveOutSec: number): void {
     const count = this.shards.length;
     const drag = Math.exp(-0.55 * dt);
     const activeTime = this.currentStep * dt;
+    const startSec = (init: ShardMotionInit) =>
+      stage === 'arrival' ? init.normDist * 0.54 * effectiveOutSec : init.crackDelay * 0.45;
 
     for (let i = 0; i < count; i++) {
       const init = this.inits[i]!;
-      if (activeTime < init.crackDelay * 0.45) continue;
+      if (activeTime < startSec(init)) continue;
       const idx = i * 3;
       this.stepVel[idx] = this.stepVel[idx]! * drag;
       this.stepVel[idx + 1] = (this.stepVel[idx + 1]! - this.gravity * dt) * drag;
@@ -142,6 +147,7 @@ export class ShatterSimulation {
 
     // Bounded neighbor-pair collision impulses (no WASM, strictly deterministic)
     for (const [i, j] of this.neighborPairs) {
+      if (activeTime < startSec(this.inits[i]!) || activeTime < startSec(this.inits[j]!)) continue;
       const si = this.shards[i]!;
       const sj = this.shards[j]!;
       const ix = i * 3;
@@ -192,6 +198,7 @@ export class ShatterSimulation {
       stage === this.lastStage
     )
       return false;
+    const stageChanged = stage !== this.lastStage;
     this.lastProgress = progress;
     this.lastDurationMs = durationMs;
     this.lastStage = stage;
@@ -209,25 +216,33 @@ export class ShatterSimulation {
           : p * effectiveOutSec;
       const stepSec = 1 / 60;
       const targetSteps = Math.min(240, Math.floor(targetSec / stepSec));
-      if (targetSteps < this.currentStep) this.resetImpulseState();
+      if (stageChanged || targetSteps < this.currentStep) this.resetImpulseState();
       // targetSteps is capped at 240, so replay/seek is bounded without a
       // new stepper and closure on each evaluation. Keep exactly 1/60 s steps.
-      while (this.currentStep < targetSteps) this.stepImpulse(1 / 60);
-      const fade =
-        stage === 'outgoing'
-          ? 1 - Math.max(0, (p - 0.78) / 0.22)
-          : stage === 'arrival'
-            ? (1 - Math.max(0, (p - 0.72) / 0.28)) * 0.84
-            : 1;
+      while (this.currentStep < targetSteps) this.stepImpulse(1 / 60, stage, effectiveOutSec);
+      const outgoingFade = 1 - Math.max(0, (p - 0.78) / 0.22);
 
       for (let i = 0; i < count; i++) {
         const init = this.inits[i]!;
+        let alpha = 1;
+        if (stage === 'outgoing') {
+          alpha = outgoingFade;
+        } else if (stage === 'arrival') {
+          const breakStart = init.normDist * 0.54;
+          if (p <= breakStart) {
+            alpha = 1;
+          } else {
+            const localP = Math.min(1, (p - breakStart) / 0.44);
+            const fadeT = Math.max(0, Math.min(1, (localP - 0.46) / 0.52));
+            alpha = 1 - fadeT * fadeT * (3 - 2 * fadeT);
+          }
+        }
         this.writeRotation(i, init, this.stepAngle[i]!);
         const row0 = i * 4;
         this.texels[row0] = this.stepPos[i * 3]!;
         this.texels[row0 + 1] = this.stepPos[i * 3 + 1]!;
         this.texels[row0 + 2] = this.stepPos[i * 3 + 2]!;
-        this.texels[row0 + 3] = Math.max(0, fade);
+        this.texels[row0 + 3] = Math.max(0, alpha);
       }
       return true;
     }
@@ -245,10 +260,16 @@ export class ShatterSimulation {
         const arc = Math.pow(Math.sin(Math.PI * Math.min(1, localP)), 1.45);
         localTime = arc * Math.min(durSec * 0.18, 0.23);
       } else if (stage === 'arrival') {
-        const delay = init.crackDelay * 0.35;
-        const localP = Math.max(0, (p - delay) / (1 - delay));
-        localTime = localP * Math.min(durSec * 0.8, 0.65);
-        alpha = (1 - Math.max(0, (p - 0.72) / 0.28)) * 0.84;
+        const breakStart = init.normDist * 0.54;
+        if (p <= breakStart) {
+          localTime = 0;
+          alpha = 1;
+        } else {
+          const localP = Math.min(1, (p - breakStart) / 0.44);
+          localTime = Math.pow(localP, 1.15) * Math.min(durSec * 0.72, 0.6);
+          const fadeT = Math.max(0, Math.min(1, (localP - 0.46) / 0.52));
+          alpha = 1 - fadeT * fadeT * (3 - 2 * fadeT);
+        }
       } else {
         // Outgoing: 0-20% crack propagation, 20-85% tumble & fall, 85-100% clear viewport
         const breakStart = init.crackDelay * 0.85;

@@ -123,21 +123,27 @@ export const dimensionalRiftFragment = `${fragmentOutput}
     float maxCorner = length(max(origin, vec2(1.0) - origin) * vec2(aspect, 1.0)) + 0.35;
 
     if (stage == 1) {
-      // Arrival: weighted ease-out aperture with layered electric plasma rim reveals destination underneath.
-      float fadeEnd = 1.0 - smoothstep(0.82, 1.0, progress);
-      if (fadeEnd <= 0.002) {
+      // Arrival: 100% opaque spatial veil tears open along the timeline with feathered rim reveal.
+      float clamped = clamp(progress, 0.0, 1.0);
+      if (clamped >= 0.999) {
         gl_FragColor = vec4(0.0);
         #include <colorspace_fragment>
         return;
       }
-      float rawCurve = smoothstep(0.0, 0.92, progress);
-      float openCurve = 1.0 - pow(1.0 - rawCurve, 1.95);
-      float halfLen = mix(0.18, maxCorner * 1.25, pow(openCurve, 0.85));
-      float halfWidth = mix(0.014, maxCorner * 1.38, pow(openCurve, 1.45));
+      float t = smoothstep(0.0, 0.94, clamped);
+      float halfLen = mix(0.0, maxCorner * 1.32, smoothstep(0.0, 0.48, t));
+      float halfWidth = mix(-0.10, maxCorner * 1.52, pow(t, 1.35));
       float baseS;
-      float sdf = spineSdf(p, halfLen, halfWidth, openCurve, baseS);
+      float sdf = spineSdf(p, halfLen, halfWidth, t, baseS);
 
-      float outsideMask = smoothstep(-0.018, 0.024, sdf);
+      float feather = mix(0.024, 0.072, sin(clamped * FX_PI));
+      float outsideMask = smoothstep(-feather * 0.45, feather * 0.75, sdf);
+      float rimFade = smoothstep(0.0, 0.06, clamped) * (1.0 - smoothstep(0.86, 1.0, clamped));
+      if (outsideMask <= 0.001 && rimFade <= 0.001) {
+        gl_FragColor = vec4(0.0);
+        #include <colorspace_fragment>
+        return;
+      }
       float rimBand = exp(-abs(sdf) / 0.026);
       float coronaBand = exp(-max(sdf, 0.0) / 0.042) * smoothstep(-0.03, 0.015, sdf);
       float hotCore = exp(-abs(sdf) / 0.0065);
@@ -145,11 +151,11 @@ export const dimensionalRiftFragment = `${fragmentOutput}
         ? 0.62 + 0.38 * fxRidgeFbm(p * 21.0 + time * 2.5, seed + 5.0)
         : 0.62;
 
-      vec3 portal = outsideMask > 0.002 ? sampleTunnel(p, openCurve) : vec3(0.0);
+      vec3 portal = outsideMask > 0.002 ? sampleTunnel(p, t) : vec3(0.0);
       vec3 rawRim = rimColor * (rimBand * 1.3 + coronaBand * 0.36) * crackle + rimCore * hotCore * 1.45;
       vec3 rimGlow = rawRim / (vec3(1.0) + rawRim * 0.28);
-      vec3 finalRgb = portal * outsideMask + rimGlow * fadeEnd;
-      float finalAlpha = clamp(max(outsideMask * fadeEnd * 0.96, max(rimBand, coronaBand * 0.55) * fadeEnd * 0.94), 0.0, 1.0);
+      vec3 finalRgb = portal * outsideMask + rimGlow * rimFade;
+      float finalAlpha = clamp(max(outsideMask, max(rimBand, coronaBand * 0.55) * rimFade * 0.94), 0.0, 1.0);
       gl_FragColor = vec4(finalRgb, finalAlpha);
       #include <colorspace_fragment>
       return;
