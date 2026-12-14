@@ -19,6 +19,7 @@ export function allowedUrl(raw: string | undefined): URL | undefined {
     if (
       url.hostname === 'chromewebstore.google.com' ||
       (url.hostname === 'chrome.google.com' && url.pathname.startsWith('/webstore')) ||
+      (url.hostname === 'microsoftedge.microsoft.com' && url.pathname.startsWith('/addons')) ||
       /(?:^|\.)(?:paypal|stripe|wise)\.com$/i.test(url.hostname) ||
       /bank/i.test(url.hostname)
     )

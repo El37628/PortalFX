@@ -3,8 +3,10 @@ import { Buffer } from 'node:buffer';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { PNG } from 'pngjs';
+import { parseReleaseTarget, targetExtensionDirectory } from './lib/release.mjs';
 
-const output = path.resolve('apps/extension/.output/chrome-mv3');
+const target = parseReleaseTarget();
+const output = targetExtensionDirectory(target);
 const manifest = JSON.parse(await readFile(path.join(output, 'manifest.json'), 'utf8'));
 assert.equal(manifest.manifest_version, 3);
 const metadata = JSON.parse(await readFile('apps/extension/package.json', 'utf8'));
@@ -90,6 +92,7 @@ for (const file of ['controller', 'arrival', 'left-click']) {
 console.log(
   JSON.stringify(
     {
+      target,
       manifestAudit: 'passed',
       output,
       files: sizes,

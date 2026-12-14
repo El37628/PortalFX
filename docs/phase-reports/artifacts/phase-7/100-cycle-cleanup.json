@@ -3,14 +3,14 @@
   "peakTrackedBytes": 6467728,
   "final": {
     "state": "cancelled",
-    "elapsedMs": 116.70000000000073,
+    "elapsedMs": 116.53399999999965,
     "deltaMs": 16.700000000000728,
-    "progress": 0.29175000000000184,
+    "progress": 0.2913349999999991,
     "frames": 8,
-    "prepareMs": 10.599999994039536,
-    "firstFrameMs": 23.599999994039536,
-    "frameP50Ms": 16.700000000000728,
-    "frameP95Ms": 33.29999999999927,
+    "prepareMs": 10.899999998509884,
+    "firstFrameMs": 24.800000000745058,
+    "frameP50Ms": 16.69999999999709,
+    "frameP95Ms": 33.23399999999674,
     "resources": {
       "live": 0,
       "bytes": 0,
@@ -19,8 +19,8 @@
       "disposed": 7,
       "errors": 0
     },
-    "decodeMs": 0,
-    "compileMs": 0.09999999403953552,
+    "decodeMs": 0.09999999776482582,
+    "compileMs": 0.30000000074505806,
     "renderer": {
       "tier": "low",
       "width": 786,
@@ -32,7 +32,7 @@
       "postPasses": 0,
       "estimatedBytes": 0,
       "resizes": 1,
-      "compileReadyMs": 10.199999988079071
+      "compileReadyMs": 10.399999998509884
     }
   },
   "limitations": "Owned-resource counters and actual canvas/RAF cleanup; not a driver heap or GPU memory readback."

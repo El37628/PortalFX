@@ -26,8 +26,11 @@
     "audit:zip": "node scripts/audit-zip.mjs",
     "verify:reproducible": "node scripts/verify-reproducible.mjs",
     "build": "node scripts/build-notices.mjs && pnpm --filter @portalfx/extension build && node scripts/audit-build.mjs && pnpm --filter @portalfx/playground build && node scripts/audit-playground.mjs",
-    "validate:phase": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm package:extension && pnpm verify:reproducible && pnpm benchmark && pnpm benchmark:runtime && pnpm benchmark:effects && pnpm test:e2e",
+    "build:edge": "node scripts/build-notices.mjs && pnpm --filter @portalfx/extension build:edge && node scripts/audit-build.mjs --target=edge",
+    "validate:phase": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm package:all && pnpm verify:reproducible && pnpm benchmark && pnpm benchmark:runtime && pnpm benchmark:effects && pnpm test:e2e",
     "package:extension": "pnpm build && node scripts/package-extension.mjs && node scripts/audit-zip.mjs",
+    "package:edge": "pnpm build:edge && node scripts/package-extension.mjs --target=edge && node scripts/audit-zip.mjs --target=edge",
+    "package:all": "pnpm package:extension && pnpm package:edge",
     "assets:icons": "node scripts/generate-release-icons.mjs",
     "assets:store": "node scripts/capture-store-assets.mjs",
     "release:verify": "node scripts/verify-release.mjs"

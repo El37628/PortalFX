@@ -145,7 +145,7 @@ export function LeftClickSettings({
       await sendUiMessage({ v: 1, type: 'reconcile' });
       setNotice('All-sites permission removed. Re-approve individual sites as needed.');
     } catch {
-      setNotice('Could not revoke all-sites permission. Check Chrome site access.');
+      setNotice('Could not revoke all-sites permission. Check your browser site access.');
     } finally {
       setBusy(false);
     }

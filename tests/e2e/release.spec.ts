@@ -8,11 +8,11 @@ import { launchExtension, native, nativeFocus, nativeKeys } from './support/exte
 import { phaseArtifacts } from './support/evidence';
 
 const output = path.resolve('apps/extension/.output');
-async function candidateArchive() {
+async function candidateArchive(target: 'chrome' | 'edge' = 'chrome') {
   const manifest = JSON.parse(
-    await readFile(path.join(output, 'chrome-mv3/manifest.json'), 'utf8'),
+    await readFile(path.join(output, `${target}-mv3/manifest.json`), 'utf8'),
   ) as chrome.runtime.Manifest;
-  return path.join(output, `portalfx-${manifest.version_name ?? manifest.version}-chrome.zip`);
+  return path.join(output, `portalfx-${manifest.version_name ?? manifest.version}-${target}.zip`);
 }
 async function extract(archive: string, directory: string) {
   for (const [name, content] of readZipEntries(await readFile(archive))) {
@@ -44,6 +44,35 @@ test('release ZIP installs in a fresh Chrome profile with offline privacy, icons
       policy.getByRole('heading', { name: 'PortalFX Privacy Policy', exact: true }),
     ).toBeVisible();
     await expect(policy.locator('body')).toContainText('Control and Deletion');
+  } finally {
+    await harness.context.close();
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
+
+test('Edge release ZIP installs cleanly with offline privacy, icons and no origin grants', async () => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'portalfx-edge-install-'));
+  await extract(await candidateArchive('edge'), temporary);
+  const harness = await launchExtension({ buildPath: temporary });
+  try {
+    const manifest = await harness.worker.evaluate(() => chrome.runtime.getManifest());
+    expect(manifest).toMatchObject({
+      manifest_version: 3,
+      version: '1.3.0',
+      icons: { '128': 'icons/128.png' },
+    });
+    expect(manifest.version_name).toBeUndefined();
+    expect(
+      (await harness.worker.evaluate(() => chrome.permissions.getAll())).origins ?? [],
+    ).toEqual([]);
+    const page = await harness.context.newPage();
+    await page.goto(harness.optionsUrl);
+    await expect(page.getByRole('heading', { name: 'PortalFX Studio', exact: true })).toBeVisible();
+    const policy = await harness.context.newPage();
+    await policy.goto(harness.optionsUrl.replace('options.html', 'privacy.html'));
+    await expect(
+      policy.getByRole('heading', { name: 'PortalFX Privacy Policy', exact: true }),
+    ).toBeVisible();
   } finally {
     await harness.context.close();
     await rm(temporary, { recursive: true, force: true });

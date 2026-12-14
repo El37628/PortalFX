@@ -11,13 +11,16 @@ import {
 describe('URL policy', () => {
   it.each([
     'chrome://settings',
+    'edge://settings',
     'chrome-extension://abc/index.html',
+    'extension://abc/index.html',
     'file:///tmp/a',
     'javascript:alert(1)',
     'data:text/plain,a',
     'https://user:password@example.test/',
     'https://chromewebstore.google.com/detail/x',
     'https://chrome.google.com/webstore/detail/x',
+    'https://microsoftedge.microsoft.com/addons/detail/x',
     'https://example.test/login',
     'https://example.test/a/%6cogin',
     'https://example.test/checkout/ok',

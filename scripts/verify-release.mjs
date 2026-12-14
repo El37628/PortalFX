@@ -1,21 +1,39 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { releaseInfo, extensionDirectory, directoryEntries } from './lib/release.mjs';
+import { releaseInfo, directoryEntries } from './lib/release.mjs';
 import { createZip, readZipEntries } from './lib/zip.mjs';
 import { phaseArtifacts } from './evidence.mjs';
 
-const { version, archive, manifest } = await releaseInfo();
+const { version, archive, directory, manifest } = await releaseInfo('chrome');
 const actual = await readFile(archive),
-  files = await directoryEntries(extensionDirectory);
+  files = await directoryEntries(directory);
 assert.ok(actual.equals(createZip(files)), 'Release ZIP is stale or not deterministic');
 const zipSha256 = createHash('sha256').update(actual).digest('hex');
 const reproduced = JSON.parse(await readFile(`${phaseArtifacts}/reproducible-build.json`, 'utf8'));
 assert.equal(reproduced.zipSha256, zipSha256, 'Release ZIP does not match the clean frozen build');
-const packagedPolicy = readZipEntries(actual).get('privacy.html');
-assert.ok(packagedPolicy);
+
+const edgeInfo = await releaseInfo('edge');
+assert.equal(edgeInfo.version, version, 'Edge build version differs from Chrome build');
+const edgeActual = await readFile(edgeInfo.archive),
+  edgeFiles = await directoryEntries(edgeInfo.directory);
 assert.ok(
-  packagedPolicy.equals(await readFile('site/privacy.html')),
+  edgeActual.equals(createZip(edgeFiles)),
+  'Edge release ZIP is stale or not deterministic',
+);
+const edgeZipSha256 = createHash('sha256').update(edgeActual).digest('hex');
+assert.equal(
+  reproduced.edgeZipSha256,
+  edgeZipSha256,
+  'Edge release ZIP does not match the clean frozen build',
+);
+
+const packagedPolicy = readZipEntries(actual).get('privacy.html');
+const edgePackagedPolicy = readZipEntries(edgeActual).get('privacy.html');
+assert.ok(packagedPolicy && edgePackagedPolicy);
+assert.ok(
+  packagedPolicy.equals(await readFile('site/privacy.html')) &&
+    edgePackagedPolicy.equals(await readFile('site/privacy.html')),
   'Hosted and bundled policies differ',
 );
 const policySha = createHash('sha256')
@@ -26,6 +44,7 @@ assert.ok(
   'Policy copy is stale',
 );
 assert.ok(readZipEntries(actual).has('LICENSE.txt'));
+assert.ok(readZipEntries(edgeActual).has('LICENSE.txt'));
 const mediaRoot = `assets/release/${version}`;
 const media = JSON.parse(await readFile(`${mediaRoot}/provenance.json`, 'utf8'));
 assert.equal(media.files.filter((file) => /^0\d-/.test(file.name)).length, 5);
@@ -51,6 +70,9 @@ const report = {
   archive,
   bytes: actual.length,
   zipSha256,
+  edgeArchive: edgeInfo.archive,
+  edgeBytes: edgeActual.length,
+  edgeZipSha256,
   manifestVersion: manifest.version,
   localCandidateAudit: 'passed',
   reproducibleArchive: true,
@@ -60,11 +82,11 @@ const report = {
   publicReleaseApproved: false,
   pending: [
     'physical GPU/reference-display benchmarks and timing calibration',
-    'manual retail Chrome public-site smoke tests',
+    'manual retail Chrome & Microsoft Edge public-site smoke tests',
     'final name clearance and publisher/support identity',
     'public privacy URL hosting/verification',
     'beta distribution, voluntary feedback and owner sign-off',
-    'Chrome Web Store submission/review',
+    'Chrome Web Store & Microsoft Edge Add-ons submission/review',
   ],
 };
 await mkdir(phaseArtifacts, { recursive: true });

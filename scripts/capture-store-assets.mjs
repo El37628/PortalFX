@@ -77,18 +77,35 @@ try {
   );
 
   const art = await readFile('assets/extension-icon.svg');
-  for (const [name, width, height] of [
-    ['promo-small.png', 440, 280],
-    ['promo-marquee.png', 1400, 560],
+  for (const [name, width, height, purpose] of [
+    [
+      'store-logo-300.png',
+      300,
+      300,
+      'Original vector-derived 300x300 store logo for Microsoft Edge Add-ons; not an effect screenshot',
+    ],
+    [
+      'promo-small.png',
+      440,
+      280,
+      'Original vector-derived promotional artwork; not an effect screenshot',
+    ],
+    [
+      'promo-marquee.png',
+      1400,
+      560,
+      'Original vector-derived promotional artwork; not an effect screenshot',
+    ],
   ]) {
     const promo = await context.newPage();
     await promo.setViewportSize({ width, height });
+    const iconScale = width === height ? 0.82 : 0.95;
     await promo.setContent(
-      `<style>html,body{margin:0;width:100%;height:100%;overflow:hidden}body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,#23594e,#0b1b22 72%)}img{width:${Math.round(height * 0.95)}px;height:${Math.round(height * 0.95)}px;filter:drop-shadow(0 12px 24px #0006)}body:before,body:after{content:'';position:absolute;inset:14%;border:1px solid #72e5bc30;border-radius:50%;transform:rotate(-26deg)scaleX(1.4)}body:after{inset:6%;opacity:.5;transform:rotate(26deg)scaleX(1.2)}</style><img alt="PortalFX" src="data:image/svg+xml;base64,${art.toString('base64')}">`,
+      `<style>html,body{margin:0;width:100%;height:100%;overflow:hidden}body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,#23594e,#0b1b22 72%)}img{width:${Math.round(height * iconScale)}px;height:${Math.round(height * iconScale)}px;filter:drop-shadow(0 12px 24px #0006)}body:before,body:after{content:'';position:absolute;inset:14%;border:1px solid #72e5bc30;border-radius:50%;transform:rotate(-26deg)scaleX(1.4)}body:after{inset:6%;opacity:.5;transform:rotate(26deg)scaleX(1.2)}</style><img alt="PortalFX" src="data:image/svg+xml;base64,${art.toString('base64')}">`,
     );
     await promo.locator('img').evaluate((img) => img.decode());
     await writeFile(path.join(directory, name), await promo.screenshot());
-    await record(name, 'Original vector-derived promotional artwork; not an effect screenshot');
+    await record(name, purpose);
     await promo.close();
   }
   await copyFile(

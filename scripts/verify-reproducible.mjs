@@ -53,31 +53,45 @@ try {
   run(['install', '--frozen-lockfile', '--offline']);
   run(['typecheck']);
   run(['build']);
+  run(['build:edge']);
   const output = {};
   let zipSha256;
-  for (const directory of ['apps/extension/.output/chrome-mv3', 'apps/playground/dist']) {
+  let edgeZipSha256;
+  for (const directory of [
+    'apps/extension/.output/chrome-mv3',
+    'apps/extension/.output/edge-mv3',
+    'apps/playground/dist',
+  ]) {
     const original = await hashes(path.join(root, directory));
     const fresh = await hashes(path.join(temporary, directory));
     assert.deepEqual(fresh, original, `${directory} differs in a clean install/build`);
     output[directory] = original;
-    if (directory.endsWith('chrome-mv3')) {
+    if (directory.endsWith('chrome-mv3') || directory.endsWith('edge-mv3')) {
       const originalZip = createZip(await directoryEntries(path.join(root, directory)));
       const freshZip = createZip(await directoryEntries(path.join(temporary, directory)));
       assert.ok(originalZip.equals(freshZip), 'Release ZIP differs after a clean frozen build');
-      zipSha256 = createHash('sha256').update(originalZip).digest('hex');
+      const digest = createHash('sha256').update(originalZip).digest('hex');
+      if (directory.endsWith('chrome-mv3')) zipSha256 = digest;
+      else edgeZipSha256 = digest;
     }
   }
   await mkdir(phaseArtifacts, { recursive: true });
   await writeFile(
     `${phaseArtifacts}/reproducible-build.json`,
     JSON.stringify(
-      { node: process.version, frozenOfflineInstall: true, zipSha256, outputs: output },
+      {
+        node: process.version,
+        frozenOfflineInstall: true,
+        zipSha256,
+        edgeZipSha256,
+        outputs: output,
+      },
       null,
       2,
     ) + '\n',
   );
   console.log(
-    'Fresh offline frozen install, strict types and both production builds passed; all output SHA-256 hashes match.',
+    'Fresh offline frozen install, strict types and all Chrome/Edge/Playground production builds passed; all output SHA-256 hashes match.',
   );
 } finally {
   await rm(temporary, { recursive: true, force: true });

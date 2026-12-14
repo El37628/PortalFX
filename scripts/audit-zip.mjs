@@ -6,10 +6,11 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { PNG } from 'pngjs';
 import { readZipEntries } from './lib/zip.mjs';
-import { releaseInfo, directoryEntries, extensionDirectory } from './lib/release.mjs';
+import { releaseInfo, directoryEntries, parseReleaseTarget } from './lib/release.mjs';
 import { phaseArtifacts } from './evidence.mjs';
 
-const { archive: zipPath, version } = await releaseInfo();
+const target = parseReleaseTarget();
+const { archive: zipPath, directory, version } = await releaseInfo(target);
 const zipBuffer = await readFile(zipPath);
 const entries = readZipEntries(zipBuffer);
 
@@ -87,7 +88,7 @@ for (const lightweight of [
 }
 
 // Compare the actual archive to this build, rather than auditing a stale ZIP.
-const built = await directoryEntries(extensionDirectory);
+const built = await directoryEntries(directory);
 assert.deepEqual(
   [...entries.keys()].sort(),
   [...built.keys()].sort(),
@@ -142,6 +143,7 @@ assert.ok(
 );
 
 const report = {
+  target,
   zipAudit: 'passed',
   archive: path.relative('.', zipPath),
   zipBytes: zipBuffer.length,
@@ -153,5 +155,6 @@ const report = {
   exactBuiltOutput: true,
 };
 await mkdir(phaseArtifacts, { recursive: true });
-await writeFile(`${phaseArtifacts}/zip-audit.json`, JSON.stringify(report, null, 2) + '\n');
+const auditFilename = target === 'chrome' ? 'zip-audit.json' : `zip-audit-${target}.json`;
+await writeFile(`${phaseArtifacts}/${auditFilename}`, JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));

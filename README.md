@@ -67,16 +67,16 @@ Use **Node 22.20.0** and **pnpm 10.28.2**, both pinned in the workspace.
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm package:extension
+pnpm package:all
 pnpm fixtures
 ```
 
-1. Open `chrome://extensions` in an isolated Chrome profile and enable **Developer mode**.
-2. Choose **Load unpacked** and select `apps/extension/.output/chrome-mv3`.
+1. Open `chrome://extensions` (Chrome) or `edge://extensions` (Microsoft Edge) in an isolated profile and enable **Developer mode**.
+2. Choose **Load unpacked** and select `apps/extension/.output/chrome-mv3` (Chrome) or `apps/extension/.output/edge-mv3` (Edge).
 3. Open `http://localhost:4173`, then click **Play on this page** in the toolbar popup.
 4. Open **Studio** to explore all six effects, toggle **Shuffle effects**, pin per-site favorites, customize parameters and review capture/site controls.
 
-The audited ZIP and SHA-256 sidecar are generated under `apps/extension/.output/portalfx-1.3.0-chrome.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
+The audited Chrome and Microsoft Edge ZIPs and `.sha256` sidecars are generated under `apps/extension/.output/portalfx-1.3.0-chrome.zip` and `apps/extension/.output/portalfx-1.3.0-edge.zip`. For updates, keep the same unpacked directory. See the [installation and update guide](docs/INSTALLATION.md).
 
 | Action                          | Trigger                                                                                         |
 | ------------------------------- | ----------------------------------------------------------------------------------------------- |

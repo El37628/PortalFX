@@ -1,21 +1,24 @@
 {
   "version": "1.3.0",
   "archive": "/home/findteam/portalfx/apps/extension/.output/portalfx-1.3.0-chrome.zip",
-  "bytes": 587189,
-  "zipSha256": "a802f42d90cec619eac47b261894a5d812c12be006684fb58011d7a7af262c7a",
+  "bytes": 587316,
+  "zipSha256": "76f95f13a34896d81b6167ab1b0ad43ec60cad5b59016f27fc5857fcef9f5622",
+  "edgeArchive": "/home/findteam/portalfx/apps/extension/.output/portalfx-1.3.0-edge.zip",
+  "edgeBytes": 587316,
+  "edgeZipSha256": "76f95f13a34896d81b6167ab1b0ad43ec60cad5b59016f27fc5857fcef9f5622",
   "manifestVersion": "1.3.0",
   "localCandidateAudit": "passed",
   "reproducibleArchive": true,
-  "nativePassed": 117,
-  "headlessPassed": 32,
-  "mediaFiles": 8,
+  "nativePassed": 118,
+  "headlessPassed": 33,
+  "mediaFiles": 9,
   "publicReleaseApproved": false,
   "pending": [
     "physical GPU/reference-display benchmarks and timing calibration",
-    "manual retail Chrome public-site smoke tests",
+    "manual retail Chrome & Microsoft Edge public-site smoke tests",
     "final name clearance and publisher/support identity",
     "public privacy URL hosting/verification",
     "beta distribution, voluntary feedback and owner sign-off",
-    "Chrome Web Store submission/review"
+    "Chrome Web Store & Microsoft Edge Add-ons submission/review"
   ]
 }

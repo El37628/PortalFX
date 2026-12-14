@@ -47,7 +47,7 @@ export function StudioSettingsPanel({
       const granted = await chrome.permissions.request({ origins: [pattern] });
       if (!granted) {
         setOriginStatus(
-          'Chrome permission was declined. Arrival effects remain disabled for that site.',
+          'Browser permission was declined. Arrival effects remain disabled for that site.',
         );
         return;
       }
@@ -59,7 +59,7 @@ export function StudioSettingsPanel({
       setOriginInput('');
       setOriginStatus(`Arrival enabled for ${url.origin}.`);
     } catch {
-      setOriginStatus('Chrome denied or could not prompt for this origin permission.');
+      setOriginStatus('Your browser denied or could not prompt for this origin permission.');
     }
   };
 
@@ -164,7 +164,7 @@ export function StudioSettingsPanel({
                   {preferences.enabled ? 'PortalFX is active' : 'PortalFX is paused'}
                 </div>
                 <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                  Turn all transitions across Chrome on or off at once.
+                  Turn all transitions across your browser on or off at once.
                 </p>
               </div>
               <input
@@ -315,7 +315,7 @@ export function StudioSettingsPanel({
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3">
             <span className="text-xs text-muted-foreground">
-              Everything stays 100% inside this Chrome profile — nothing leaves your device.
+              Everything stays 100% inside this browser profile — nothing leaves your device.
             </span>
             <a
               href="privacy.html"
@@ -575,7 +575,7 @@ export function StudioSettingsPanel({
                     <Badge variant="outline">Always skipped</Badge>
                   </div>
                   <p className="mt-1.5 leading-relaxed text-muted-foreground">
-                    Chrome internal pages, downloads, forms, and sensitive contexts remain
+                    Browser internal pages, downloads, forms, and sensitive contexts remain
                     untouched.
                   </p>
                 </div>
@@ -590,8 +590,8 @@ export function StudioSettingsPanel({
                   Destination reveal permissions (per site)
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Optional: grant Chrome permission to one exact website origin so PortalFX can play
-                  an arrival settle animation when opening links there.
+                  Optional: grant browser permission to one exact website origin so PortalFX can
+                  play an arrival settle animation when opening links there.
                 </p>
               </div>
               <form onSubmit={(e) => void addOrigin(e)} className="flex flex-wrap items-end gap-2">

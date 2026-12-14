@@ -8,18 +8,18 @@ Use Node 22.20.0 and pnpm 10.28.2:
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm package:extension
+pnpm package:all
 ```
 
-This produces `apps/extension/.output/portalfx-1.3.0-chrome.zip` and its `.sha256` sidecar. The ZIP is built from the audited production directory with fixed dates, sorted filenames and fixed permissions. It contains no source maps, remote runtime code, capture files or private keys.
+This produces `apps/extension/.output/portalfx-1.3.0-chrome.zip` (Chrome MV3) and `apps/extension/.output/portalfx-1.3.0-edge.zip` (Microsoft Edge MV3) along with their `.sha256` sidecars. Use `pnpm package:extension` for Chrome only or `pnpm package:edge` for Microsoft Edge only. Both ZIPs are built from audited production directories with fixed dates, sorted filenames and fixed permissions, and contain no source maps, remote runtime code, capture files or private keys.
 
 ## Load unpacked in a clean desktop profile
 
-1. Create a separate Chrome profile. Extract the ZIP into a stable directory you will keep for future updates. Developers can load `apps/extension/.output/chrome-mv3` directly.
-2. Open `chrome://extensions`, turn on Developer mode and choose Load unpacked. Select the extracted directory containing `manifest.json`.
+1. Create a separate Chrome or Microsoft Edge profile. Extract the matching ZIP (`portalfx-1.3.0-chrome.zip` or `portalfx-1.3.0-edge.zip`) into a stable directory you will keep for future updates. Developers can load `apps/extension/.output/chrome-mv3` or `apps/extension/.output/edge-mv3` directly.
+2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Microsoft Edge), turn on Developer mode and choose Load unpacked. Select the extracted directory containing `manifest.json`.
 3. Confirm version `1.3.0`, crisp icon, and clear Errors badge. Pin PortalFX if desired. No website origin grant is required to install.
 4. Open Studio from the toolbar popup. Preview the synthetic artwork, select an effect, review Use page pixels, reduced motion and sound settings.
-5. Open a supported HTTP(S) page. Explicitly click **Play on this page** in the popup or use the separate Play shortcut, normally Ctrl+Shift+Y (Command on macOS). Assign conflicting shortcuts at `chrome://extensions/shortcuts`.
+5. Open a supported HTTP(S) page. Explicitly click **Play on this page** in the popup or use the separate Play shortcut, normally Ctrl+Shift+Y (Command on macOS). Assign conflicting shortcuts at `chrome://extensions/shortcuts` or `edge://extensions/shortcuts`.
 6. For automatic same-tab link and URL-path transitions, turn on **All websites & URL path changes** (or approve an exact origin under Studio left-click controls). Escape before commit cancels outgoing transitions, and ordinary links, forms and browser navigation remain native when disabled.
 7. Optional arrival requires your exact-origin grant in Studio. It renders procedurally without capturing the destination. Removing the grant unregisters that origin.
 
